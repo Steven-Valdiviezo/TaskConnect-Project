@@ -114,7 +114,7 @@ El repositorio es un monorepo con dos módulos: un cliente web en Angular y una 
 - **Contrato:** lo genera el cliente dueño del proyecto al aceptar una propuesta pendiente. Estados `activo`, `completado` y `cancelado`. Al crearlo, el proyecto pasa a `ejecucion`, la propuesta queda `aceptada` y las demás se rechazan. Al completarlo, el proyecto pasa a `finalizado`. Un contrato completado no se puede cancelar.
 - **Pago:** lo registra el cliente. La comisión de la plataforma es del 10 %, calculada por un trigger y mostrada como 5 % a cargo de cada parte. El IVA de Ecuador (15 %) se lee de la tabla `configuracion` y se aplica sobre el monto total del servicio. El monto no puede superar el presupuesto del proyecto, y no se admiten pagos en contratos cancelados. Estados `pendiente` y `pagado`.
 - **Mensajería:** solo entre usuarios que tienen un contrato activo entre sí, con indicador de mensaje leído.
-- **Calificaciones:** unidireccionales (cliente hacia freelancer), solo sobre contratos completados y una por contrato. Puntuación de 1 a 5 y comentario opcional de hasta 500 caracteres. La reputación se obtiene con la función `fn_calcular_reputacion`.
+- **Calificaciones:** a nivel de API son unidireccionales (cliente hacia freelancer); el esquema de BD admite ambos sentidos. Solo sobre contratos completados y una por contrato. Puntuación de 1 a 5 y comentario opcional de hasta 500 caracteres. La reputación se obtiene con la función `fn_calcular_reputacion`.
 - **Freelancer inactivo:** no se puede aceptar su propuesta ni completar su contrato.
 - **Cuentas:** el administrador las desactiva o reactiva. No puede desactivar su propia cuenta. No hay bloqueo automático por intentos fallidos.
 - **Catálogos:** una categoría, profesión o método de pago en uso no se puede eliminar.
@@ -166,23 +166,23 @@ Backend/
 
 ## Base de datos
 
-El modelo tiene 15 tablas: `usuario`, `profesion`, `freelancer`, `cliente`, `categoria`, `proyecto`, `propuesta`, `contrato`, `metodo_pago`, `pago`, `mensaje`, `calificacion`, `auditoria`, `token_2fa` y `configuracion`.
+El modelo tiene 15 tablas: `usuario`, `profesion`, `freelancer`, `cliente`, `categoria`, `proyecto`, `propuesta`, `contrato`, `metodo_pago`, `pago`, `mensaje`, `calificacion`, `auditoria`, `token_2fa` y `configuracion`. El motor es PostgreSQL 17 (Supabase).
 
-Los scripts SQL deben ejecutarse **en este orden** sobre una base PostgreSQL vacía:
-
-1. Script de esquema: tablas, restricciones (`PRIMARY KEY`, `FOREIGN KEY`, `CHECK`, `UNIQUE`) y trigger de comisión.
-2. Script de funciones y triggers: validaciones de estado, cascadas, auditoría, reputación, bloqueo de borrado físico y demás reglas de negocio.
-
+El archivo `taskconnect_schema_v1_1.sql` contiene el esquema completo (tablas, restricciones, funciones y triggers) exportado de la base de datos real, sin datos. Para recrearla basta con ejecutarlo sobre una base vacía. Después hay que cargar los catálogos (categorías, profesiones, métodos de pago) y la fila `tarifa_iva` en `configuracion`.
 
 Triggers principales:
 
-- Comisión del 10 % antes de insertar un pago.
+- Comisión del 10 % y cálculo del IVA (tarifa leída de `configuracion`) antes de insertar un pago.
 - Validación de que el proyecto esté abierto antes de crear un contrato o una propuesta.
 - Al crear un contrato: proyecto a `ejecucion`, propuesta aceptada y las demás rechazadas.
-- Al completar un contrato: proyecto a `finalizado`. Al cancelarlo, el proyecto se reabre.
-- Solo se califican contratos completados y solo hay mensajería entre usuarios con contrato activo.
-- No se permite el auto-contrato ni la auto-postulación, ni el borrado físico de proyectos.
-- Auditoría de `contrato`, `pago` y `usuario` (inserciones, actualizaciones y borrados con datos anteriores y nuevos en JSONB).
+- Al completar un contrato: proyecto a `finalizado`. Al cancelarlo, el proyecto vuelve a `abierto`.
+- Máquina de estados del contrato: solo se permiten `activo → completado`, `activo → cancelado` y `completado → activo`.
+- Inmutabilidad: las calificaciones no se editan ni se borran. Los mensajes no se editan ni se borran (solo cambian de no leído a leído). Los contratos, proyectos y usuarios no se eliminan físicamente. Una propuesta solo se elimina si está pendiente o rechazada.
+- Un usuario no puede cambiar de rol. Los perfiles cliente y freelancer solo se crean para usuarios activos con el rol correspondiente.
+- No se permite el auto-contrato ni la auto-postulación.
+- Solo hay mensajería entre usuarios con contrato activo, y solo se califican contratos completados.
+- Auditoría de `contrato`, `pago`, `usuario` y `configuracion`, con datos anteriores y nuevos en JSONB.
+- El nombre del usuario se guarda en mayúsculas.
 
 ## API REST
 
