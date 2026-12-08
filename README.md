@@ -1,131 +1,274 @@
 # TaskConnect
 
-Plataforma web que conecta **Clientes** y **Freelancers** para la publicación de proyectos, envío de propuestas, generación de contratos digitales, mensajería interna, pagos simulados y un sistema de calificaciones y reputación. Incluye un panel de **Administrador** para la gestión y auditoría de la plataforma.
+Plataforma web que conecta **Clientes** y **Freelancers** para la publicación de proyectos, el envío de propuestas, la generación de contratos digitales, la mensajería interna, los pagos simulados y un sistema de calificaciones y reputación. Incluye un panel de **Administrador** para la gestión y auditoría de la plataforma.
 
-Proyecto académico desarrollado para la asignatura de Ingeniería de Software I — Universidad Técnica de Machala, Carrera de Tecnologías de la Información.
+Proyecto académico desarrollado para las asignaturas de Ingeniería de Software I e Ingeniería de Software II, en la Universidad Técnica de Machala, Carrera de Tecnologías de la Información.
 
-Este repositorio contiene el código fuente de una aplicación Full-Stack, estructurada como un monorepo. Se divide en dos módulos principales: un cliente web desarrollado con Angular y una API construida con Node.js y Express, sobre una base de datos PostgreSQL.
+El repositorio es un monorepo con dos módulos: un cliente web en Angular y una API REST en Node.js y Express, con arquitectura hexagonal y PostgreSQL como base de datos.
+
+- **Demo (frontend):** https://task-connect-project.vercel.app
+- **Versión actual:** 1.1 (backend con arquitectura hexagonal)
 
 ## Índice
 
 - [Estructura del repositorio](#estructura-del-repositorio)
+- [Versiones](#versiones)
 - [Tecnologías utilizadas](#tecnologías-utilizadas)
-- [Roles y funcionalidades principales](#roles-y-funcionalidades-principales)
+- [Roles y funcionalidades](#roles-y-funcionalidades)
+- [Reglas de negocio](#reglas-de-negocio)
+- [Arquitectura del backend](#arquitectura-del-backend)
+- [Base de datos](#base-de-datos)
+- [API REST](#api-rest)
+- [Autenticación y 2FA](#autenticación-y-2fa)
+- [Validaciones](#validaciones)
 - [Requisitos previos](#requisitos-previos)
 - [Instalación y configuración local](#instalación-y-configuración-local)
 - [Variables de entorno](#variables-de-entorno)
-- [Base de datos](#base-de-datos)
-- [Autenticación (2FA)](#autenticación-2fa)
 - [Ejecución en desarrollo](#ejecución-en-desarrollo)
+- [Pruebas y verificación](#pruebas-y-verificación)
 - [Despliegue](#despliegue)
 - [Flujo de trabajo y colaboración](#flujo-de-trabajo-y-colaboración)
+- [Hoja de ruta](#hoja-de-ruta)
 - [Equipo](#equipo)
 
-## Estructura del Repositorio
+## Estructura del repositorio
 
-El proyecto mantiene una separación clara de responsabilidades:
+- `/Frontend`: aplicación cliente (Angular).
+- `/Backend`: API REST y lógica de servidor (Node.js, Express, TypeORM).
 
-- `/frontend` - Aplicación cliente (Angular).
-- `/backend` - API REST y lógica de servidor (Node.js/Express).
+## Versiones
+
+| Versión | Descripción |
+| --- | --- |
+| 1.0 | Primera versión funcional: módulos de usuarios, proyectos, propuestas, contratos, pagos, mensajería, calificaciones y administración. Backend en capas (routes, controllers, services, repositories) con `pg`. |
+| 1.0.9 | Versión estable sobre la que se realizó la auditoría de calidad (Ingeniería de Software II). Incluye las mejoras de validaciones, IVA, contraseñas y verificación de correos (ISO/IEC 25010) y el 2FA con Brevo. |
+| 1.1 | El backend se reescribió con arquitectura hexagonal y TypeORM. La API REST y el frontend no cambiaron. Su auditoría de calidad está pendiente. |
 
 ## Tecnologías utilizadas
 
 **Frontend**
-- Angular (standalone components, signals, `provideZonelessChangeDetection`)
+
+- Angular (componentes standalone, signals, `provideZonelessChangeDetection`, control de flujo `@if` / `@for`, Reactive Forms)
 - TypeScript
 - Bootstrap 5.3
-- Font Awesome (iconografía)
-- Animate.css (animaciones de interfaz)
-- Firebase Authentication — client SDK (segundo factor de autenticación por enlace a correo)
+- Font Awesome
+- Animate.css
 
 **Backend**
-- Node.js + Express (API REST, módulos ESM)
-- PostgreSQL (`pg` / node-postgres)
-- JWT (`jsonwebtoken`) para sesión
-- bcrypt (`bcryptjs`) para hash de contraseñas
-- `firebase-admin` para verificar el segundo factor emitido por Firebase Auth
-- CORS, dotenv
+
+- Node.js y Express (módulos ESM)
+- TypeORM sobre PostgreSQL (`pg`)
+- JWT (`jsonwebtoken`) para la sesión
+- `bcryptjs` para el hash de contraseñas
+- Brevo (API REST de correo transaccional) para el segundo factor
+- CORS y dotenv
 
 **Base de datos**
-- PostgreSQL, con una capa de funciones y triggers propia (cálculo de comisión, bloqueo de borrado físico, transiciones de estado, cascadas, auditoría, calificaciones unidireccionales, etc.)
+
+- PostgreSQL, con una capa de funciones y triggers propia: comisión, transiciones de estado, cascadas, bloqueo de borrado físico de proyectos, auditoría y reputación.
 
 **Despliegue**
-- Frontend → Vercel
-- Backend → Render
-- Base de datos → Supabase (PostgreSQL administrado)
 
-## Roles y funcionalidades principales
+- Frontend en Vercel, backend en Render y base de datos en Supabase.
+
+## Roles y funcionalidades
 
 **Cliente**
-- Registro/login con verificación por 2FA (correo)
-- Publicación, edición y cancelación de proyectos
-- Revisión de propuestas recibidas (con filtros por estado y perfil público del freelancer)
-- Aceptación/rechazo de propuestas → generación automática de contrato
-- Gestión de contratos (marcar como completado, cancelar)
-- Registro de pagos simulados (con comisión de plataforma repartida al 50%/50% entre cliente y freelancer) y pagos adicionales opcionales sin superar el presupuesto
-- Mensajería interna con freelancers con contrato activo
-- Calificación del freelancer al finalizar el contrato
+
+- Registro e inicio de sesión con verificación por correo (2FA).
+- Publicación, edición y cancelación de proyectos.
+- Revisión de propuestas recibidas, con filtros por estado y perfil público del freelancer.
+- Aceptación o rechazo de propuestas. Al aceptar se genera el contrato automáticamente.
+- Gestión de contratos: marcar como completado o cancelar.
+- Registro de pagos simulados, con comisión de plataforma e IVA.
+- Mensajería interna con los freelancers con los que tiene contrato activo.
+- Calificación del freelancer al finalizar el contrato.
 
 **Freelancer**
-- Registro/login con verificación por 2FA (correo)
-- Perfil profesional (profesión, descripción, experiencia)
-- Búsqueda y filtrado de proyectos abiertos
-- Envío, retiro y seguimiento de propuestas
-- Gestión de contratos activos
-- Visualización de pagos e ingresos netos (ya descontada su parte de la comisión)
-- Mensajería interna con clientes
-- Reputación pública basada en calificaciones recibidas
+
+- Registro e inicio de sesión con verificación por correo (2FA).
+- Perfil profesional: profesión, descripción y años de experiencia.
+- Búsqueda y filtrado de proyectos abiertos por categoría y presupuesto.
+- Envío, retiro y seguimiento de propuestas.
+- Gestión de contratos activos.
+- Consulta de pagos e ingresos.
+- Mensajería interna con sus clientes.
+- Reputación pública a partir de las calificaciones recibidas.
 
 **Administrador**
-- Listado y gestión de usuarios (activar/desactivar cuentas)
-- Gestión de catálogos (categorías, profesiones, métodos de pago)
-- Estadísticas generales de la plataforma (usuarios, proyectos, propuestas, contratos, comisiones)
-- Consulta del registro de auditoría (triggers sobre `contrato`, `pago` y `usuario`)
+
+- Listado de usuarios y activación o desactivación de cuentas.
+- Gestión de catálogos: categorías, profesiones y métodos de pago.
+- Estadísticas generales de la plataforma.
+- Consulta del registro de auditoría (triggers sobre `contrato`, `pago` y `usuario`).
+
+**Visitante**
+
+- Landing pública con estadísticas generales (conteos agregados, sin datos sensibles).
+
+## Reglas de negocio
+
+- **Registro público:** solo permite los roles `cliente` y `freelancer`. El administrador se crea directamente en la base de datos.
+- **Proyecto:** estados `abierto`, `ejecucion`, `finalizado` y `cancelado`. Tiene una fecha de entrega opcional que no puede ser pasada. Solo se edita mientras está abierto. No se permite el borrado físico (lo impide un trigger), por eso se cancela.
+- **Propuesta:** estados `pendiente`, `aceptada` y `rechazada`. Un freelancer solo puede tener una propuesta activa por proyecto. El monto propuesto no puede superar el presupuesto, y no se puede postular al propio proyecto. Retirar una propuesta la elimina, salvo que ya haya sido aceptada.
+- **Contrato:** lo genera el cliente dueño del proyecto al aceptar una propuesta pendiente. Estados `activo`, `completado` y `cancelado`. Al crearlo, el proyecto pasa a `ejecucion`, la propuesta queda `aceptada` y las demás se rechazan. Al completarlo, el proyecto pasa a `finalizado`. Un contrato completado no se puede cancelar.
+- **Pago:** lo registra el cliente. La comisión de la plataforma es del 10 %, calculada por un trigger y mostrada como 5 % a cargo de cada parte. El IVA de Ecuador (15 %) se lee de la tabla `configuracion` y se aplica sobre el monto total del servicio. El monto no puede superar el presupuesto del proyecto, y no se admiten pagos en contratos cancelados. Estados `pendiente` y `pagado`.
+- **Mensajería:** solo entre usuarios que tienen un contrato activo entre sí, con indicador de mensaje leído.
+- **Calificaciones:** unidireccionales (cliente hacia freelancer), solo sobre contratos completados y una por contrato. Puntuación de 1 a 5 y comentario opcional de hasta 500 caracteres. La reputación se obtiene con la función `fn_calcular_reputacion`.
+- **Freelancer inactivo:** no se puede aceptar su propuesta ni completar su contrato.
+- **Cuentas:** el administrador las desactiva o reactiva. No puede desactivar su propia cuenta. No hay bloqueo automático por intentos fallidos.
+- **Catálogos:** una categoría, profesión o método de pago en uso no se puede eliminar.
+
+## Arquitectura del backend
+
+Desde la versión 1.1 el backend sigue una **arquitectura hexagonal (puertos y adaptadores)**, de modo que la lógica de negocio no depende de Express ni de la base de datos.
+
+| Capa | Responsabilidad |
+| --- | --- |
+| Dominio | Entidades y reglas puras, puertos (interfaces de repositorio) y especificaciones como `ProyectoSpecification`. No depende de ningún framework. |
+| Aplicación | Casos de uso con sus DTOs y validaciones. Orquestan el dominio mediante los puertos. |
+| Infraestructura | Adaptadores de salida: schemas de TypeORM de las 15 tablas, repositorios TypeORM que implementan los puertos, envío de correo (Brevo), JWT y hash de contraseñas. |
+| Presentación | Adaptadores de entrada: controllers, rutas y middlewares de Express (autenticación, roles y manejo de errores). |
+| Composición | El container conecta casos de uso con adaptadores concretos. `src/server.js` arranca el servidor. |
+
+Puntos a tener en cuenta:
+
+- Los errores de negocio llevan un `status` HTTP. Los `RAISE EXCEPTION` de PostgreSQL se traducen a 400. Las violaciones UNIQUE y FK se traducen a 409.
+- Se configuró el parser de `NUMERIC` (tipo 1700) para que los montos lleguen como número y no como texto.
+- Para cambiar de base de datos o de proveedor de correo basta con escribir un adaptador nuevo que cumpla el puerto, sin tocar los casos de uso.
+
+Backend/
+└── src/
+    ├── application/          # Lógica de aplicación y casos de uso
+    │   ├── dtos/             # Objetos de transferencia de datos (entrada/salida)
+    │   ├── errors/           # Excepciones personalizadas de la aplicación
+    │   ├── use-cases/        # Separación CQRS de la lógica de negocio
+    │   │   ├── commands/     # Operaciones de escritura (crear, actualizar, eliminar)
+    │   │   └── queries/      # Operaciones de lectura (listar, obtener, estadísticas)
+    │   ├── utils/            # Utilidades de sesión y tokens
+    │   └── validations/      # Reglas de validación de datos
+    ├── domain/               # Núcleo del negocio (independiente de frameworks)
+    │   ├── ports/            # Interfaces de repositorios y servicios externos
+    │   └── specifications/   # Reglas de negocio reutilizables para consultas
+    ├── infrastructure/       # Implementaciones técnicas y herramientas externas
+    │   ├── database/         # Configuración de conexión (DataSource)
+    │   ├── dns/              # Verificación de dominios de correo
+    │   ├── mail/             # Envío de correos (Brevo)
+    │   ├── orm/              # Entidades/esquemas y transformadores de TypeORM
+    │   ├── repositories/     # Implementación de puertos con TypeORM
+    │   └── security/         # Encriptación (bcrypt) y generación de JWT
+    ├── main/                 # Punto de entrada, configuración e inyección de dependencias
+    └── presentation/         # Capa de exposición HTTP (API REST)
+        ├── controllers/      # Controladores de los endpoints
+        └── middlewares/      # Autenticación, manejo de errores y defaults
+
+## Base de datos
+
+El modelo tiene 15 tablas: `usuario`, `profesion`, `freelancer`, `cliente`, `categoria`, `proyecto`, `propuesta`, `contrato`, `metodo_pago`, `pago`, `mensaje`, `calificacion`, `auditoria`, `token_2fa` y `configuracion`.
+
+Los scripts SQL deben ejecutarse **en este orden** sobre una base PostgreSQL vacía:
+
+1. Script de esquema: tablas, restricciones (`PRIMARY KEY`, `FOREIGN KEY`, `CHECK`, `UNIQUE`) y trigger de comisión.
+2. Script de funciones y triggers: validaciones de estado, cascadas, auditoría, reputación, bloqueo de borrado físico y demás reglas de negocio.
+
+
+Triggers principales:
+
+- Comisión del 10 % antes de insertar un pago.
+- Validación de que el proyecto esté abierto antes de crear un contrato o una propuesta.
+- Al crear un contrato: proyecto a `ejecucion`, propuesta aceptada y las demás rechazadas.
+- Al completar un contrato: proyecto a `finalizado`. Al cancelarlo, el proyecto se reabre.
+- Solo se califican contratos completados y solo hay mensajería entre usuarios con contrato activo.
+- No se permite el auto-contrato ni la auto-postulación, ni el borrado físico de proyectos.
+- Auditoría de `contrato`, `pago` y `usuario` (inserciones, actualizaciones y borrados con datos anteriores y nuevos en JSONB).
+
+## API REST
+
+Las rutas protegidas requieren el encabezado `Authorization: Bearer <JWT>`. El payload del token incluye `id_usuario`, `nombre`, `rol` y, según el rol, `id_cliente` o `id_freelancer`.
+
+| Módulo | Rutas |
+| --- | --- |
+| `/api/usuarios` | `POST /registro`, `POST /login`, `POST /login/verificar-2fa`, `POST /login-prueba` (solo desarrollo), `GET /perfil`, `PUT /perfil`, `GET /freelancer/:id` (público), `GET /freelancer/:id/contacto` (cliente con contrato previo) |
+| `/api/proyectos` | `GET /` (filtros `id_categoria`, `presupuesto_min`, `presupuesto_max`), `GET /mios`, `GET /:id`, `POST /`, `PUT /:id`, `PATCH /:id/cancelar`, `DELETE /:id` (administrador) |
+| `/api/propuestas` | `GET /mias/recibidas` (cliente), `GET /mias/enviadas` (freelancer), `GET /proyecto/:idProyecto`, `POST /`, `PATCH /:id/rechazar`, `DELETE /:id` |
+| `/api/contratos` | `POST /aceptar/:idPropuesta`, `GET /mios`, `PATCH /:id/completar`, `PATCH /:id/cancelar` |
+| `/api/pagos` | `POST /`, `PATCH /:id/marcar-pagado`, `GET /contrato/:idContrato` |
+| `/api/mensajes` | `GET /no-leidos`, `POST /`, `GET /conversacion/:idUsuario`, `PATCH /:id/leido` |
+| `/api/calificaciones` | `POST /`, `GET /mias/emitidas`, `GET /usuario/:idUsuario`, `GET /reputacion/:idFreelancer` |
+| `/api` (catálogos) | `GET /categorias`, `GET /profesiones`, `GET /metodos-pago`, `GET /configuracion` (tarifa del IVA). Altas, cambios y bajas solo para administrador |
+| `/api/admin` | `GET /usuarios`, `PATCH /usuarios/:id/desactivar`, `PATCH /usuarios/:id/reactivar`, `GET /auditoria`, `GET /estadisticas` |
+| `/api/estadisticas` | `GET /` (público) |
+
+## Autenticación y 2FA
+
+La sesión se maneja con un JWT. Como segundo factor se usa un enlace de verificación (magic link) que el backend envía por correo con la API de Brevo:
+
+1. `POST /api/usuarios/login` valida correo y contraseña, genera un token aleatorio, guarda solo su hash SHA-256 en `token_2fa` (de un solo uso, con vencimiento) y envía el enlace por correo.
+2. El usuario abre `FRONTEND_URL/login/verificar-correo?token=...`.
+3. La página de Angular llama a `POST /api/usuarios/login/verificar-2fa` con el token. El backend lo consume y devuelve el JWT de sesión.
+
+El JWT se guarda en `localStorage` en el frontend web.
+
+En la versión 1.0 el segundo factor se hacía con Firebase Authentication. Se reemplazó por Brevo para evitar los límites del plan gratuito y mantener toda la lógica en el backend.
+
+Para desarrollo existe `POST /api/usuarios/login-prueba`, que omite el 2FA. Solo funciona si `PERMITIR_LOGIN_PRUEBA=true` y debe desactivarse en producción.
+
+## Validaciones
+
+Las mismas reglas se aplican en el frontend y en el backend, para que no se puedan evitar llamando a la API directamente.
+
+- **Nombre:** exactamente 2 nombres y 2 apellidos para clientes y freelancers, solo letras. El administrador tiene nombre libre.
+- **Correo:** formato válido, rechazo de dominios de prueba, desechables y errores de tipeo frecuentes, y consulta DNS (registro MX) para comprobar que el dominio recibe correo.
+- **Teléfono:** opcional, con formato de Ecuador.
+- **Contraseña:** de 8 a 64 caracteres, con mayúscula, minúscula, número y carácter especial. Sin espacios, sin secuencias (`123`, `abc`), sin repeticiones (`aaa`), sin palabras comunes y sin contener el nombre ni el correo. El frontend muestra cada requisito como un indicador y una barra de fortaleza.
+- **Proyecto:** título de 5 a 150 caracteres, descripción de 20 a 2000, presupuesto positivo con máximo 2 decimales y tope de 1.000.000.
+- **Propuesta:** mensaje de 20 a 1000 caracteres y monto positivo que no supere el presupuesto.
+- **Mensaje:** de 1 a 1000 caracteres.
+- **Calificación:** entero de 1 a 5 y comentario de hasta 500 caracteres.
+
+La política de contraseñas se documentó tomando como referencia NIST, OWASP e ISO/IEC 27001. Los requisitos de calidad siguen la norma ISO/IEC 25010.
 
 ## Requisitos previos
 
-Para ejecutar este proyecto en tu entorno local, asegúrate de tener instalado:
-- [Node.js](https://nodejs.org/) (se recomienda la versión LTS)
-- Angular CLI (global): `npm install -g @angular/cli`
-- Una instancia de PostgreSQL (local o en Supabase)
-- Un proyecto de Firebase con **Authentication** habilitado, método **Correo electrónico / enlace de acceso (passwordless)** activado
+- [Node.js](https://nodejs.org/) (versión LTS recomendada).
+- Angular CLI global: `npm install -g @angular/cli`.
+- Una instancia de PostgreSQL (local o Supabase).
+- Una cuenta de [Brevo](https://www.brevo.com/) con una API key y un remitente verificado.
 
-## Instalación y Configuración Local
+## Instalación y configuración local
 
 ### 1. Clonar el repositorio
+
 ```bash
 git clone https://github.com/Steven-Valdiviezo/TaskConnect-Project.git
 cd TaskConnect-Project
 ```
 
-### 2. Levantar el Backend
+### 2. Levantar el backend
+
 ```bash
-cd backend
+cd Backend
 npm install
 ```
 
-Esto instala, entre otras, las siguientes dependencias clave: `express`, `pg`, `bcryptjs`, `jsonwebtoken`, `firebase-admin`, `cors`, `dotenv`. Como devDependency se usa `nodemon` para desarrollo.
+Crea un archivo `.env` en `Backend` (ver [Variables de entorno](#variables-de-entorno)). Está ignorado por Git: **nunca lo subas al repositorio.**
 
-**Credenciales de Firebase Admin:** descarga el archivo de credenciales de servicio desde la consola de Firebase (*Configuración del proyecto → Cuentas de servicio → Generar nueva clave privada*), y colócalo en la raíz de `backend` como `serviceAccountKey.json` <!-- revisar: confirma el nombre/ruta exacta que usa tu firebaseAdmin.util.js -->. Este archivo está ignorado por Git por seguridad — **nunca lo subas al repositorio.**
+### 3. Levantar el frontend
 
-**Variables de entorno:** en la carpeta `backend`, crea un archivo `.env` (ver sección [Variables de entorno](#variables-de-entorno)). El archivo `.env` está ignorado por Git por seguridad.
+En otra terminal:
 
-### 3. Levantar el Frontend
-Abre una nueva pestaña en tu terminal y ejecuta:
 ```bash
-cd frontend
+cd Frontend
 npm install
 ```
 
-Configura el objeto `firebaseConfig` (apiKey, authDomain, projectId, etc., obtenidos de la consola de Firebase) en `src/environments/environment.ts` y `environment.prod.ts` <!-- revisar: ajusta la ruta exacta si tu configuración de Firebase vive en otro archivo -->, junto con la URL de la API (`apiUrl`).
-
-También recuerda agregar el dominio desde el que sirvas el frontend (por ejemplo `localhost` en desarrollo, o tu dominio de Vercel en producción) a **Authorized domains** dentro de Firebase Authentication — si no, el login con 2FA fallará.
+Configura la URL de la API (`apiUrl`) en `src/environments/environment.ts` y `environment.prod.ts`.
 
 ## Variables de entorno
 
-Ejemplo de `.env` para `backend/.env`:
+Ejemplo de `Backend/.env`:
 
-```env
+```
 # Servidor
 PORT=3000
 
@@ -135,96 +278,98 @@ DB_HOST=localhost
 DB_DATABASE=taskconnect
 DB_PASSWORD=tu_password
 DB_PORT=5432
-# DB_SSL=true   # descomenta si tu conexión a Supabase/Render lo requiere <!-- revisar -->
+# DB_SSL=true   # activar si la conexión a Supabase lo requiere
 
 # JWT
 JWT_SECRET=una_clave_secreta_larga_y_dificil_de_adivinar
 JWT_EXPIRES_IN=1d
 
-# Solo para desarrollo: habilita /login-prueba, que evita el paso de 2FA
-PERMITIR_LOGIN_PRUEBA=true
-
-# Variables para Brevo (2FA)
+# 2FA con Brevo
 BREVO_API_KEY=xkeysib-...
-BREVO_SENDER_EMAIL=tu_gmail_verificado@gmail.com
+BREVO_SENDER_EMAIL=tu_correo_verificado@ejemplo.com
 BREVO_SENDER_NAME=TaskConnect
-FRONTEND_URL=https://tu-app.vercel.app   # en local: http://localhost:4200
+FRONTEND_URL=http://localhost:4200   # en producción: URL de Vercel
 MAGIC_LINK_EXPIRES_MIN=10
+
+# Opcionales
+PERMITIR_LOGIN_PRUEBA=true    # solo desarrollo: habilita /login-prueba (sin 2FA)
+VERIFICAR_DNS_CORREO=true     # false para desarrollar sin internet
 ```
 
-> En producción, `DB_HOST`, `DB_PASSWORD`, etc. corresponden a los datos de conexión que te da Supabase, y `PERMITIR_LOGIN_PRUEBA` debería quedar en `false` o eliminarse.
+En producción, los datos de conexión corresponden a los que entrega Supabase, y `PERMITIR_LOGIN_PRUEBA` debe quedar en `false` o eliminarse.
 
-## Base de datos
+## Ejecución en desarrollo
 
-Los scripts SQL se encuentran documentados en el proyecto y deben ejecutarse **en este orden** sobre una base de datos PostgreSQL vacía:
-
-1. `taskconnect_schema.sql` — crea todas las tablas, restricciones (`PRIMARY KEY`, `FOREIGN KEY`, `CHECK`, `UNIQUE`) y el trigger de cálculo de comisión.
-2. `TASKCONNECT_SQL_FUNCIONES_Y_TRIGGERS.sql` — agrega el resto de funciones y triggers de negocio (validaciones de estado, cascadas, auditoría, reputación, etc.), incluida la tabla `auditoria`.
-
-
-## Autenticación (2FA)
-
-El inicio de sesión se realizaron con dos servicios de envio de correo.
-Para Firbase (Deprecated) es de dos pasos:
-1. El usuario ingresa correo y contraseña (`POST /api/usuarios/login`). Si son válidos, el backend responde con un `preAuthToken` de corta duración (no una sesión completa).
-2. El frontend dispara el enlace de verificación por correo a través de Firebase Authentication. Al confirmarlo, el frontend envía el `preAuthToken` + el `id7Token` de Firebase a `POST /api/usuarios/login/verificar-2fa`, y solo ahí el backend emite el JWT real de sesión.
-
-Para Brevo es de forma similar, lo unico que cambia es que la peticion del envio se la realiza directamente en el backend siguiendo el siguiente flujo:
-1. `POST /login` valida correo y contraseña, genera un token aleatorio, guarda su hash en la BD y envía el link por Brevo.
-2. El usuario abre `FRONTEND_URL/verificar-2fa?token=....`
-3. Esa página de Angular hace `POST /login/verificar-2fa` con el token. El backend lo consume (un solo uso, 10 min) y devuelve el JWT.
- 
-La sesión en sí sigue siendo JWT normal (guardado en `localStorage` en el frontend); Firebase/Brave solo actúa como segundo factor, no reemplaza la gestión de sesión.
-
-## Ejecución en Desarrollo
-
-Para trabajar en el proyecto, necesitarás mantener ambos servicios corriendo simultáneamente en terminales separadas:
+Mantén ambos servicios corriendo en terminales separadas.
 
 **Backend:**
+
 ```bash
-cd backend
-npm run dev # (o npm start, dependiendo de la configuración en package.json)
+cd Backend
+npm run dev    # con nodemon; o npm start
 ```
 
+El servidor arranca desde `src/server.js` y escucha en el puerto definido por `PORT` (3000 por defecto).
+
 **Frontend:**
+
 ```bash
-cd frontend
+cd Frontend
 ng serve
 ```
-La aplicación web estará disponible por defecto en `http://localhost:4200/`.
+
+La aplicación queda disponible en `http://localhost:4200/`.
+
+## Pruebas y verificación
+
+Durante la migración a la arquitectura hexagonal se escribieron scripts de comprobación en `Backend/scripts` que validan cada capa por separado:
+
+- `comprobar-typeorm.js`: los 15 schemas de TypeORM contra la base de datos.
+- `comprobar-dominio.js`: puertos y especificaciones del dominio.
+- `comprobar-repos-a.js` y `comprobar-repos-b.js`: repositorios TypeORM.
+- `comprobar-casos-a.js` a `comprobar-casos-d.js`: casos de uso con repositorios falsos en memoria.
+- `comprobar-presentacion.js`: controllers, rutas y middlewares.
+- `flujo-completo.js`: recorrido de punta a punta de 60 pasos contra la API en ejecución (proyecto, propuesta, contrato, mensajes, pago, calificación, rechazo, retiro, cancelación y auditoría).
+
+Las respuestas de la API nueva se compararon con las de la versión 1.0.9 y no hubo diferencias.
+
+El script `flujo-completo.js` deja proyectos de prueba. Como no se pueden borrar físicamente, se cancelan por la API.
 
 ## Despliegue
 
-El proyecto usa una arquitectura de tres servicios en capas gratuitas:
-
 | Componente | Servicio |
-|---|---|
+| --- | --- |
 | Base de datos (PostgreSQL) | [Supabase](https://supabase.com/) |
 | Backend (Node/Express) | [Render](https://render.com/) |
 | Frontend (Angular) | [Vercel](https://vercel.com/) |
 
-**Limitaciones conocidas del plan gratuito:**
-- Render "duerme" el servicio backend tras un período de inactividad; la primera petición después de eso puede tardar bastante en responder mientras el contenedor arranca.
+**Limitaciones del plan gratuito:**
+
+- Render "duerme" el backend tras un período de inactividad y la primera petición puede tardar bastante.
 - Supabase pausa la base de datos por inactividad prolongada.
 
-Por esto, **antes de una demo en vivo**, conviene "despertar" ambos servicios con antelación (por ejemplo, abriendo la URL del backend en el navegador y entrando al panel de Supabase) para evitar tiempos de espera largos frente al usuario.
+**Antes de una demo en vivo**, conviene despertar ambos servicios (abrir la URL del backend y entrar al panel de Supabase).
 
-Recuerda también, al desplegar:
-- Configurar las variables de entorno de producción en Render (las mismas de la sección [Variables de entorno](#variables-de-entorno), con los datos reales de Supabase).
-- Agregar el dominio de Vercel a **Authorized domains** en Firebase Authentication.
-- Habilitar CORS en el backend para el dominio de producción del frontend (revisa `app.js`, `cors({ origin: ... })`).
+Al desplegar:
 
-## Flujo de Trabajo y Colaboración
+- Configura en Render las variables de entorno de producción, con los datos reales de Supabase y de Brevo.
+- Define `FRONTEND_URL` con el dominio de Vercel, porque el enlace del 2FA se arma con ese valor.
+- El CORS del backend permite `http://localhost:4200` y `FRONTEND_URL`.
 
-Para mantener un historial limpio y un código funcional:
-1. **No hagas commits directos a `main`**. La rama principal es solo para código estable.
-2. **Crea una rama** para tu nueva funcionalidad o corrección: `git checkout -b feature/nombre-de-la-tarea`
-3. Trabajar y guardar, haces tus cambios en el código, guardas y haces commit: `git add .`, `git commit -m "feat: ..."`
-4. Subir la rama a GitHub: `git push origin feature/nombre-de-la-tarea`
-5. Sube tus cambios a tu rama y abre un **Pull Request** para revisión antes de integrar el código.
-   Una vez aceptado, vuelves a tu terminal, cambias a main y actualizas:
-   `git checkout main`
-   `git pull origin main`
+## Flujo de trabajo y colaboración
+
+1. **No hagas commits directos a `main`.** La rama principal es solo para código estable.
+2. Crea una rama para cada funcionalidad o corrección: `git checkout -b feature/nombre-de-la-tarea`.
+3. Haz tus cambios y commits: `git add .` y `git commit -m "feat: ..."`.
+4. Sube la rama: `git push origin feature/nombre-de-la-tarea`.
+5. Abre un **Pull Request** para revisión. Una vez aceptado, vuelve a `main` y actualiza: `git checkout main` y `git pull origin main`.
+
+## Hoja de ruta
+
+- **Auditoría de calidad de la versión 1.1** (arquitectura hexagonal), pendiente.
+- **Aplicación móvil** que consuma la API de Render y la base de datos de Supabase, sin cambios en el backend. Está por definir la tecnología, el alcance por rol y cómo se resuelve el enlace del 2FA en el dispositivo.
+- Pasarela de pago real, que sustituiría la simulación actual.
+- Notificaciones push en tiempo real.
 
 ## Equipo
 
@@ -233,6 +378,6 @@ Para mantener un historial limpio y un código funcional:
 - Juan Francisco Sandoval Salazar
 - Steven Paul Valdiviezo Suquilanda
 
-Docente responsable: Ing. John Patricio Orellana Preciado / Ing. Milton Rafael Valarezo Pardo
+Docentes responsables: Ing. Sist. Molina Rios Jimmy Rolando, Phd / Ing. John Patricio Orellana Preciado / Ing. Milton Rafael Valarezo Pardo
 
-Universidad Técnica de Machala, Carrera de Tecnologías de la Información, 2026-E1.
+Universidad Técnica de Machala, Carrera de Tecnologías de la Información, 2026.
