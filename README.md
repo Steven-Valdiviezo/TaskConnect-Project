@@ -137,6 +137,7 @@ Puntos a tener en cuenta:
 - Se configuró el parser de `NUMERIC` (tipo 1700) para que los montos lleguen como número y no como texto.
 - Para cambiar de base de datos o de proveedor de correo basta con escribir un adaptador nuevo que cumpla el puerto, sin tocar los casos de uso.
 
+```text
 Backend/
 └── src/
     ├── application/          # Lógica de aplicación y casos de uso
@@ -161,6 +162,7 @@ Backend/
     └── presentation/         # Capa de exposición HTTP (API REST)
         ├── controllers/      # Controladores de los endpoints
         └── middlewares/      # Autenticación, manejo de errores y defaults
+```
 
 ## Base de datos
 
