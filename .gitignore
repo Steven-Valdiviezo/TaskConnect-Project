@@ -5,3 +5,5 @@
 # Archivos del sistema operativo (Windows/Mac)
 .DS_Store
 Thumbs.db
+
+node_modules/
