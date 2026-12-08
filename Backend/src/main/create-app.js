@@ -1,5 +1,6 @@
 import express from 'express';
 import cors from 'cors';
+import helmet from 'helmet';
 
 import { crearAutenticar } from '../presentation/middlewares/auth.middleware.js';
 import { cuerpoPorDefecto } from '../presentation/middlewares/cuerpo-por-defecto.js';
@@ -18,6 +19,10 @@ import { crearEstadisticasRoutes } from '../presentation/routes/estadisticas.rou
 
 export const crearApp = ({ controllers, tokenService, config }) => {
   const app = express();
+
+  // Seguridad: quita X-Powered-By y agrega cabeceras de seguridad (nosniff, X-Frame-Options, etc.)
+  app.disable('x-powered-by');
+  app.use(helmet());
 
   const origenesPermitidos = [
     'http://localhost:4200',

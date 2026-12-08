@@ -1,10 +1,10 @@
 {
     "name": "taskconnect-api",
-    "version": "1.0.9",
+    "version": "1.1.1",
     "description": "API REST de TaskConnect (Express + PostgreSQL)",
     "main": "src/app.js",
     "type": "module",
-            "scripts": {
+    "scripts": {
         "dev": "nodemon src/server.js",
         "start": "node src/server.js"
     },
@@ -17,6 +17,7 @@
         "dotenv": "^17.4.2",
         "express": "^5.2.1",
         "firebase-admin": "^14.2.0",
+        "helmet": "^8.3.0",
         "jsonwebtoken": "^9.0.3",
         "pg": "^8.22.0"
     },

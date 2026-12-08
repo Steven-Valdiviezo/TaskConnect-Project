@@ -54,6 +54,13 @@
         },
         "serve": {
           "builder": "@angular/build:dev-server",
+          "options": {
+  "headers": {
+    "Content-Security-Policy": "default-src 'self'; script-src 'self' https://cdn.jsdelivr.net https://apis.google.com; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://cdnjs.cloudflare.com; font-src 'self' data: https://cdnjs.cloudflare.com; img-src 'self' data: https:; connect-src 'self' http://localhost:3000 ws://localhost:4200 https://*.googleapis.com https://cdn.jsdelivr.net; frame-src https://*.firebaseapp.com https://accounts.google.com; frame-ancestors 'none'; object-src 'none'; base-uri 'self'; form-action 'self'",
+    "X-Frame-Options": "DENY",
+    "X-Content-Type-Options": "nosniff"
+  }
+},
           "configurations": {
             "production": {
               "buildTarget": "taskconnect:build:production"
@@ -66,6 +73,7 @@
         },
         "test": {
           "builder": "@angular/build:unit-test"
+          
         }
       }
     }
