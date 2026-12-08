@@ -43,6 +43,7 @@ El repositorio es un monorepo con dos módulos: un cliente web en Angular y una 
 | 1.0 | Primera versión funcional: módulos de usuarios, proyectos, propuestas, contratos, pagos, mensajería, calificaciones y administración. Backend en capas (routes, controllers, services, repositories) con `pg`. |
 | 1.0.9 | Versión estable sobre la que se realizó la auditoría de calidad (Ingeniería de Software II). Incluye las mejoras de validaciones, IVA, contraseñas y verificación de correos (ISO/IEC 25010) y el 2FA con Brevo. |
 | 1.1 | El backend se reescribió con arquitectura hexagonal y TypeORM. La API REST y el frontend no cambiaron. Su auditoría de calidad está pendiente. |
+| 1.1.1 | Limpieza del repositorio (dependencias y package.json de la raíz) y actualización de versiones sobre la arquitectura hexagonal. Versión vigente del código. |
 
 ## Tecnologías utilizadas
 
