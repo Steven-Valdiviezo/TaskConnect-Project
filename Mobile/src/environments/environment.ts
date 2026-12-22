@@ -1,16 +1,14 @@
-// This file can be replaced during build by using the `fileReplacements` array.
-// `ng build` replaces `environment.ts` with `environment.prod.ts`.
-// The list of file replacements can be found in `angular.json`.
-
+// Ambiente de DESARROLLO: backend local en la laptop.
+// El celular llega a localhost:3000 gracias a "adb reverse tcp:3000 tcp:3000" (por el cable USB).
 export const environment = {
   production: false,
-};
+  nombreAmbiente: 'desarrollo',
+  apiUrl: 'http://localhost:3000/api',
 
-/*
- * For easier debugging in development mode, you can import the following file
- * to ignore zone related error stack frames such as `zone.run`, `zoneDelegate.invokeTask`.
- *
- * This import should be commented out in production mode because it will have a negative impact
- * on performance if an error is thrown.
- */
-// import 'zone.js/plugins/zone-error';  // Included with Angular CLI.
+  // Tiempo máximo de una petición normal (ms)
+  timeoutMs: 15000,
+  // Reintentos ante fallas de red o servidor caído (no se reintenta un 400/401/403)
+  reintentos: 1,
+  // Tiempo máximo que la pantalla "despertando" espera al servidor (ms)
+  maxEsperaServidorMs: 20000
+};

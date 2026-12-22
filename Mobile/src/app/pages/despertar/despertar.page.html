@@ -1,0 +1,20 @@
+<ion-content class="ion-padding">
+  <div class="centro">
+    <h1 class="marca">TaskConnect</h1>
+
+    @if (cargando()) {
+      <ion-spinner name="crescent"></ion-spinner>
+      <p>Conectando con el servidor... {{ segundos() }} s</p>
+      @if (segundos() >= 5) {
+        <p class="ayuda">El servidor gratuito puede estar dormido. La primera vez puede tardar hasta un minuto.</p>
+      }
+    }
+
+    @if (error()) {
+      <p class="error">{{ error() }}</p>
+      <ion-button (click)="intentar()">Reintentar</ion-button>
+    }
+
+    <small class="ambiente">Ambiente: {{ ambiente }}</small>
+  </div>
+</ion-content>
