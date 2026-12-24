@@ -1,0 +1,8 @@
+/* Mobile/src/app/pages/login/login.page.scss */
+.contenedor { max-width: 420px; margin: 0 auto; padding-top: 48px; }
+.marca { color: var(--ion-color-primary); font-weight: 700; text-align: center; margin-bottom: 4px; }
+.subtitulo { text-align: center; color: var(--ion-color-medium); margin-top: 0; margin-bottom: 24px; }
+.separado { margin-top: 16px; }
+.error { color: var(--ion-color-danger); margin: 12px 0 0; }
+.aviso { font-size: 13px; color: var(--ion-color-medium); text-align: center; }
+.ambiente { display: block; text-align: center; margin-top: 32px; color: var(--ion-color-medium); }

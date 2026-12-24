@@ -1,12 +1,42 @@
-// Se deja 'administrador' en el tipo para que coincida con el backend;
-// la app lo rechazará al iniciar sesión (fase 2), porque solo atiende cliente y freelancer.
+// Copiado de Frontend/src/app/models/usuario.model.ts (solo lo que usa la app)
 export type RolUsuario = 'cliente' | 'freelancer' | 'administrador';
 
-// Datos que viajan dentro del JWT (los arma armarPayload() en el backend)
+export interface Usuario {
+  id_usuario: number;
+  nombre: string;
+  correo: string;
+  telefono?: string;
+  rol: RolUsuario;
+  estado: 'activo' | 'inactivo';
+  fecha_registro: string;
+}
+
+export interface PerfilCliente {
+  id_cliente: number;
+  empresa?: string;
+  direccion?: string;
+}
+
+export interface PerfilFreelancer {
+  id_freelancer: number;
+  id_profesion: number;
+  profesion?: string;
+  descripcion: string;
+  experiencia: number;
+}
+
+// Datos que viajan dentro del JWT
 export interface SesionUsuario {
   id_usuario: number;
   nombre: string;
   rol: RolUsuario;
   id_cliente?: number;
   id_freelancer?: number;
+}
+
+// Respuesta de GET /api/usuarios/perfil (UsuarioController.perfilActual)
+export interface PerfilRespuesta {
+  mensaje: string;
+  usuario: Usuario;
+  perfil: PerfilCliente | PerfilFreelancer | null;
 }

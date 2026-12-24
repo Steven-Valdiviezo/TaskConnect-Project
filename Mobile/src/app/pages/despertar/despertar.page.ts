@@ -4,9 +4,11 @@ import { Router } from '@angular/router';
 import { IonButton, IonContent, IonSpinner } from '@ionic/angular';
 
 import { environment } from '../../../environments/environment';
+import { AuthService } from '../../core/services/auth.service';
 import { ServidorService } from '../../core/services/servidor.service';
 import { SesionService } from '../../core/services/sesion.service';
 import { mensajeDeError } from '../../core/utils/errores';
+
 
 @Component({
   selector: 'app-despertar',
@@ -18,6 +20,7 @@ export class DespertarPage implements OnInit, OnDestroy {
   private readonly servidor = inject(ServidorService);
   private readonly sesion = inject(SesionService);
   private readonly router = inject(Router);
+  private readonly auth = inject(AuthService);
 
   readonly cargando = signal(true);
   readonly error = signal<string | null>(null);
@@ -40,8 +43,8 @@ export class DespertarPage implements OnInit, OnDestroy {
     try {
       await this.sesion.cargar();       // recupera la sesión guardada (si la hay)
       await this.servidor.despertar();  // espera a que Render y la base de datos respondan
-      // En la fase 2 esto irá al login o al panel según el rol; por ahora, a la página de inicio
-      this.router.navigateByUrl('/home', { replaceUrl: true });
+      // con sesión vigente va a su inicio según el rol; sin sesión, al login
+      await this.router.navigateByUrl(this.auth.rutaInicio(), { replaceUrl: true });
     } catch (e) {
       console.warn('No se pudo contactar al servidor', e); // queda en el log del celular (sin datos sensibles)
       this.error.set(mensajeDeError(e));

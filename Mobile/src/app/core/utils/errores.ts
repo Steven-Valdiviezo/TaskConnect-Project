@@ -5,12 +5,18 @@ import { TimeoutError } from 'rxjs';
 // Se lanza cuando el servidor responde, pero no con los datos que esperábamos
 export class RespuestaInvalidaError extends Error {}
 
+// El backend autenticó bien, pero la app móvil no atiende ese rol (administrador)
+export class RolNoPermitidoError extends Error {}
+
 export function mensajeDeError(error: unknown): string {
   if (error instanceof TimeoutError) {
     return 'El servidor tardó demasiado en responder. Inténtalo de nuevo.';
   }
   if (error instanceof RespuestaInvalidaError) {
     return 'El servidor respondió con datos inesperados. Inténtalo más tarde.';
+  }
+  if (error instanceof RolNoPermitidoError) {
+    return 'La app móvil es solo para clientes y freelancers. El administrador usa la versión web.';
   }
   if (error instanceof HttpErrorResponse) {
     if (error.status === 0) return 'No hay conexión con el servidor. Revisa tu internet e inténtalo de nuevo.';

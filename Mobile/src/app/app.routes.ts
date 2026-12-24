@@ -1,14 +1,27 @@
 import type { Routes } from '@angular/router';
 
+import { invitadoGuard, rolGuard } from './core/guards/auth.guard';
+
 export const routes: Routes = [
   {
     path: 'despertar',
     loadComponent: () => import('./pages/despertar/despertar.page').then((m) => m.DespertarPage),
   },
   {
-    path: 'home',
-    loadComponent: () => import('./home/home.page').then((m) => m.HomePage),
+    path: 'login',
+    canActivate: [invitadoGuard],
+    loadComponent: () => import('./pages/login/login.page').then((m) => m.LoginPage),
   },
-  // al abrir la app, primero se despierta al servidor
+  {
+    path: 'cliente',
+    canActivate: [rolGuard('cliente')],
+    loadComponent: () => import('./pages/inicio/inicio.page').then((m) => m.InicioPage),
+  },
+  {
+    path: 'freelancer',
+    canActivate: [rolGuard('freelancer')],
+    loadComponent: () => import('./pages/inicio/inicio.page').then((m) => m.InicioPage),
+  },
   { path: '', redirectTo: 'despertar', pathMatch: 'full' },
+  { path: '**', redirectTo: 'despertar' }, // cualquier ruta desconocida vuelve al inicio
 ];
