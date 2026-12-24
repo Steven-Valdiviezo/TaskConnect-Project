@@ -1,9 +1,14 @@
 # Evidencias – App móvil, fase 1
 
 - Fecha de ejecución: <2026-12-22>
-- Commit evaluado: <hash que salió en git log --oneline -1> (rama feature/app-movil)
+- Commit evaluado: 0fd37b1 (rama feature/app-movil)
 - Dispositivo: Redmi Note 9 Pro · Android 10 (API 29) · MIUI V12 · WebView 158.0.8127.92
 - Ambiente: producción (https://taskconnect-project.onrender.com) salvo E1-1b (desarrollo)
+
+> Nota de trazabilidad: en las capturas, `git log` muestra `b7b7f8a` porque las pruebas se ejecutaron
+> antes de confirmar los cambios de la fase 1. El código probado es el que se confirmó a continuación
+> en `0fd37b1`, sin modificaciones entre la ejecución de las pruebas y el commit. Las evidencias se
+> registraron en `b707706`.
 
 | ID | Requisito | Prueba | Esperado | Obtenido | Estado |
 |---|---|---|---|---|---|
