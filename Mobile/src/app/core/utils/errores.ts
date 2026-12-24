@@ -34,3 +34,9 @@ export function mensajeDeError(error: unknown): string {
   }
   return 'Ocurrió un error inesperado.';
 }
+
+// Comprueba que la API devolvió una lista; si no, la respuesta no es válida (RF-09)
+export function exigirLista<T>(valor: T[] | null | undefined, origen: string): T[] {
+  if (!Array.isArray(valor)) throw new RespuestaInvalidaError(`${origen} no devolvió una lista`);
+  return valor;
+}

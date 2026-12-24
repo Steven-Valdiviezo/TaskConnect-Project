@@ -1,0 +1,66 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/freelancer/proyectos"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Detalle del proyecto</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  @if (cargando()) {
+    <div class="centro"><ion-spinner name="crescent"></ion-spinner></div>
+  }
+
+  @if (!cargando() && error()) {
+    <p class="error">{{ error() }}</p>
+    <ion-button fill="outline" size="small" (click)="cargar()">Reintentar</ion-button>
+  }
+
+  @if (!cargando() && proyecto(); as p) {
+    <ion-badge color="primary">{{ p.nombre_categoria }}</ion-badge>
+    <h2 class="titulo">{{ p.titulo }}</h2>
+    <p class="dato">Cliente: {{ p.nombre_cliente }}</p>
+    <p class="dato">Presupuesto: <strong>${{ p.presupuesto | number: '1.2-2' }}</strong></p>
+    <p class="dato">
+      Publicado: {{ p.fecha_publicacion | date: 'dd/MM/yyyy' }}
+      <!-- fecha_entrega es solo día: se muestra en UTC para que no se corra un día en Ecuador (UTC-5) -->
+      @if (p.fecha_entrega) { · Entrega: {{ p.fecha_entrega | date: 'dd/MM/yyyy' : 'UTC' }} }
+    </p>
+    <p class="descripcion">{{ p.descripcion }}</p>
+
+    @if (miPropuesta(); as mia) {
+      <ion-card color="light">
+        <ion-card-content>
+          Ya enviaste una propuesta de <strong>${{ mia.monto_propuesto | number: '1.2-2' }}</strong>.
+          Estado: <ion-badge [color]="colorEstado(mia.estado)">{{ mia.estado }}</ion-badge>
+        </ion-card-content>
+      </ion-card>
+    } @else if (p.estado !== 'abierto') {
+      <p class="aviso">Este proyecto ya no recibe propuestas (estado: {{ p.estado }}).</p>
+    } @else {
+      <h3>Enviar propuesta</h3>
+      <form [formGroup]="form" (ngSubmit)="enviar()">
+        <ion-input formControlName="monto_propuesto" type="number" inputmode="decimal"
+                   label="Tu monto (USD)" labelPlacement="stacked" fill="outline"
+                   [helperText]="'Máximo $' + p.presupuesto" [errorText]="errorMonto()"></ion-input>
+
+        <ion-textarea formControlName="mensaje" label="Mensaje para el cliente" labelPlacement="stacked"
+                      fill="outline" class="separado" [autoGrow]="true" [counter]="true" maxlength="1000"
+                      helperText="Entre 20 y 1000 caracteres" [errorText]="errorMensaje()"></ion-textarea>
+
+        @if (errorEnvio()) {
+          <p class="error">{{ errorEnvio() }}</p>
+        }
+
+        <ion-button type="submit" expand="block" class="separado" [disabled]="enviando()">
+          @if (enviando()) {
+            <ion-spinner name="dots"></ion-spinner>
+          } @else {
+            Enviar propuesta
+          }
+        </ion-button>
+      </form>
+    }
+  }
+</ion-content>

@@ -1,0 +1,70 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-title>Proyectos abiertos</ion-title>
+  </ion-toolbar>
+  <ion-toolbar>
+    <ion-searchbar placeholder="Buscar por título o descripción" [debounce]="300" (ionInput)="buscar($event)"></ion-searchbar>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <!-- Deslizar hacia abajo para recargar -->
+  <ion-refresher slot="fixed" (ionRefresh)="refrescar($event)">
+    <ion-refresher-content></ion-refresher-content>
+  </ion-refresher>
+
+  <form [formGroup]="filtros" (ngSubmit)="cargar()" class="filtros">
+    <ion-select formControlName="id_categoria" label="Categoría" labelPlacement="stacked" fill="outline"
+                interface="action-sheet" placeholder="Todas">
+      <ion-select-option [value]="null">Todas</ion-select-option>
+      @for (c of categorias(); track c.id_categoria) {
+        <ion-select-option [value]="c.id_categoria">{{ c.nombre_categoria }}</ion-select-option>
+      }
+    </ion-select>
+
+    <div class="fila">
+      <ion-input formControlName="presupuesto_min" type="number" inputmode="decimal"
+                 label="Mínimo ($)" labelPlacement="stacked" fill="outline"></ion-input>
+      <ion-input formControlName="presupuesto_max" type="number" inputmode="decimal"
+                 label="Máximo ($)" labelPlacement="stacked" fill="outline"></ion-input>
+    </div>
+
+    @if (errorFiltros()) {
+      <p class="error">{{ errorFiltros() }}</p>
+    }
+
+    <div class="fila">
+      <ion-button type="submit" size="small">Aplicar</ion-button>
+      <ion-button type="button" size="small" fill="outline" (click)="limpiar()">Limpiar</ion-button>
+    </div>
+  </form>
+
+  @if (cargando() && proyectos().length === 0) {
+    <div class="centro"><ion-spinner name="crescent"></ion-spinner></div>
+  }
+
+  @if (error()) {
+    <p class="error">{{ error() }}</p>
+    <ion-button fill="outline" size="small" (click)="cargar()">Reintentar</ion-button>
+  }
+
+  @for (p of visibles(); track p.id_proyecto) {
+    <ion-card button (click)="abrir(p)">
+      <ion-card-header>
+        <ion-card-subtitle>{{ p.nombre_categoria }}</ion-card-subtitle>
+        <ion-card-title>{{ p.titulo }}</ion-card-title>
+      </ion-card-header>
+      <ion-card-content>
+        <p class="monto">${{ p.presupuesto | number: '1.2-2' }} · publicado el {{ p.fecha_publicacion | date: 'dd/MM/yyyy' }}</p>
+        <p class="descripcion">{{ p.descripcion }}</p>
+        @if (idsPostulados().has(p.id_proyecto)) {
+          <ion-badge color="medium">Ya postulaste</ion-badge>
+        }
+      </ion-card-content>
+    </ion-card>
+  } @empty {
+    @if (!cargando() && !error()) {
+      <p class="vacio">No hay proyectos abiertos con esos filtros.</p>
+    }
+  }
+</ion-content>

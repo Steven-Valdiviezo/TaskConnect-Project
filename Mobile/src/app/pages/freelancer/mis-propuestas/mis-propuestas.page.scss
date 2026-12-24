@@ -1,0 +1,5 @@
+.centro { text-align: center; padding: 24px; }
+.error { color: var(--ion-color-danger); }
+.vacio { text-align: center; color: var(--ion-color-medium); margin-top: 24px; }
+.mensaje { color: var(--ion-color-medium-shade); display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.pie { display: flex; align-items: center; justify-content: space-between; margin-top: 8px; }

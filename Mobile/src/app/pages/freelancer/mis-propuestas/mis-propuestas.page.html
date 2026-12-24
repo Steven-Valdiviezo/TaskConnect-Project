@@ -1,0 +1,54 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-title>Mis propuestas</ion-title>
+  </ion-toolbar>
+  <ion-toolbar>
+    <ion-segment [value]="filtro()" (ionChange)="cambiarFiltro($event)" [scrollable]="true">
+      <ion-segment-button value="todas"><ion-label>Todas</ion-label></ion-segment-button>
+      <ion-segment-button value="pendiente"><ion-label>Pendientes</ion-label></ion-segment-button>
+      <ion-segment-button value="aceptada"><ion-label>Aceptadas</ion-label></ion-segment-button>
+      <ion-segment-button value="rechazada"><ion-label>Rechazadas</ion-label></ion-segment-button>
+    </ion-segment>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <ion-refresher slot="fixed" (ionRefresh)="refrescar($event)">
+    <ion-refresher-content></ion-refresher-content>
+  </ion-refresher>
+
+  @if (cargando() && propuestas().length === 0) {
+    <div class="centro"><ion-spinner name="crescent"></ion-spinner></div>
+  }
+
+  @if (error()) {
+    <p class="error">{{ error() }}</p>
+    <ion-button fill="outline" size="small" (click)="cargar()">Reintentar</ion-button>
+  }
+
+  @for (pr of visibles(); track pr.id_propuesta) {
+    <ion-card>
+      <ion-card-header>
+        <ion-card-subtitle>Enviada el {{ pr.fecha_propuesta | date: 'dd/MM/yyyy' }}</ion-card-subtitle>
+        <ion-card-title>{{ pr.titulo_proyecto }}</ion-card-title>
+      </ion-card-header>
+      <ion-card-content>
+        <p>Tu monto: <strong>${{ pr.monto_propuesto | number: '1.2-2' }}</strong>
+           de ${{ pr.presupuesto_proyecto | number: '1.2-2' }}</p>
+        <p class="mensaje">{{ pr.mensaje }}</p>
+        <div class="pie">
+          <ion-badge [color]="colorEstado(pr.estado)">{{ pr.estado }}</ion-badge>
+          <!-- Una aceptada ya generó contrato: no se puede retirar (el backend también lo impide) -->
+          @if (pr.estado !== 'aceptada') {
+            <ion-button fill="clear" color="danger" size="small"
+                        [disabled]="procesando() === pr.id_propuesta" (click)="retirar(pr)">Retirar</ion-button>
+          }
+        </div>
+      </ion-card-content>
+    </ion-card>
+  } @empty {
+    @if (!cargando() && !error()) {
+      <p class="vacio">No tienes propuestas en este estado.</p>
+    }
+  }
+</ion-content>

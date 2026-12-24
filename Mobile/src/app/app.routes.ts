@@ -20,7 +20,29 @@ export const routes: Routes = [
   {
     path: 'freelancer',
     canActivate: [rolGuard('freelancer')],
-    loadComponent: () => import('./pages/inicio/inicio.page').then((m) => m.InicioPage),
+    loadComponent: () => import('./pages/freelancer/tabs/freelancer-tabs.page').then((m) => m.FreelancerTabsPage),
+    children: [
+      {
+        path: 'proyectos',
+        loadComponent: () => import('./pages/freelancer/proyectos/proyectos.page').then((m) => m.ProyectosPage),
+      },
+      {
+        // la ruta empieza con "proyectos", así que el detalle se abre dentro de esa pestaña
+        path: 'proyectos/:id',
+        loadComponent: () =>
+          import('./pages/freelancer/detalle-proyecto/detalle-proyecto.page').then((m) => m.DetalleProyectoPage),
+      },
+      {
+        path: 'propuestas',
+        loadComponent: () =>
+          import('./pages/freelancer/mis-propuestas/mis-propuestas.page').then((m) => m.MisPropuestasPage),
+      },
+      {
+        path: 'perfil',
+        loadComponent: () => import('./pages/inicio/inicio.page').then((m) => m.InicioPage),
+      },
+      { path: '', redirectTo: 'proyectos', pathMatch: 'full' },
+    ],
   },
   { path: '', redirectTo: 'despertar', pathMatch: 'full' },
   { path: '**', redirectTo: 'despertar' }, // cualquier ruta desconocida vuelve al inicio
