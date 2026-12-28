@@ -19,3 +19,4 @@
 | E3-9 | RF-09, RNF-12 | Enviar con el backend apagado y luego encendido | Mensaje de conexión; una sola propuesta | Se muestra que el error del servidor y se vuelve a enviar sin duplicados | OK |
 | E3-10 | RF-04 | Retirar propuesta pendiente | Confirmación, aviso y desaparece | Se muestra correctamente la retirada | OK |
 | E3-11 | §14.5 (consistencia) | Comparar base, API y app | Mismos datos | Se muestra la comparación correcta en la captura de la evidencia | OK |
+| E3-12 | RF-11 | (Ajuste posterior, commit `<hash del fix>`) Elegir categoría y presupuestos sin botón Aplicar | La lista se filtra sola ~0,5 s después; solo queda "Limpiar filtros" | Se muestra el uso correcto del filtro sin botón | OK |
