@@ -1,6 +1,7 @@
 import { DatePipe, DecimalPipe } from '@angular/common';
 import type { OnInit} from '@angular/core';
 import { Component, computed, inject, signal } from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Router } from '@angular/router';
 import type { RefresherCustomEvent, ViewWillEnter} from '@ionic/angular';
@@ -9,6 +10,7 @@ import {
   IonContent, IonHeader, IonInput, IonRefresher, IonRefresherContent, IonSearchbar, IonSelect,
   IonSelectOption, IonSpinner, IonTitle, IonToolbar
 } from '@ionic/angular';
+import { debounceTime } from 'rxjs';
 
 import { CatalogoService } from '../../../core/services/catalogo.service';
 import { PropuestaService } from '../../../core/services/propuesta.service';
@@ -17,6 +19,7 @@ import { mensajeDeError } from '../../../core/utils/errores';
 import { aNumero } from '../../../core/utils/formato';
 import type { Categoria } from '../../../models/catalogo.model';
 import type { Proyecto } from '../../../models/proyecto.model';
+
 
 @Component({
   selector: 'app-proyectos',
@@ -51,6 +54,16 @@ export class ProyectosPage implements OnInit, ViewWillEnter {
     presupuesto_max: [null as number | null, [Validators.min(0)]],
   });
 
+    // Número de la última consulta: si llega una respuesta vieja, se descarta
+  private consulta = 0;
+
+  constructor() {
+    // Los filtros se aplican solos 500 ms después del último cambio (sin botón "Aplicar")
+    this.filtros.valueChanges
+      .pipe(debounceTime(500), takeUntilDestroyed())
+      .subscribe(() => void this.cargar());
+  }
+
   // Igual que la web: solo proyectos abiertos y búsqueda por texto en título o descripción
   readonly visibles = computed(() => {
     const t = this.texto().toLowerCase().trim();
@@ -74,16 +87,19 @@ export class ProyectosPage implements OnInit, ViewWillEnter {
   }
 
   async cargar(): Promise<void> {
+    const n = ++this.consulta; // una consulta nueva deja sin efecto las anteriores que sigan en camino
     const f = this.filtros.getRawValue();
     const min = aNumero(f.presupuesto_min);
     const max = aNumero(f.presupuesto_max);
 
     if (this.filtros.invalid) {
       this.errorFiltros.set('Los presupuestos no pueden ser negativos.');
+      this.cargando.set(false);
       return;
     }
     if (min !== null && max !== null && min > max) {
       this.errorFiltros.set('El presupuesto mínimo no puede ser mayor al máximo.');
+      this.cargando.set(false);
       return;
     }
 
@@ -95,18 +111,19 @@ export class ProyectosPage implements OnInit, ViewWillEnter {
         this.proyectosSrv.listar({ id_categoria: f.id_categoria, presupuesto_min: min, presupuesto_max: max }),
         this.propuestasSrv.misEnviadas(),
       ]);
+      if (n !== this.consulta) return; // ya hay una consulta más nueva
       this.proyectos.set(proyectos);
       this.idsPostulados.set(new Set(mias.map((p) => p.id_proyecto)));
     } catch (e) {
-      this.error.set(mensajeDeError(e));
+      if (n === this.consulta) this.error.set(mensajeDeError(e));
     } finally {
-      this.cargando.set(false);
+      if (n === this.consulta) this.cargando.set(false);
     }
   }
 
+  // reset() dispara valueChanges, así que la lista se recarga sola
   limpiar(): void {
     this.filtros.reset({ id_categoria: null, presupuesto_min: null, presupuesto_max: null });
-    void this.cargar();
   }
 
   buscar(evento: Event): void {

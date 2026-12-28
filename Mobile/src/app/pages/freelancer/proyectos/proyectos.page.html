@@ -13,7 +13,7 @@
     <ion-refresher-content></ion-refresher-content>
   </ion-refresher>
 
-  <form [formGroup]="filtros" (ngSubmit)="cargar()" class="filtros">
+  <form [formGroup]="filtros" class="filtros">
     <ion-select formControlName="id_categoria" label="Categoría" labelPlacement="stacked" fill="outline"
                 interface="action-sheet" placeholder="Todas">
       <ion-select-option [value]="null">Todas</ion-select-option>
@@ -34,8 +34,7 @@
     }
 
     <div class="fila">
-      <ion-button type="submit" size="small">Aplicar</ion-button>
-      <ion-button type="button" size="small" fill="outline" (click)="limpiar()">Limpiar</ion-button>
+      <ion-button type="button" size="small" fill="outline" (click)="limpiar()">Limpiar filtros</ion-button>
     </div>
   </form>
 
