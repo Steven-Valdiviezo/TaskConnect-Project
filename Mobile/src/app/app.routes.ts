@@ -15,7 +15,27 @@ export const routes: Routes = [
   {
     path: 'cliente',
     canActivate: [rolGuard('cliente')],
-    loadComponent: () => import('./pages/inicio/inicio.page').then((m) => m.InicioPage),
+    loadComponent: () => import('./pages/cliente/tabs/cliente-tabs.page').then((m) => m.ClienteTabsPage),
+    children: [
+      {
+        path: 'proyectos',
+        loadComponent: () => import('./pages/cliente/mis-proyectos/mis-proyectos.page').then((m) => m.MisProyectosPage),
+      },
+      {
+        path: 'proyectos/:id',
+        loadComponent: () =>
+          import('./pages/cliente/propuestas-proyecto/propuestas-proyecto.page').then((m) => m.PropuestasProyectoPage),
+      },
+      {
+        path: 'contratos',
+        loadComponent: () => import('./pages/contratos/contratos.page').then((m) => m.ContratosPage),
+      },
+      {
+        path: 'perfil',
+        loadComponent: () => import('./pages/inicio/inicio.page').then((m) => m.InicioPage),
+      },
+      { path: '', redirectTo: 'proyectos', pathMatch: 'full' },
+    ],
   },
   {
     path: 'freelancer',
@@ -36,6 +56,10 @@ export const routes: Routes = [
         path: 'propuestas',
         loadComponent: () =>
           import('./pages/freelancer/mis-propuestas/mis-propuestas.page').then((m) => m.MisPropuestasPage),
+      },
+      {
+        path: 'contratos',
+        loadComponent: () => import('./pages/contratos/contratos.page').then((m) => m.ContratosPage),
       },
       {
         path: 'perfil',

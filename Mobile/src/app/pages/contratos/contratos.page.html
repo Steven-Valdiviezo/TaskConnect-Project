@@ -1,0 +1,50 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-title>Mis contratos</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <ion-refresher slot="fixed" (ionRefresh)="refrescar($event)">
+    <ion-refresher-content></ion-refresher-content>
+  </ion-refresher>
+
+  @if (cargando() && contratos().length === 0) {
+    <div class="centro"><ion-spinner name="crescent"></ion-spinner></div>
+  }
+
+  @if (error()) {
+    <p class="error">{{ error() }}</p>
+    <ion-button fill="outline" size="small" (click)="cargar()">Reintentar</ion-button>
+  }
+
+  @for (c of contratos(); track c.id_contrato) {
+    <ion-card>
+      <ion-card-header>
+        <!-- fecha_inicio y fecha_fin son solo día: se muestran en UTC para que no se corran un día -->
+        <ion-card-subtitle>Desde el {{ c.fecha_inicio | date: 'dd/MM/yyyy' : 'UTC' }}</ion-card-subtitle>
+        <ion-card-title>{{ c.titulo_proyecto }}</ion-card-title>
+      </ion-card-header>
+      <ion-card-content>
+        <p>{{ esCliente() ? 'Freelancer' : 'Cliente' }}: <strong>{{ c.nombre_contraparte }}</strong></p>
+        @if (c.monto_propuesto) {
+          <p>Monto acordado: <strong>${{ c.monto_propuesto | number: '1.2-2' }}</strong>
+             de ${{ c.presupuesto | number: '1.2-2' }}</p>
+        }
+        @if (c.fecha_fin) {
+          <p>Finalizó el {{ c.fecha_fin | date: 'dd/MM/yyyy' : 'UTC' }}</p>
+        }
+        <div class="pie">
+          <ion-badge [color]="colorEstado(c.estado)">{{ c.estado }}</ion-badge>
+          @if (esCliente() && c.estado === 'activo') {
+            <ion-button size="small" [disabled]="procesando() !== null" (click)="completar(c)">Marcar completado</ion-button>
+          }
+        </div>
+      </ion-card-content>
+    </ion-card>
+  } @empty {
+    @if (!cargando() && !error()) {
+      <p class="vacio">Todavía no tienes contratos.</p>
+    }
+  }
+</ion-content>

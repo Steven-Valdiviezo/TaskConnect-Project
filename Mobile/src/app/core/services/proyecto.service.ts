@@ -33,4 +33,10 @@ export class ProyectoService {
     if (!r?.proyecto?.id_proyecto) throw new RespuestaInvalidaError('GET /proyectos/:id sin proyecto');
     return r.proyecto;
   }
+  
+  // GET /api/proyectos/mios (solo cliente; el backend filtra por el id_cliente del token)
+  async mios(): Promise<Proyecto[]> {
+    const r = await firstValueFrom(this.http.get<{ proyectos?: Proyecto[] }>(`${this.baseUrl}/mios`));
+    return exigirLista(r?.proyectos, 'GET /proyectos/mios');
+  }
 }

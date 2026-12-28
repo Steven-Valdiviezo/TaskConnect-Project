@@ -28,4 +28,18 @@ export class PropuestaService {
   async retirar(id: number): Promise<void> {
     await firstValueFrom(this.http.delete(`${this.baseUrl}/${id}`));
   }
+
+  // GET /api/propuestas/mias/recibidas (solo cliente). Se usa en lugar de /propuestas/proyecto/:id
+  // porque este sí filtra por el dueño en el servidor (ese otro es un hallazgo pendiente del backend)
+  async recibidas(): Promise<Propuesta[]> {
+    const r = await firstValueFrom(this.http.get<{ propuestas?: Propuesta[] }>(`${this.baseUrl}/mias/recibidas`));
+    return exigirLista(r?.propuestas, 'GET /propuestas/mias/recibidas');
+  }
+
+  // PATCH /api/propuestas/:id/rechazar (solo el cliente dueño y si sigue pendiente)
+  async rechazar(id: number): Promise<Propuesta> {
+    const r = await firstValueFrom(this.http.patch<{ propuesta?: Propuesta }>(`${this.baseUrl}/${id}/rechazar`, {}));
+    if (!r?.propuesta?.id_propuesta) throw new RespuestaInvalidaError('PATCH /propuestas/:id/rechazar sin propuesta');
+    return r.propuesta;
+  }
 }

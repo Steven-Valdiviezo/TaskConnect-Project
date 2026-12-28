@@ -11,3 +11,18 @@ export function colorEstadoPropuesta(estado: string): string {
   if (estado === 'rechazada') return 'medium';
   return 'warning'; // pendiente
 }
+
+// Color de Ionic para el estado de un proyecto
+export function colorEstadoProyecto(estado: string): string {
+  if (estado === 'abierto') return 'primary';
+  if (estado === 'ejecucion') return 'warning';
+  if (estado === 'finalizado') return 'success';
+  return 'medium'; // cancelado
+}
+
+// Color de Ionic para el estado de un contrato
+export function colorEstadoContrato(estado: string): string {
+  if (estado === 'activo') return 'warning';
+  if (estado === 'completado') return 'success';
+  return 'medium'; // cancelado
+}

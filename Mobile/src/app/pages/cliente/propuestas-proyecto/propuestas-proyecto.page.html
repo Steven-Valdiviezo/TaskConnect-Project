@@ -1,0 +1,58 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/cliente/proyectos"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Propuestas recibidas</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  @if (cargando() && !proyecto()) {
+    <div class="centro"><ion-spinner name="crescent"></ion-spinner></div>
+  }
+
+  @if (error()) {
+    <p class="error">{{ error() }}</p>
+    <ion-button fill="outline" size="small" (click)="cargar()">Reintentar</ion-button>
+  }
+
+  @if (proyecto(); as py) {
+    <ion-badge [color]="colorProyecto(py.estado)">{{ py.estado }}</ion-badge>
+    <h2 class="titulo">{{ py.titulo }}</h2>
+    <p class="dato">{{ py.nombre_categoria }} · Presupuesto: <strong>${{ py.presupuesto | number: '1.2-2' }}</strong></p>
+    @if (py.estado !== 'abierto') {
+      <p class="aviso">El proyecto está en estado "{{ py.estado }}": ya no se aceptan ni rechazan propuestas.</p>
+    }
+
+    <h3>{{ propuestas().length }} propuesta(s) · {{ pendientes() }} pendiente(s)</h3>
+
+    @for (pr of propuestas(); track pr.id_propuesta) {
+      <ion-card>
+        <ion-card-header>
+          <ion-card-subtitle>Enviada el {{ pr.fecha_propuesta | date: 'dd/MM/yyyy HH:mm' }}</ion-card-subtitle>
+          <ion-card-title class="nombre">{{ pr.nombre_freelancer }}</ion-card-title>
+        </ion-card-header>
+        <ion-card-content>
+          <p>Ofrece: <strong>${{ pr.monto_propuesto | number: '1.2-2' }}</strong></p>
+          <p class="mensaje">{{ pr.mensaje }}</p>
+          @if (pr.estado_freelancer === 'inactivo') {
+            <p class="error">Este freelancer está inactivo.</p>
+          }
+          <div class="pie">
+            <ion-badge [color]="colorPropuesta(pr.estado)">{{ pr.estado }}</ion-badge>
+            @if (puedeDecidir(pr)) {
+              <div>
+                <ion-button size="small" fill="outline" color="medium"
+                            [disabled]="procesando() !== null" (click)="rechazar(pr)">Rechazar</ion-button>
+                <ion-button size="small" [disabled]="procesando() !== null" (click)="aceptar(pr)">Aceptar</ion-button>
+              </div>
+            }
+          </div>
+        </ion-card-content>
+      </ion-card>
+    } @empty {
+      <p class="vacio">Este proyecto todavía no tiene propuestas.</p>
+    }
+  }
+</ion-content>

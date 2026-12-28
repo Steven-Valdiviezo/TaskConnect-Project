@@ -1,0 +1,9 @@
+.centro { text-align: center; padding: 24px; }
+.titulo { margin: 8px 0 4px; }
+.dato { margin: 0 0 8px; color: var(--ion-color-medium-shade); }
+.aviso { color: var(--ion-color-medium); font-style: italic; }
+.error { color: var(--ion-color-danger); }
+.vacio { text-align: center; color: var(--ion-color-medium); margin-top: 24px; }
+.nombre { font-size: 1.05em; }
+.mensaje { white-space: pre-line; color: var(--ion-color-medium-shade); }
+.pie { display: flex; align-items: center; justify-content: space-between; margin-top: 8px; }
