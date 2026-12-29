@@ -36,8 +36,12 @@ export const routes: Routes = [
         loadComponent: () => import('./pages/contratos/contratos.page').then((m) => m.ContratosPage),
       },
       {
-        // empieza con "contratos", así que la conversación se abre dentro de esa pestaña
-        path: 'contratos/chat/:idUsuario',
+        path: 'mensajes',
+        loadComponent: () => import('./pages/mensajes/mensajes.page').then((m) => m.MensajesPage),
+      },
+      {
+        // empieza con "mensajes", así que la conversación se abre dentro de esa pestaña
+        path: 'mensajes/:idUsuario',
         loadComponent: () => import('./pages/chat/chat.page').then((m) => m.ChatPage),
       },
       {
@@ -72,8 +76,12 @@ export const routes: Routes = [
         loadComponent: () => import('./pages/contratos/contratos.page').then((m) => m.ContratosPage),
       },
       {
-        // empieza con "contratos", así que la conversación se abre dentro de esa pestaña
-        path: 'contratos/chat/:idUsuario',
+        path: 'mensajes',
+        loadComponent: () => import('./pages/mensajes/mensajes.page').then((m) => m.MensajesPage),
+      },
+      {
+        // empieza con "mensajes", así que la conversación se abre dentro de esa pestaña
+        path: 'mensajes/:idUsuario',
         loadComponent: () => import('./pages/chat/chat.page').then((m) => m.ChatPage),
       },
       {

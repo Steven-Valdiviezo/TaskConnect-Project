@@ -1,13 +1,6 @@
-/*
- * App Global CSS
- * ----------------------------------------------------------------------------
- * Put style rules here that you want to apply globally. These styles are for
- * the entire app and not just one component. Additionally, this file can be
- * used as an entry point to import other CSS/Sass files to be included in the
- * output CSS.
- * For more information on global stylesheets, visit the documentation:
- * https://ionicframework.com/docs/layout/global-stylesheets
- */
+// Funciones de Sass para calcular los tonos intermedios de cada tema
+@use 'sass:color';
+@use 'sass:math';
 
 /* Core CSS required for Ionic components to work properly */
 @import "@ionic/angular/css/core.css";
@@ -25,18 +18,10 @@
 @import "@ionic/angular/css/text-transformation.css";
 @import "@ionic/angular/css/flex-utils.css";
 
-/**
- * Ionic Dark Mode
- * -----------------------------------------------------
- * For more info, please see:
- * https://ionicframework.com/docs/theming/dark-mode
- */
+/* Sin el modo oscuro automático de Ionic: los colores los pone el tema de cada rol (más abajo) */
+/* @import '@ionic/angular/css/palettes/dark.system.css'; */
 
-/* @import "@ionic/angular/css/palettes/dark.always.css"; */
-/* @import "@ionic/angular/css/palettes/dark.class.css"; */
-@import '@ionic/angular/css/palettes/dark.system.css';
-
-/* Color principal de TaskConnect (mismo verde de la web) */
+/* Verde de TaskConnect para las pantallas sin sesión (login, verificación, arranque) */
 :root {
   --ion-color-primary: #0d6e56;
   --ion-color-primary-rgb: 13, 110, 86;
@@ -44,4 +29,204 @@
   --ion-color-primary-contrast-rgb: 255, 255, 255;
   --ion-color-primary-shade: #0b614c;
   --ion-color-primary-tint: #257d67;
+}
+
+/* Fondo claro de la web en las pantallas sin sesión */
+ion-content.invitado {
+  --background: #f4faf8;
+}
+
+/* ===================== Temas por rol (mismos colores de la web) ===================== */
+
+// Tonos intermedios entre el fondo y el texto: Ionic los usa en bordes, campos y textos secundarios
+@mixin pasos($fondo, $texto) {
+  @for $i from 1 through 19 {
+    $n: $i * 50;
+    --ion-background-color-step-#{$n}: #{color.mix($texto, $fondo, math.div($n, 10) * 1%)};
+    --ion-text-color-step-#{$n}: #{color.mix($fondo, $texto, math.div($n, 10) * 1%)};
+  }
+}
+
+// Cliente: verde (cliente-shell de la web)
+body.tema-cliente {
+  --tc-fondo: #0d1a14;
+  --tc-barra: #091410;
+  --tc-tarjeta: #142b21;
+  --tc-borde: #1c3c2d;
+  --tc-suave: #0f2619;
+  --tc-texto: #cce8d8;
+  --tc-tenue: #6e9e85;
+  --tc-acento: #5dcaa5;
+
+  --ion-background-color: #0d1a14;
+  --ion-background-color-rgb: 13, 26, 20;
+  --ion-text-color: #cce8d8;
+  --ion-text-color-rgb: 204, 232, 216;
+  @include pasos(#0d1a14, #cce8d8);
+
+  --ion-color-primary: #5dcaa5;
+  --ion-color-primary-rgb: 93, 202, 165;
+  --ion-color-primary-contrast: #04342c;
+  --ion-color-primary-contrast-rgb: 4, 52, 44;
+  --ion-color-primary-shade: #52b291;
+  --ion-color-primary-tint: #6dcfae;
+
+  --ion-color-medium: #6e9e85;
+  --ion-color-medium-rgb: 110, 158, 133;
+  --ion-color-medium-contrast: #0d1a14;
+  --ion-color-medium-contrast-rgb: 13, 26, 20;
+  --ion-color-medium-shade: #618b75;
+  --ion-color-medium-tint: #7da891;
+}
+
+// Freelancer: azul (freelancer-shell de la web)
+body.tema-freelancer {
+  --tc-fondo: #0d1420;
+  --tc-barra: #09121e;
+  --tc-tarjeta: #162234;
+  --tc-borde: #1c2d3c;
+  --tc-suave: #0f1e30;
+  --tc-texto: #cde0f0;
+  --tc-tenue: #6e8fa8;
+  --tc-acento: #60b4e8;
+
+  --ion-background-color: #0d1420;
+  --ion-background-color-rgb: 13, 20, 32;
+  --ion-text-color: #cde0f0;
+  --ion-text-color-rgb: 205, 224, 240;
+  @include pasos(#0d1420, #cde0f0);
+
+  --ion-color-primary: #60b4e8;
+  --ion-color-primary-rgb: 96, 180, 232;
+  --ion-color-primary-contrast: #0c447c;
+  --ion-color-primary-contrast-rgb: 12, 68, 124;
+  --ion-color-primary-shade: #549ecc;
+  --ion-color-primary-tint: #70bcea;
+
+  --ion-color-medium: #6e8fa8;
+  --ion-color-medium-rgb: 110, 143, 168;
+  --ion-color-medium-contrast: #0d1420;
+  --ion-color-medium-contrast-rgb: 13, 20, 32;
+  --ion-color-medium-shade: #617e94;
+  --ion-color-medium-tint: #7d9ab1;
+}
+
+// Lo que comparten los dos temas
+body.tema-cliente,
+body.tema-freelancer {
+  --tc-cabecera: #04342c;
+  --tc-cabecera-texto: #9fe1cb;
+
+  // insignias de estado parecidas a las de la web
+  --ion-color-warning: #faeeda;
+  --ion-color-warning-rgb: 250, 238, 218;
+  --ion-color-warning-contrast: #633806;
+  --ion-color-warning-contrast-rgb: 99, 56, 6;
+  --ion-color-warning-shade: #dcd1c0;
+  --ion-color-warning-tint: #fbf0de;
+
+  --ion-color-success: #eaf3de;
+  --ion-color-success-rgb: 234, 243, 222;
+  --ion-color-success-contrast: #27500a;
+  --ion-color-success-contrast-rgb: 39, 80, 10;
+  --ion-color-success-shade: #ced6c3;
+  --ion-color-success-tint: #ecf4e1;
+
+  // rojo más claro para que se lea sobre fondo oscuro
+  --ion-color-danger: #f28b82;
+  --ion-color-danger-rgb: 242, 139, 130;
+  --ion-color-danger-contrast: #2b0b0b;
+  --ion-color-danger-contrast-rgb: 43, 11, 11;
+  --ion-color-danger-shade: #d57a72;
+  --ion-color-danger-tint: #f39790;
+
+  --ion-card-background: var(--tc-tarjeta);
+  --ion-item-background: var(--tc-tarjeta);
+  --ion-overlay-background-color: var(--tc-tarjeta);
+  --ion-toolbar-background: var(--tc-cabecera);
+  --ion-toolbar-color: var(--tc-cabecera-texto);
+  --ion-tab-bar-background: var(--tc-barra);
+  --ion-tab-bar-color: var(--tc-tenue);
+  --ion-tab-bar-color-selected: var(--tc-acento);
+  --ion-tab-bar-border-color: var(--tc-borde);
+  --ion-border-color: var(--tc-borde);
+  --ion-placeholder-color: var(--tc-tenue);
+
+  // las cabeceras usan color="primary"; en los temas llevan el verde oscuro de la web
+  ion-toolbar.ion-color-primary {
+    --ion-color-base: var(--tc-cabecera) !important;
+    --ion-color-contrast: var(--tc-cabecera-texto) !important;
+  }
+
+  ion-card {
+    border: 1px solid var(--tc-borde);
+    border-radius: 12px;
+    box-shadow: none;
+    margin-left: 0;
+    margin-right: 0;
+  }
+
+  ion-input,
+  ion-textarea,
+  ion-select {
+    --border-color: var(--tc-borde);
+    --highlight-color-focused: var(--tc-acento);
+  }
+
+  ion-searchbar {
+    --background: var(--tc-barra);
+    --color: var(--tc-texto);
+    --placeholder-color: var(--tc-tenue);
+    --icon-color: var(--tc-tenue);
+  }
+}
+
+/* ===================== Barra inferior desplazable ===================== */
+// Si las secciones no caben, la barra se arrastra hacia los lados (como el menú lateral de la web)
+ion-tab-bar.desplazable {
+  justify-content: flex-start;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+ion-tab-bar.desplazable::-webkit-scrollbar {
+  display: none;
+}
+ion-tab-bar.desplazable ion-tab-button {
+  flex: 1 0 auto; // crecen para llenar, pero no se encogen por debajo de su contenido
+  min-width: 76px;
+  max-width: none;
+}
+// punto de mensajes nuevos, del mismo naranja que la web
+ion-badge.no-leidos {
+  --background: #ef9f27;
+  --color: #2b1a00;
+}
+
+/* ===================== Animaciones ===================== */
+@keyframes tc-entrar {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+// Al cambiar de sección, el contenido entra con un desvanecido y un pequeño desplazamiento
+ion-tabs .ion-page:not(.ion-page-hidden) > ion-content {
+  animation: tc-entrar 0.25s ease-out;
+}
+// El ícono de la sección elegida sube un poco
+ion-tab-button ion-icon {
+  transition: transform 0.2s ease;
+}
+ion-tab-button.tab-selected ion-icon {
+  transform: translateY(-2px) scale(1.12);
+}
+// Quien tenga activada la opción de reducir movimiento en Android no ve animaciones
+@media (prefers-reduced-motion: reduce) {
+  ion-tabs .ion-page:not(.ion-page-hidden) > ion-content {
+    animation: none;
+  }
 }

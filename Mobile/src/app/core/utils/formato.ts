@@ -26,3 +26,14 @@ export function colorEstadoContrato(estado: string): string {
   if (estado === 'completado') return 'success';
   return 'medium'; // cancelado
 }
+
+// Iniciales del nombre para el círculo de avatar (como en la web)
+export function iniciales(nombre?: string | null): string {
+  return (nombre ?? '')
+    .split(' ')
+    .filter(Boolean)
+    .slice(0, 2)
+    .map((p) => p[0])
+    .join('')
+    .toUpperCase();
+}

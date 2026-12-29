@@ -43,7 +43,7 @@ export class NoLeidosService {
         id: CANAL, name: 'Mensajes', description: 'Mensajes nuevos de tus contratos', importance: 4, visibility: 0,
       });
       // al tocar la notificación se abre la pestaña Contratos
-      await LocalNotifications.addListener('localNotificationActionPerformed', () => this.abrirContratos());
+      await LocalNotifications.addListener('localNotificationActionPerformed', () => this.abrirMensajes());
       // al volver a la app se consulta enseguida (sin esperar los 30 s)
       await App.addListener('appStateChange', ({ isActive }) => {
         if (isActive) void this.consultar();
@@ -109,8 +109,8 @@ export class NoLeidosService {
     }
   }
 
-  private abrirContratos(): void {
+  private abrirMensajes(): void {
     if (!this.sesion.estaAutenticado()) return;
-    void this.router.navigateByUrl(this.sesion.rol() === 'cliente' ? '/cliente/contratos' : '/freelancer/contratos');
+    void this.router.navigateByUrl(this.sesion.rol() === 'cliente' ? '/cliente/mensajes' : '/freelancer/mensajes');
   }
 }

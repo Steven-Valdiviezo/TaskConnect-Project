@@ -1,6 +1,5 @@
 import { DatePipe, DecimalPipe } from '@angular/common';
 import { Component, computed, inject, signal } from '@angular/core';
-import { Router } from '@angular/router';
 import type {
   RefresherCustomEvent, ViewWillEnter} from '@ionic/angular';
 import {
@@ -28,7 +27,6 @@ export class ContratosPage implements ViewWillEnter {
   private readonly contratosSrv = inject(ContratoService);
   private readonly sesion = inject(SesionService);
   private readonly aviso = inject(AvisoService);
-  private readonly router = inject(Router);
 
   readonly contratos = signal<Contrato[]>([]);
   readonly cargando = signal(false);
@@ -83,11 +81,5 @@ export class ContratosPage implements ViewWillEnter {
       this.procesando.set(null);
       await this.cargar();
     }
-  }
-
-  abrirChat(c: Contrato): void {
-    if (!c.id_usuario_contraparte) return;
-    const base = this.esCliente() ? '/cliente' : '/freelancer';
-    void this.router.navigate([base, 'contratos', 'chat', c.id_usuario_contraparte]);
   }
 }

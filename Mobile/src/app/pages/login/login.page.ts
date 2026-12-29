@@ -2,8 +2,10 @@ import { Component, inject, signal } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Router } from '@angular/router';
 import {
-  IonButton, IonContent, IonInput, IonInputPasswordToggle, IonItem, IonLabel, IonList, IonSpinner,
+  IonButton, IonContent, IonIcon, IonInput, IonInputPasswordToggle, IonItem, IonLabel, IonSpinner,
 } from '@ionic/angular';
+import { addIcons } from 'ionicons';
+import { briefcase } from 'ionicons/icons';
 
 import { environment } from '../../../environments/environment';
 import { AuthService } from '../../core/services/auth.service';
@@ -16,7 +18,7 @@ import { correoValido } from '../../core/validators/validadores';
   templateUrl: './login.page.html',
   styleUrls: ['./login.page.scss'],
   imports: [
-    ReactiveFormsModule, IonContent, IonInput, IonInputPasswordToggle, IonButton, IonSpinner, IonList, IonItem, IonLabel,
+    ReactiveFormsModule, IonContent, IonInput, IonInputPasswordToggle, IonButton, IonSpinner, IonIcon, IonItem, IonLabel,
   ],
 })
 export class LoginPage {
@@ -39,6 +41,10 @@ export class LoginPage {
   // Cuentas guardadas en este celular (como "Cuentas abiertas" de la web)
   readonly cuentas = this.sesion.cuentas;
   readonly mostrarFormulario = signal(false);
+  
+  constructor() {
+    addIcons({ briefcase });
+  }
 
   // Login real: el backend valida la contraseña y envía el enlace de verificación al correo
   async entrar(): Promise<void> {

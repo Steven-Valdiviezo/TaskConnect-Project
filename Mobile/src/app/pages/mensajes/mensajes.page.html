@@ -1,0 +1,42 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-title>Mensajes</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <ion-refresher slot="fixed" (ionRefresh)="refrescar($event)">
+    <ion-refresher-content></ion-refresher-content>
+  </ion-refresher>
+
+  @if (noLeidos.total() > 0) {
+    <p class="aviso-no-leidos">Tienes {{ noLeidos.total() }} mensaje(s) sin leer.</p>
+  }
+
+  <div class="caja">
+    <p class="titulo">Conversaciones</p>
+
+    @if (cargando() && conversaciones().length === 0) {
+      <div class="centro"><ion-spinner name="crescent"></ion-spinner></div>
+    }
+
+    @if (error()) {
+      <p class="error">{{ error() }}</p>
+      <ion-button fill="outline" size="small" (click)="cargar()">Reintentar</ion-button>
+    }
+
+    @for (conv of conversaciones(); track conv.idUsuario) {
+      <ion-item button lines="none" [detail]="false" class="conv" (click)="abrir(conv)">
+        <div slot="start" class="avatar">{{ iniciales(conv.nombre) }}</div>
+        <ion-label>
+          <h3>{{ conv.nombre }}</h3>
+          <p>{{ conv.proyectos.join(' · ') }}</p>
+        </ion-label>
+      </ion-item>
+    } @empty {
+      @if (!cargando() && !error()) {
+        <p class="vacio">No tienes contratos activos.</p>
+      }
+    }
+  </div>
+</ion-content>

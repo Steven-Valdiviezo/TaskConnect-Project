@@ -1,0 +1,13 @@
+.caja { border: 1px solid var(--tc-borde); border-radius: 12px; background: var(--tc-barra); overflow: hidden; }
+.titulo { color: var(--tc-tenue); font-size: 13px; font-weight: 600; margin: 0; padding: 12px 16px 4px; }
+.conv { --background: transparent; --color: var(--tc-texto); }
+.conv h3 { font-size: 14px; font-weight: 600; color: var(--tc-texto); }
+.conv p { color: var(--tc-tenue); }
+.avatar {
+  width: 34px; height: 34px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
+  font-size: 13px; font-weight: 600; background: var(--tc-borde); color: var(--tc-acento);
+}
+.aviso-no-leidos { color: #ef9f27; font-size: 13px; text-align: center; margin-top: 0; }
+.centro { text-align: center; padding: 16px; }
+.error { color: var(--ion-color-danger); padding: 0 16px; }
+.vacio { color: var(--tc-tenue); font-size: 13px; padding: 0 16px 12px; }

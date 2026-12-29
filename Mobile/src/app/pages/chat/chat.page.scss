@@ -1,9 +1,32 @@
-.centro { text-align: center; padding: 24px; }
-.burbuja { max-width: 80%; margin: 6px 0; padding: 8px 12px; border-radius: 12px; background: var(--ion-color-light); }
-.burbuja.mia { margin-left: auto; background: var(--ion-color-primary); color: #fff; }
-.texto { margin: 0; white-space: pre-line; }
-.hora { display: block; font-size: 11px; opacity: 0.75; margin-top: 2px; text-align: right; }
-.escribir { display: flex; align-items: flex-end; gap: 6px; padding: 0 8px; }
-.escribir ion-textarea { flex: 1; }
-.error { color: var(--ion-color-danger); margin: 4px 12px; font-size: 13px; }
-.nota, .vacio { color: var(--ion-color-medium); text-align: center; font-size: 13px; }
+/* Cabecera con avatar, nombre y proyectos (como la web) */
+.cabecera { display: flex; align-items: center; gap: 10px; min-width: 0; padding-right: 12px; }
+.avatar {
+  width: 34px; height: 34px; border-radius: 50%; flex-shrink: 0; display: flex; align-items: center;
+  justify-content: center; font-size: 13px; font-weight: 600; background: var(--tc-borde); color: var(--tc-acento);
+}
+.datos { min-width: 0; }
+.nombre { margin: 0; font-size: 14px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.datos small { display: block; font-size: 12px; opacity: 0.8; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* Burbujas: las mías a la derecha con el color del rol; las del otro a la izquierda */
+.fila { display: flex; flex-direction: column; align-items: flex-start; margin-bottom: 10px; }
+.fila.mia { align-items: flex-end; }
+.burbuja {
+  max-width: 85%; padding: 8px 12px; border-radius: 10px; font-size: 14px; white-space: pre-line;
+  word-break: break-word; background: var(--tc-suave); color: var(--tc-texto);
+}
+.burbuja.mia { background: var(--tc-borde); color: var(--tc-acento); }
+.meta { font-size: 12px; color: var(--tc-tenue); margin-top: 3px; display: flex; align-items: center; gap: 4px; }
+.meta ion-icon.leido { color: var(--tc-acento); }
+
+/* Barra de escribir con el fondo de la página, no el de la cabecera */
+.pie { --background: var(--tc-fondo); border-top: 1px solid var(--tc-borde); }
+.escribir { display: flex; align-items: flex-end; gap: 8px; padding: 6px 4px; }
+.campo {
+  flex: 1; margin: 0; border: 1px solid var(--tc-borde); border-radius: 8px;
+  --background: var(--tc-barra); --color: var(--tc-texto); --placeholder-color: var(--tc-tenue);
+  --padding-start: 12px; --padding-end: 12px;
+}
+.enviar { margin: 0; height: 42px; --background: var(--tc-acento); --color: var(--tc-cabecera); --border-radius: 8px; }
+.error { color: var(--ion-color-danger); margin: 4px 8px; font-size: 13px; }
+.tenue { color: var(--tc-tenue); text-align: center; font-size: 13px; }

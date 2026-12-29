@@ -1,18 +1,19 @@
-import { DatePipe } from '@angular/common';
 import { Component, computed, effect, inject, signal, untracked, viewChild } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { ActivatedRoute } from '@angular/router';
 import type { ViewWillEnter } from '@ionic/angular';
 import {
-  IonBackButton, IonButton, IonButtons, IonContent, IonFooter, IonHeader, IonSpinner, IonTextarea, IonTitle,
-  IonToolbar,
+  IonBackButton, IonButton, IonButtons, IonContent, IonFooter, IonHeader, IonIcon, IonTextarea, IonToolbar,
 } from '@ionic/angular';
+import { addIcons } from 'ionicons';
+import { checkmarkDoneOutline, checkmarkOutline, send } from 'ionicons/icons';
 
 import { ContratoService } from '../../core/services/contrato.service';
 import { MensajeService } from '../../core/services/mensaje.service';
 import { NoLeidosService } from '../../core/services/no-leidos.service';
 import { SesionService } from '../../core/services/sesion.service';
 import { mensajeDeError } from '../../core/utils/errores';
+import { iniciales } from '../../core/utils/formato';
 import { sinSoloEspacios } from '../../core/validators/validadores';
 import type { Mensaje } from '../../models/mensaje.model';
 
@@ -21,8 +22,8 @@ import type { Mensaje } from '../../models/mensaje.model';
   templateUrl: './chat.page.html',
   styleUrls: ['./chat.page.scss'],
   imports: [
-    ReactiveFormsModule, DatePipe, IonHeader, IonToolbar, IonButtons, IonBackButton, IonTitle, IonContent,
-    IonSpinner, IonFooter, IonTextarea, IonButton,
+    ReactiveFormsModule, IonHeader, IonToolbar, IonButtons, IonBackButton, IonContent, IonFooter, IonTextarea,
+    IonButton, IonIcon,
   ],
 })
 export class ChatPage implements ViewWillEnter {
@@ -36,9 +37,11 @@ export class ChatPage implements ViewWillEnter {
 
   readonly idOtro = Number(this.route.snapshot.paramMap.get('idUsuario'));
   readonly miId = computed(() => this.sesion.usuario()?.id_usuario ?? 0);
-  readonly rutaContratos = computed(() => (this.sesion.rol() === 'cliente' ? '/cliente/contratos' : '/freelancer/contratos'));
+  readonly rutaMensajes = computed(() => (this.sesion.rol() === 'cliente' ? '/cliente/mensajes' : '/freelancer/mensajes'));
+  readonly iniciales = iniciales;
 
-  readonly nombreOtro = signal('Conversación');
+  readonly nombreOtro = signal('');
+  readonly proyectos = signal<string[]>([]);
   readonly hayContratoActivo = signal(false);
   readonly mensajes = signal<Mensaje[]>([]);
   readonly cargando = signal(true);
@@ -51,6 +54,7 @@ export class ChatPage implements ViewWillEnter {
   });
 
   constructor() {
+    addIcons({ checkmarkOutline, checkmarkDoneOutline, send });
     // Si el contador sube con la conversación abierta, se recarga para mostrar lo nuevo
     let anterior = this.noLeidos.total();
     effect(() => {
@@ -68,6 +72,14 @@ export class ChatPage implements ViewWillEnter {
     return m.remitente === this.miId();
   }
 
+  // Igual que la web muestra la hora; si el mensaje no es de hoy, se antepone el día
+  horaDe(fecha: string): string {
+    const d = new Date(fecha);
+    const hora = d.toLocaleTimeString('es', { hour: '2-digit', minute: '2-digit' });
+    if (d.toDateString() === new Date().toDateString()) return hora;
+    return `${d.toLocaleDateString('es', { day: '2-digit', month: '2-digit' })} ${hora}`;
+  }
+
   async cargar(conSpinner = true): Promise<void> {
     if (!Number.isInteger(this.idOtro) || this.idOtro <= 0) {
       this.error.set('Conversación no válida.');
@@ -82,9 +94,11 @@ export class ChatPage implements ViewWillEnter {
         this.contratosSrv.mios(),
       ]);
       const conEsaPersona = contratos.filter((c) => c.id_usuario_contraparte === this.idOtro);
+      const activos = conEsaPersona.filter((c) => c.estado === 'activo');
       this.nombreOtro.set(conEsaPersona[0]?.nombre_contraparte ?? 'Conversación');
+      this.proyectos.set((activos.length ? activos : conEsaPersona).map((c) => c.titulo_proyecto ?? '').filter(Boolean));
       // el trigger del backend solo deja escribir con un contrato activo; aquí solo se oculta el campo
-      this.hayContratoActivo.set(conEsaPersona.some((c) => c.estado === 'activo'));
+      this.hayContratoActivo.set(activos.length > 0);
       this.mensajes.set(conversacion);
       await this.marcarLeidos(conversacion);
       this.bajar();
@@ -108,7 +122,7 @@ export class ChatPage implements ViewWillEnter {
       this.form.reset();
       await this.cargar(false);
     } catch (e) {
-      this.error.set(mensajeDeError(e)); // ej. "Solo pueden intercambiar mensajes usuarios con un contrato activo."
+      this.error.set(mensajeDeError(e));
     } finally {
       this.enviando.set(false);
     }
