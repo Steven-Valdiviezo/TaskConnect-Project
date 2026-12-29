@@ -50,4 +50,8 @@ export class InicioPage implements OnInit {
   async salir(): Promise<void> {
     await this.auth.cerrarSesion();
   }
+
+  async cambiarCuenta(): Promise<void> {
+    await this.auth.cambiarCuenta();
+  }
 }

@@ -5,10 +5,10 @@ import { IonButton, IonContent, IonSpinner } from '@ionic/angular';
 
 import { environment } from '../../../environments/environment';
 import { AuthService } from '../../core/services/auth.service';
+import { EnlaceService } from '../../core/services/enlace.service';
 import { ServidorService } from '../../core/services/servidor.service';
 import { SesionService } from '../../core/services/sesion.service';
 import { mensajeDeError } from '../../core/utils/errores';
-
 
 @Component({
   selector: 'app-despertar',
@@ -21,6 +21,7 @@ export class DespertarPage implements OnInit, OnDestroy {
   private readonly sesion = inject(SesionService);
   private readonly router = inject(Router);
   private readonly auth = inject(AuthService);
+  private readonly enlace = inject(EnlaceService);
 
   readonly cargando = signal(true);
   readonly error = signal<string | null>(null);
@@ -44,7 +45,11 @@ export class DespertarPage implements OnInit, OnDestroy {
       await this.sesion.cargar();       // recupera la sesión guardada (si la hay)
       await this.servidor.despertar();  // espera a que Render y la base de datos respondan
       // con sesión vigente va a su inicio según el rol; sin sesión, al login
-      await this.router.navigateByUrl(this.auth.rutaInicio(), { replaceUrl: true });
+      
+      // si la app se abrió desde el enlace del correo, primero se termina ese inicio de sesión
+      const destino = this.enlace.tokenPendiente() ? '/verificar-correo' : this.auth.rutaInicio();
+      await this.router.navigateByUrl(destino, { replaceUrl: true });
+
     } catch (e) {
       console.warn('No se pudo contactar al servidor', e); // queda en el log del celular (sin datos sensibles)
       this.error.set(mensajeDeError(e));

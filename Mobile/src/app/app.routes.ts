@@ -13,6 +13,11 @@ export const routes: Routes = [
     loadComponent: () => import('./pages/login/login.page').then((m) => m.LoginPage),
   },
   {
+    // sin guardia: también sirve para agregar otra cuenta cuando ya hay una sesión abierta
+    path: 'verificar-correo',
+    loadComponent: () => import('./pages/verificar-correo/verificar-correo.page').then((m) => m.VerificarCorreoPage),
+  },
+  {
     path: 'cliente',
     canActivate: [rolGuard('cliente')],
     loadComponent: () => import('./pages/cliente/tabs/cliente-tabs.page').then((m) => m.ClienteTabsPage),

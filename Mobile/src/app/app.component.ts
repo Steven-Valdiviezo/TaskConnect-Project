@@ -1,5 +1,7 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { IonApp, IonRouterOutlet } from '@ionic/angular';
+
+import { EnlaceService } from './core/services/enlace.service';
 
 @Component({
   selector: 'app-root',
@@ -7,5 +9,8 @@ import { IonApp, IonRouterOutlet } from '@ionic/angular';
   imports: [IonApp, IonRouterOutlet],
 })
 export class AppComponent {
-  constructor() {}
+  constructor() {
+    // Escucha los enlaces del login desde que arranca la app
+    void inject(EnlaceService).iniciar();
+  }
 }

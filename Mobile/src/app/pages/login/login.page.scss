@@ -6,3 +6,7 @@
 .error { color: var(--ion-color-danger); margin: 12px 0 0; }
 .aviso { font-size: 13px; color: var(--ion-color-medium); text-align: center; }
 .ambiente { display: block; text-align: center; margin-top: 32px; color: var(--ion-color-medium); }
+.avatar {
+  width: 36px; height: 36px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
+  background: var(--ion-color-primary); color: #fff; font-weight: 600; font-size: 14px;
+}

@@ -1,39 +1,71 @@
 <ion-content class="ion-padding">
   <div class="contenedor">
     <h1 class="marca">TaskConnect</h1>
-    <p class="subtitulo">Inicia sesión con tu correo y contraseña</p>
 
-    <form [formGroup]="form" (ngSubmit)="entrarPrueba()">
-      <ion-input
-        formControlName="correo" type="email" inputmode="email" autocomplete="email"
-        label="Correo electrónico" labelPlacement="stacked" fill="outline"
-        placeholder="usuario@correo.com" errorText="Escribe un correo válido">
-      </ion-input>
-
-      <ion-input
-        formControlName="contrasena" type="password" autocomplete="current-password"
-        label="Contraseña" labelPlacement="stacked" fill="outline" class="separado"
-        errorText="La contraseña es obligatoria">
-        <ion-input-password-toggle slot="end"></ion-input-password-toggle>
-      </ion-input>
+    @if (cuentas().length && !mostrarFormulario()) {
+      <p class="subtitulo">Elige una cuenta guardada en este celular</p>
+      <ion-list lines="full">
+        @for (c of cuentas(); track c.usuario.id_usuario) {
+          <ion-item button [detail]="false" (click)="usarCuenta(c.usuario.id_usuario)">
+            <div slot="start" class="avatar">{{ iniciales(c.usuario.nombre) }}</div>
+            <ion-label>
+              <h3>{{ c.usuario.nombre }}</h3>
+              <p>{{ c.usuario.rol }}</p>
+            </ion-label>
+            <ion-button slot="end" fill="clear" color="danger" size="small"
+                        (click)="quitarCuenta(c.usuario.id_usuario, $event)">Quitar</ion-button>
+          </ion-item>
+        }
+      </ion-list>
 
       @if (error()) {
         <p class="error">{{ error() }}</p>
       }
+      <ion-button expand="block" fill="outline" class="separado" (click)="mostrarFormulario.set(true)">
+        Usar otra cuenta
+      </ion-button>
+    } @else {
+      <p class="subtitulo">Inicia sesión con tu correo y contraseña</p>
 
-      @if (loginPruebaDisponible) {
+      <form [formGroup]="form" (ngSubmit)="entrar()">
+        <ion-input
+          formControlName="correo" type="email" inputmode="email" autocomplete="email"
+          label="Correo electrónico" labelPlacement="stacked" fill="outline"
+          placeholder="usuario@correo.com" errorText="Escribe un correo válido">
+        </ion-input>
+
+        <ion-input
+          formControlName="contrasena" type="password" autocomplete="current-password"
+          label="Contraseña" labelPlacement="stacked" fill="outline" class="separado"
+          errorText="La contraseña es obligatoria">
+          <ion-input-password-toggle slot="end"></ion-input-password-toggle>
+        </ion-input>
+
+        @if (error()) {
+          <p class="error">{{ error() }}</p>
+        }
+
         <ion-button type="submit" expand="block" class="separado" [disabled]="cargando()">
           @if (cargando()) {
             <ion-spinner name="dots"></ion-spinner>
           } @else {
-            Entrar (modo de prueba)
+            Entrar
           }
         </ion-button>
-        <p class="aviso">Modo de prueba: entra sin verificación por correo. Solo existe en el ambiente de desarrollo.</p>
-      } @else {
-        <p class="aviso">El inicio de sesión con verificación por correo se habilitará en la próxima versión.</p>
+        <p class="aviso">Te enviaremos un enlace de verificación a tu correo.</p>
+
+        @if (loginPruebaDisponible) {
+          <ion-button type="button" expand="block" fill="outline" [disabled]="cargando()" (click)="entrarPrueba()">
+            Entrar sin correo (modo de prueba)
+          </ion-button>
+          <p class="aviso">Solo existe en el ambiente de desarrollo.</p>
+        }
+      </form>
+
+      @if (cuentas().length) {
+        <ion-button fill="clear" size="small" (click)="mostrarFormulario.set(false)">← Volver a mis cuentas</ion-button>
       }
-    </form>
+    }
 
     <small class="ambiente">Ambiente: {{ ambiente }}</small>
   </div>
