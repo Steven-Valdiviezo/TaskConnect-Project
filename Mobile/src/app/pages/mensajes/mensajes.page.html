@@ -9,8 +9,8 @@
     <ion-refresher-content></ion-refresher-content>
   </ion-refresher>
 
-  @if (noLeidos.total() > 0) {
-    <p class="aviso-no-leidos">Tienes {{ noLeidos.total() }} mensaje(s) sin leer.</p>
+  @if (remitentesNuevos().length) {
+    <p class="aviso-no-leidos">Mensajes nuevos de: {{ remitentesNuevos().join(', ') }}</p>
   }
 
   <div class="caja">
@@ -26,12 +26,18 @@
     }
 
     @for (conv of conversaciones(); track conv.idUsuario) {
-      <ion-item button lines="none" [detail]="false" class="conv" (click)="abrir(conv)">
+      <ion-item button lines="none" [detail]="false" class="conv" [class.nueva]="conv.noLeidos > 0" (click)="abrir(conv)">
         <div slot="start" class="avatar">{{ iniciales(conv.nombre) }}</div>
         <ion-label>
           <h3>{{ conv.nombre }}</h3>
-          <p>{{ conv.proyectos.join(' · ') }}</p>
+          <p class="proyectos">{{ conv.proyectos.join(' · ') }}</p>
+          @if (conv.ultimo) {
+            <p class="ultimo">{{ conv.ultimo }}</p>
+          }
         </ion-label>
+        @if (conv.noLeidos > 0) {
+          <ion-badge slot="end" class="no-leidos">{{ conv.noLeidos }}</ion-badge>
+        }
       </ion-item>
     } @empty {
       @if (!cargando() && !error()) {
