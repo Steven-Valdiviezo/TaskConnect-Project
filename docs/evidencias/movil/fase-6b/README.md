@@ -22,3 +22,4 @@
 | E6b-6 | RF-13 | Globo y notificación | Globo naranja en Mensajes; notificación abre Mensajes | Se muestra correctamente el globo del mensaje | OK |
 | E6b-7 | RNF-07 | Video de navegación | Transición animada entre secciones | En el video se puede observar el movimiento de navegación implementado correctamente | OK |
 | E6b-8 | RNF-07 | Alerta de confirmación | Con los colores del tema | Concuerda con el tema del rol correctamente | OK |
+| E6b-9 | RF-13 | (Ajuste, commit 434566e) Mensaje nuevo de Lucía | Fila de Lucía arriba, en naranja, con globo y vista previa; aviso con su nombre | Se muestra de quien es el mensaje enviado, gracias a la corrección aplicada | OK |
