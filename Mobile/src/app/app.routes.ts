@@ -23,6 +23,10 @@ export const routes: Routes = [
     loadComponent: () => import('./pages/cliente/tabs/cliente-tabs.page').then((m) => m.ClienteTabsPage),
     children: [
       {
+        path: 'dashboard',
+        loadComponent: () => import('./pages/cliente/dashboard/dashboard.page').then((m) => m.DashboardClientePage),
+      },
+      {
         path: 'proyectos',
         loadComponent: () => import('./pages/cliente/mis-proyectos/mis-proyectos.page').then((m) => m.MisProyectosPage),
       },
@@ -30,6 +34,14 @@ export const routes: Routes = [
         path: 'proyectos/:id',
         loadComponent: () =>
           import('./pages/cliente/propuestas-proyecto/propuestas-proyecto.page').then((m) => m.PropuestasProyectoPage),
+      },
+      {
+        path: 'publicar',
+        loadComponent: () => import('./pages/cliente/publicar/publicar.page').then((m) => m.PublicarProyectoPage),
+      },
+      {
+        path: 'propuestas',
+        loadComponent: () => import('./pages/cliente/propuestas/propuestas.page').then((m) => m.PropuestasClientePage),
       },
       {
         path: 'contratos',
@@ -40,15 +52,23 @@ export const routes: Routes = [
         loadComponent: () => import('./pages/mensajes/mensajes.page').then((m) => m.MensajesPage),
       },
       {
-        // empieza con "mensajes", así que la conversación se abre dentro de esa pestaña
         path: 'mensajes/:idUsuario',
         loadComponent: () => import('./pages/chat/chat.page').then((m) => m.ChatPage),
+      },
+      {
+        path: 'pagos',
+        loadComponent: () => import('./pages/cliente/pagos/pagos.page').then((m) => m.PagosClientePage),
+      },
+      {
+        path: 'calificaciones',
+        loadComponent: () =>
+          import('./pages/cliente/calificaciones/calificaciones.page').then((m) => m.CalificacionesPage),
       },
       {
         path: 'perfil',
         loadComponent: () => import('./pages/inicio/inicio.page').then((m) => m.InicioPage),
       },
-      { path: '', redirectTo: 'proyectos', pathMatch: 'full' },
+      { path: '', redirectTo: 'dashboard', pathMatch: 'full' }, // al entrar, el dashboard (como la web)
     ],
   },
   {

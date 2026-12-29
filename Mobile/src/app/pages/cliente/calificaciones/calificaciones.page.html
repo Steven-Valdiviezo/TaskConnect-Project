@@ -1,0 +1,74 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-title>Calificaciones</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <ion-refresher slot="fixed" (ionRefresh)="refrescar($event)">
+    <ion-refresher-content></ion-refresher-content>
+  </ion-refresher>
+
+  @if (error()) {
+    <p class="error-texto">{{ error() }}</p>
+  }
+
+  @if (pendientes().length) {
+    <p class="seccion">Pendientes de calificar</p>
+    @for (c of pendientes(); track c.id_contrato) {
+      @let b = borrador(c.id_contrato);
+      <ion-card>
+        <ion-card-content>
+          <p style="margin: 0; font-weight: 600">{{ c.nombre_contraparte }} — {{ c.titulo_proyecto }}</p>
+          <p class="tenue" style="margin-top: 0">Contrato completado · pendiente de calificación</p>
+
+          <div class="estrellas" role="group" aria-label="Puntuación">
+            @for (n of estrellas; track n) {
+              <button type="button" class="estrella" [attr.aria-label]="n + ' estrellas'"
+                      (click)="fijarPuntuacion(c.id_contrato, n)">
+                <ion-icon [name]="n <= b.puntuacion ? 'star' : 'star-outline'"></ion-icon>
+              </button>
+            }
+          </div>
+
+          <ion-textarea fill="outline" label="Comentario (opcional)" labelPlacement="stacked"
+                        placeholder="Comparte tu experiencia..." [value]="b.comentario"
+                        (ionInput)="fijarComentario(c.id_contrato, $event)" [counter]="true" maxlength="500"
+                        [autoGrow]="true" style="margin-top: 8px"></ion-textarea>
+
+          <div class="acciones">
+            <ion-button size="small" [disabled]="enviando() === c.id_contrato" (click)="calificar(c)">
+              Enviar calificación
+            </ion-button>
+          </div>
+        </ion-card-content>
+      </ion-card>
+    }
+  }
+
+  <p class="seccion">Calificaciones que diste</p>
+  @for (item of yaCalificados(); track item.cal.id_calificacion) {
+    <ion-card>
+      <ion-card-content>
+        <div class="acciones" style="justify-content: space-between; margin-top: 0">
+          <div>
+            <p style="margin: 0; font-weight: 600">{{ item.contrato?.nombre_contraparte ?? 'Freelancer' }}</p>
+            <p class="tenue" style="margin: 0">
+              {{ item.contrato?.titulo_proyecto ?? 'Contrato #' + item.cal.id_contrato }} · {{ item.cal.fecha | date: 'MM/yyyy' }}
+            </p>
+          </div>
+          <div class="estrellas fijas">
+            @for (n of estrellas; track n) {
+              <ion-icon [name]="n <= item.cal.puntuacion ? 'star' : 'star-outline'"></ion-icon>
+            }
+          </div>
+        </div>
+        @if (item.cal.comentario) {
+          <p style="margin-bottom: 0">"{{ item.cal.comentario }}"</p>
+        }
+      </ion-card-content>
+    </ion-card>
+  } @empty {
+    <p class="tenue">Todavía no calificas a ningún freelancer.</p>
+  }
+</ion-content>

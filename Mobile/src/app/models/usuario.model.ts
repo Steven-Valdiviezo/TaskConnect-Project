@@ -40,3 +40,15 @@ export interface PerfilRespuesta {
   usuario: Usuario;
   perfil: PerfilCliente | PerfilFreelancer | null;
 }
+
+export interface PerfilPublicoFreelancer {
+  id_freelancer: number;
+  nombre: string;
+  fecha_registro: string;
+  profesion: string;
+  descripcion: string;
+  experiencia: number;
+  contratos_completados: number;
+  correo?: string;
+  telefono?: string;
+}

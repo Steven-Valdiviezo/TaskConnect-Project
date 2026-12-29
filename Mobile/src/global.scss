@@ -230,3 +230,33 @@ ion-tab-button.tab-selected ion-icon {
     animation: none;
   }
 }
+
+/* ===================== Piezas comunes de las pantallas (como en la web) ===================== */
+// Tarjetas de cifras del dashboard y de pagos
+.cifras { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 16px; }
+.cifra { background: var(--tc-tarjeta); border: 1px solid var(--tc-borde); border-radius: 12px; padding: 12px; }
+.cifra.ancha { grid-column: 1 / -1; }
+.cifra small { display: block; color: var(--tc-tenue); font-size: 12px; }
+.cifra strong { display: block; color: var(--tc-texto); font-size: 22px; font-weight: 600; margin: 2px 0; }
+.cifra .nota { display: block; color: var(--tc-tenue); font-size: 11px; }
+.cifra.alerta strong { color: #ef9f27; }
+.seccion { color: var(--tc-texto); font-size: 15px; font-weight: 600; margin: 12px 0 8px; }
+
+// Desglose de montos (contratos, pagos y registrar pago)
+.desglose { border-top: 1px solid var(--tc-borde); margin-top: 10px; padding-top: 8px; font-size: 13px; }
+.linea { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 2px 0; color: var(--tc-tenue); }
+.linea.comision { color: #ef9f27; }
+.linea.total { color: var(--tc-texto); font-weight: 600; }
+.linea.acento { color: var(--tc-acento); font-weight: 600; }
+
+// Botones al pie de una tarjeta
+.acciones { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 6px; margin-top: 10px; }
+.acciones ion-button { margin: 0; }
+
+// Estrellas de calificación (naranja como la web)
+.estrellas { display: flex; gap: 2px; color: #ef9f27; font-size: 24px; }
+.estrellas.fijas { font-size: 16px; }
+.estrella { background: none; border: 0; padding: 2px; color: inherit; font-size: inherit; }
+
+// Errores de validación de campos
+.error-texto { color: var(--ion-color-danger); font-size: 13px; margin: 4px 0 0; }

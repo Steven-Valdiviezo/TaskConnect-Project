@@ -1,0 +1,54 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-title>Perfil del freelancer</ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="cerrar()">Cerrar</ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  @if (cargando()) {
+    <div class="centro"><ion-spinner name="crescent"></ion-spinner></div>
+  } @else if (error()) {
+    <p class="error">{{ error() }}</p>
+  } @else if (perfil(); as p) {
+    <div class="cabeza">
+      <div class="avatar">{{ iniciales(p.nombre) }}</div>
+      <div>
+        <p class="nombre">{{ p.nombre }}</p>
+        <small>{{ p.profesion }} · {{ p.experiencia }} años de experiencia</small>
+      </div>
+    </div>
+
+    <p class="descripcion">{{ p.descripcion }}</p>
+
+    @if (conContacto) {
+      <div class="contacto">
+        <p>Correo: {{ p.correo }}</p>
+        @if (p.telefono) {
+          <p>Teléfono: {{ p.telefono }}</p>
+        }
+      </div>
+    }
+
+    <div class="cifras">
+      <div class="cifra">
+        <small>Contratos completados</small>
+        <strong>{{ p.contratos_completados }}</strong>
+      </div>
+      <div class="cifra">
+        <small>Calificación</small>
+        <strong>
+          @if (reputacion() > 0) {
+            {{ reputacion() | number: '1.1-1' }} ★
+          } @else {
+            Sin calificar
+          }
+        </strong>
+      </div>
+    </div>
+
+    <p class="desde">Miembro desde {{ p.fecha_registro | date: 'MM/yyyy' }}</p>
+  }
+</ion-content>

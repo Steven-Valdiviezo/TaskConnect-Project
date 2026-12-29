@@ -31,4 +31,9 @@ export class ContratoService {
     if (!r?.contrato?.id_contrato) throw new RespuestaInvalidaError('PATCH /contratos/:id/completar sin contrato');
     return r.contrato;
   }
+
+  // PATCH /api/contratos/:id/cancelar — el trigger vuelve a abrir el proyecto
+  async cancelar(id: number): Promise<void> {
+    await firstValueFrom(this.http.patch(`${this.baseUrl}/${id}/cancelar`, {}));
+  }
 }

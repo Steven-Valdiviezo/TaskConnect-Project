@@ -1,6 +1,9 @@
 <ion-header>
   <ion-toolbar color="primary">
     <ion-title>Mis proyectos</ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="publicar()">+ Publicar</ion-button>
+    </ion-buttons>
   </ion-toolbar>
 </ion-header>
 
@@ -30,11 +33,17 @@
           <ion-badge [color]="colorEstado(p.estado)">{{ p.estado }}</ion-badge>
           <span class="propuestas">{{ p.total_propuestas ?? 0 }} propuesta(s)</span>
         </div>
+        @if (p.estado === 'abierto') {
+          <div class="acciones">
+            <ion-button size="small" fill="outline" color="danger" [disabled]="procesando() === p.id_proyecto"
+                        (click)="cancelar(p, $event)">Cancelar proyecto</ion-button>
+          </div>
+        }
       </ion-card-content>
     </ion-card>
   } @empty {
     @if (!cargando() && !error()) {
-      <p class="vacio">Aún no has publicado proyectos. Puedes publicarlos desde la versión web.</p>
+      <p class="vacio">Aún no has publicado proyectos.</p>
     }
   }
 </ion-content>

@@ -3,7 +3,7 @@ import { Injectable, inject } from '@angular/core';
 import { firstValueFrom } from 'rxjs';
 
 import { environment } from '../../../environments/environment';
-import type { Proyecto } from '../../models/proyecto.model';
+import type { NuevoProyecto, Proyecto } from '../../models/proyecto.model';
 import { RespuestaInvalidaError, exigirLista } from '../utils/errores';
 
 export interface FiltrosProyectos {
@@ -38,5 +38,17 @@ export class ProyectoService {
   async mios(): Promise<Proyecto[]> {
     const r = await firstValueFrom(this.http.get<{ proyectos?: Proyecto[] }>(`${this.baseUrl}/mios`));
     return exigirLista(r?.proyectos, 'GET /proyectos/mios');
+  }
+
+  // POST /api/proyectos (solo cliente; el DTO del backend vuelve a validar todo)
+  async crear(datos: NuevoProyecto): Promise<Proyecto> {
+    const r = await firstValueFrom(this.http.post<{ proyecto?: Proyecto }>(this.baseUrl, datos));
+    if (!r?.proyecto?.id_proyecto) throw new RespuestaInvalidaError('POST /proyectos sin proyecto');
+    return r.proyecto;
+  }
+
+  // PATCH /api/proyectos/:id/cancelar (solo el dueño; cancela proyecto, contrato y propuestas en una transacción)
+  async cancelar(id: number): Promise<void> {
+    await firstValueFrom(this.http.patch(`${this.baseUrl}/${id}/cancelar`, {}));
   }
 }
