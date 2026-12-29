@@ -34,12 +34,19 @@
         @if (c.fecha_fin) {
           <p>Finalizó el {{ c.fecha_fin | date: 'dd/MM/yyyy' : 'UTC' }}</p>
         }
+
         <div class="pie">
           <ion-badge [color]="colorEstado(c.estado)">{{ c.estado }}</ion-badge>
-          @if (esCliente() && c.estado === 'activo') {
-            <ion-button size="small" [disabled]="procesando() !== null" (click)="completar(c)">Marcar completado</ion-button>
-          }
+          <div>
+            @if (c.id_usuario_contraparte) {
+              <ion-button size="small" fill="outline" (click)="abrirChat(c)">Mensajes</ion-button>
+            }
+            @if (esCliente() && c.estado === 'activo') {
+              <ion-button size="small" [disabled]="procesando() !== null" (click)="completar(c)">Marcar completado</ion-button>
+            }
+          </div>
         </div>
+
       </ion-card-content>
     </ion-card>
   } @empty {

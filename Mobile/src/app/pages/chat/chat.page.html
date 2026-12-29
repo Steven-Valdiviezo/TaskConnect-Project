@@ -1,0 +1,47 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-back-button [defaultHref]="rutaContratos()"></ion-back-button>
+    </ion-buttons>
+    <ion-title>{{ nombreOtro() }}</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  @if (cargando()) {
+    <div class="centro"><ion-spinner name="crescent"></ion-spinner></div>
+  }
+
+  @for (m of mensajes(); track m.id_mensaje) {
+    <div class="burbuja" [class.mia]="esMio(m)">
+      <p class="texto">{{ m.contenido }}</p>
+      <small class="hora">
+        {{ m.fecha_envio | date: 'dd/MM HH:mm' }}
+        @if (esMio(m) && m.leido) {
+          · leído
+        }
+      </small>
+    </div>
+  } @empty {
+    @if (!cargando()) {
+      <p class="vacio">Todavía no hay mensajes.</p>
+    }
+  }
+</ion-content>
+
+<ion-footer>
+  <ion-toolbar>
+    @if (error()) {
+      <p class="error">{{ error() }}</p>
+    }
+    @if (hayContratoActivo()) {
+      <form [formGroup]="form" (ngSubmit)="enviar()" class="escribir">
+        <ion-textarea formControlName="texto" placeholder="Escribe un mensaje" aria-label="Mensaje"
+                      [autoGrow]="true" [rows]="1" maxlength="1000"></ion-textarea>
+        <ion-button type="submit" [disabled]="enviando() || form.invalid">Enviar</ion-button>
+      </form>
+    } @else if (!cargando()) {
+      <p class="nota">Solo puedes escribir mientras tengas un contrato activo con esta persona.</p>
+    }
+  </ion-toolbar>
+</ion-footer>
