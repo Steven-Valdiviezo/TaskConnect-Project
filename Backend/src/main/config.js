@@ -5,6 +5,8 @@ dotenv.config();
 export const config = {
   puerto: Number(process.env.PORT) || 3000,
   frontendUrl: process.env.FRONTEND_URL,
+  // URL pública de esta API: con ella se arma el enlace del correo para la app móvil
+  apiPublicUrl: process.env.API_PUBLIC_URL || `http://localhost:${Number(process.env.PORT) || 3000}`,
   jwt: {
     secreto: process.env.JWT_SECRET,
     expiraEn: process.env.JWT_EXPIRES_IN
