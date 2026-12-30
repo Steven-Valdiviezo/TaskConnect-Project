@@ -12,10 +12,10 @@
 
 | ID | Requisito | Prueba | Esperado | Obtenido | Estado |
 |---|---|---|---|---|---|
-| E1-1a/b | §14.4 | Buscar la URL en cada build | Prod solo Render; Dev solo localhost | <...> | <OK> |
-| E1-2 | RNF-01 | npm audit --omit=dev | 0 vulnerabilidades | <...> | <OK> |
-| E1-3 | RF-14, RNF-04 | Abrir con Render dormido | Contador, aviso y luego la app | <N s> | <OK> |
-| E1-4 | RF-09, RNF-12 | Abrir en modo avión | Mensaje claro y botón Reintentar | <...> | <OK> |
-| E1-4b | §14.4 (logging) | Revisar el log del celular | Queda registrado el fallo | <...> | <OK> |
-| E1-5 | RNF-12 | Reintentar con red | Se recupera y entra a la app | <...> | <OK> |
-| E1-6 | RNF-10 | npm run lint | Sin errores de estilo | <...> | <OK> |
+| E1-1a/b | §14.4 | Buscar la URL en cada build | Prod solo Render; Dev solo localhost | Se muestra en la captura que la busqueda se hace correctamente | OK |
+| E1-2 | RNF-01 | npm audit --omit=dev | 0 vulnerabilidades | Se observa las 0 vulnerabilidades, todo correcto | OK |
+| E1-3 | RF-14, RNF-04 | Abrir con Render dormido | Contador, aviso y luego la app | Se muestra correctamente, su tiempo aproximado fue de 13 segundos | OK |
+| E1-4 | RF-09, RNF-12 | Abrir en modo avión | Mensaje claro y botón Reintentar | Se muestra que perdio la conexion con el servidor | OK |
+| E1-4b | §14.4 (logging) | Revisar el log del celular | Queda registrado el fallo | Se muestra el registro esperado en la captura de evidencia | OK |
+| E1-5 | RNF-12 | Reintentar con red | Se recupera y entra a la app | Se muestra la recuperación y posteriormente entra a la app correctamente | OK |
+| E1-6 | RNF-10 | npm run lint | Sin errores de estilo | Se muestra sin errores de lint pero con warn en prettier | OK |
