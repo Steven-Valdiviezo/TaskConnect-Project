@@ -9,7 +9,7 @@
 - Las pruebas contra producción son de humo y de solo lectura (login con 2FA y navegación); las pruebas que crean datos se hicieron en las fases 1–6d con la base taskconnect_test.
 - El APK se firma con un keystore propio guardado fuera del repositorio; las credenciales están en android/keystore.properties, ignorado por git.
 - El APK se distribuye como adjunto del Release v1.2.0 de GitHub (no se versiona en el repositorio), con su hash SHA-256.
-- Los hallazgos de seguridad pendientes del backend se tratan en la v1.3.0, según el plan de versiones del equipo.
+- Los hallazgos de seguridad pendientes del backend se tratan en la v1.3.1, según el plan de versiones del equipo.
 
 | ID | Requisito | Prueba | Esperado | Obtenido | Estado |
 |---|---|---|---|---|---|
