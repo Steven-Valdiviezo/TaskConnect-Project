@@ -13,13 +13,14 @@ import { mensajeDeError } from '../../../core/utils/errores';
 import { colorEstadoProyecto } from '../../../core/utils/formato';
 import { totalCliente } from '../../../core/utils/montos';
 import type { Proyecto } from '../../../models/proyecto.model';
+import { CampanaComponent } from '../../../shared/campana/campana.component';
 
 @Component({
   selector: 'app-dashboard-cliente',
   templateUrl: './dashboard.page.html',
   imports: [
     DecimalPipe, IonHeader, IonToolbar, IonTitle, IonButtons, IonButton, IonContent, IonRefresher,
-    IonRefresherContent, IonCard, IonCardContent, IonBadge,
+    IonRefresherContent, IonCard, IonCardContent, IonBadge, CampanaComponent,
   ],
 })
 export class DashboardClientePage implements ViewWillEnter {

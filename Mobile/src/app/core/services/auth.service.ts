@@ -5,7 +5,7 @@ import { firstValueFrom } from 'rxjs';
 
 import { environment } from '../../../environments/environment';
 import type { LoginConfirmadoRespuesta, LoginPaso1Respuesta } from '../../models/auth.model';
-import type { PerfilRespuesta } from '../../models/usuario.model';
+import type { PerfilRespuesta, RegistroPayload } from '../../models/usuario.model';
 import { RespuestaInvalidaError, RolNoPermitidoError } from '../utils/errores';
 
 import { SesionService } from './sesion.service';
@@ -85,5 +85,10 @@ export class AuthService {
   async cerrarSesion(): Promise<void> {
     await this.sesion.cerrar();
     await this.router.navigateByUrl('/login', { replaceUrl: true });
+  }
+
+  // POST /usuarios/registro (público). El backend repite todas las validaciones y revisa el dominio del correo.
+  async registrar(datos: RegistroPayload): Promise<void> {
+    await firstValueFrom(this.http.post(`${this.baseUrl}/registro`, datos));
   }
 }

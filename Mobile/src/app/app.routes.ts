@@ -13,6 +13,11 @@ export const routes: Routes = [
     loadComponent: () => import('./pages/login/login.page').then((m) => m.LoginPage),
   },
   {
+    path: 'registro',
+    canActivate: [invitadoGuard],
+    loadComponent: () => import('./pages/registro/registro.page').then((m) => m.RegistroPage),
+  },
+  {
     // sin guardia: también sirve para agregar otra cuenta cuando ya hay una sesión abierta
     path: 'verificar-correo',
     loadComponent: () => import('./pages/verificar-correo/verificar-correo.page').then((m) => m.VerificarCorreoPage),
@@ -66,7 +71,7 @@ export const routes: Routes = [
       },
       {
         path: 'perfil',
-        loadComponent: () => import('./pages/inicio/inicio.page').then((m) => m.InicioPage),
+        loadComponent: () => import('./pages/perfil/perfil.page').then((m) => m.PerfilPage),
       },
       { path: '', redirectTo: 'dashboard', pathMatch: 'full' }, // al entrar, el dashboard (como la web)
     ],
@@ -77,11 +82,15 @@ export const routes: Routes = [
     loadComponent: () => import('./pages/freelancer/tabs/freelancer-tabs.page').then((m) => m.FreelancerTabsPage),
     children: [
       {
+        path: 'dashboard',
+        loadComponent: () => import('./pages/freelancer/dashboard/dashboard.page').then((m) => m.DashboardFreelancerPage),
+      },
+      {
         path: 'proyectos',
         loadComponent: () => import('./pages/freelancer/proyectos/proyectos.page').then((m) => m.ProyectosPage),
       },
       {
-        // la ruta empieza con "proyectos", así que el detalle se abre dentro de esa pestaña
+        // empieza con "proyectos", así que el detalle se abre dentro de esa pestaña
         path: 'proyectos/:id',
         loadComponent: () =>
           import('./pages/freelancer/detalle-proyecto/detalle-proyecto.page').then((m) => m.DetalleProyectoPage),
@@ -100,15 +109,18 @@ export const routes: Routes = [
         loadComponent: () => import('./pages/mensajes/mensajes.page').then((m) => m.MensajesPage),
       },
       {
-        // empieza con "mensajes", así que la conversación se abre dentro de esa pestaña
         path: 'mensajes/:idUsuario',
         loadComponent: () => import('./pages/chat/chat.page').then((m) => m.ChatPage),
       },
       {
-        path: 'perfil',
-        loadComponent: () => import('./pages/inicio/inicio.page').then((m) => m.InicioPage),
+        path: 'pagos',
+        loadComponent: () => import('./pages/freelancer/pagos/pagos.page').then((m) => m.PagosFreelancerPage),
       },
-      { path: '', redirectTo: 'proyectos', pathMatch: 'full' },
+      {
+        path: 'perfil',
+        loadComponent: () => import('./pages/perfil/perfil.page').then((m) => m.PerfilPage),
+      },
+      { path: '', redirectTo: 'dashboard', pathMatch: 'full' }, // al entrar, el dashboard (como la web)
     ],
   },
   { path: '', redirectTo: 'despertar', pathMatch: 'full' },

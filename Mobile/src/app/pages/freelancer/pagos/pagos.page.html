@@ -1,0 +1,70 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-title>Mis pagos</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <ion-refresher slot="fixed" (ionRefresh)="refrescar($event)">
+    <ion-refresher-content></ion-refresher-content>
+  </ion-refresher>
+
+  @if (error()) {
+    <p class="error-texto">{{ error() }}</p>
+  }
+
+  <div class="cifras">
+    <div class="cifra ancha">
+      <small>Total recibido (neto)</small>
+      <strong>${{ totalRecibido() | number: '1.2-2' }}</strong>
+      <span class="nota">ya con comisión descontada</span>
+    </div>
+    <div class="cifra">
+      <small>Este mes</small>
+      <strong>${{ totalMes() | number: '1.2-2' }}</strong>
+    </div>
+    <div class="cifra">
+      <small>Por cobrar</small>
+      <strong>${{ porCobrar() | number: '1.2-2' }}</strong>
+    </div>
+    <div class="cifra ancha alerta">
+      <small>Comisión retenida</small>
+      <strong>${{ comisionRetenida() | number: '1.2-2' }}</strong>
+      <span class="nota">5% cobrado por la plataforma (tu mitad de la comisión)</span>
+    </div>
+  </div>
+
+  <p class="seccion">Historial de cobros</p>
+  @for (f of registrados(); track f.contrato.id_contrato) {
+    @if (f.pago; as p) {
+      <ion-card>
+        <ion-card-header>
+          <ion-card-subtitle>{{ f.contrato.nombre_contraparte }}</ion-card-subtitle>
+          <ion-card-title>{{ f.contrato.titulo_proyecto }}</ion-card-title>
+        </ion-card-header>
+        <ion-card-content>
+          <div class="desglose" style="border-top: 0; margin-top: 0; padding-top: 0">
+            <div class="linea"><span>Método</span><span>{{ nombreMetodo(p.id_metodo_pago) }}</span></div>
+            <div class="linea">
+              <span>Fecha</span>
+              <span>{{ p.fecha_pago ? (p.fecha_pago | date: 'dd/MM/yyyy') : 'Pendiente' }}</span>
+            </div>
+            <div class="linea"><span>Monto</span><span>${{ p.monto | number: '1.2-2' }}</span></div>
+            <div class="linea"><span>IVA cobrado (por declarar)</span><span>+${{ p.iva | number: '1.2-2' }}</span></div>
+            <div class="linea comision"><span>Tu comisión (5%)</span><span>-${{ p.comision / 2 | number: '1.2-2' }}</span></div>
+            <div class="linea total acento">
+              <span>{{ p.estado === 'pagado' ? 'Recibiste' : 'Recibirás' }}</span>
+              <span>${{ netoFreelancer(p) | number: '1.2-2' }}</span>
+            </div>
+            <div class="linea">
+              <span>Estado</span>
+              <ion-badge [color]="p.estado === 'pagado' ? 'success' : 'warning'">{{ p.estado }}</ion-badge>
+            </div>
+          </div>
+        </ion-card-content>
+      </ion-card>
+    }
+  } @empty {
+    <p class="tenue">Todavía no tienes cobros registrados.</p>
+  }
+</ion-content>

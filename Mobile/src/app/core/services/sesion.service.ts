@@ -75,6 +75,15 @@ export class SesionService {
     await this.guardarCuentas([...otras, { token, usuario }]);
   }
 
+  // Después de editar el perfil: actualiza el nombre que muestra la app y la lista de cuentas.
+  // El token no cambia (el nombre del JWT se renueva en el próximo login).
+  async actualizarNombre(nombre: string): Promise<void> {
+    const token = this._token();
+    const usuario = this._usuario();
+    if (!token || !usuario) return;
+    await this.guardar(token, { ...usuario, nombre });
+  }
+
   // Cambia a una cuenta guardada sin pedir el correo; si su token venció, la quita
   async activar(idUsuario: number): Promise<boolean> {
     const cuenta = this._cuentas().find((c) => c.usuario.id_usuario === idUsuario);

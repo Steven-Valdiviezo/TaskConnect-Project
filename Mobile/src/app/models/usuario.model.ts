@@ -52,3 +52,18 @@ export interface PerfilPublicoFreelancer {
   correo?: string;
   telefono?: string;
 }
+
+// Copiado de Frontend/src/app/models/usuario.model.ts (registro)
+export interface RegistroClientePayload {
+  nombre: string; correo: string; contrasena: string; telefono?: string;
+  rol: 'cliente';
+  perfil: { empresa?: string; direccion?: string };
+}
+
+export interface RegistroFreelancerPayload {
+  nombre: string; correo: string; contrasena: string; telefono?: string;
+  rol: 'freelancer';
+  perfil: { id_profesion: number; descripcion: string; experiencia: number };
+}
+
+export type RegistroPayload = RegistroClientePayload | RegistroFreelancerPayload;

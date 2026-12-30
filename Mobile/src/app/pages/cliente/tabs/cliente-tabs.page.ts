@@ -51,7 +51,7 @@ import { NoLeidosService } from '../../../core/services/no-leidos.service';
         </ion-tab-button>
         <ion-tab-button tab="perfil">
           <ion-icon name="person-circle-outline"></ion-icon>
-          <ion-label>Perfil</ion-label>
+          <ion-label>Mi perfil</ion-label>
         </ion-tab-button>
       </ion-tab-bar>
     </ion-tabs>

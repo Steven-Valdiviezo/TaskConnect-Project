@@ -1,8 +1,9 @@
-import { Component, inject } from '@angular/core';
+import { Component, ElementRef, inject } from '@angular/core';
 import { IonBadge, IonIcon, IonLabel, IonTabBar, IonTabButton, IonTabs } from '@ionic/angular';
 import { addIcons } from 'ionicons';
 import {
-  briefcaseOutline, chatbubblesOutline, clipboardOutline, documentTextOutline, personCircleOutline,
+  cardOutline, chatbubblesOutline, clipboardOutline, gridOutline, paperPlaneOutline, personCircleOutline,
+  searchOutline,
 } from 'ionicons/icons';
 
 import { NoLeidosService } from '../../../core/services/no-leidos.service';
@@ -10,14 +11,18 @@ import { NoLeidosService } from '../../../core/services/no-leidos.service';
 @Component({
   selector: 'app-freelancer-tabs',
   template: `
-    <ion-tabs>
+    <ion-tabs (ionTabsDidChange)="centrar($event)">
       <ion-tab-bar slot="bottom" class="desplazable">
+        <ion-tab-button tab="dashboard">
+          <ion-icon name="grid-outline"></ion-icon>
+          <ion-label>Dashboard</ion-label>
+        </ion-tab-button>
         <ion-tab-button tab="proyectos">
-          <ion-icon name="briefcase-outline"></ion-icon>
-          <ion-label>Proyectos</ion-label>
+          <ion-icon name="search-outline"></ion-icon>
+          <ion-label>Buscar proyectos</ion-label>
         </ion-tab-button>
         <ion-tab-button tab="propuestas">
-          <ion-icon name="document-text-outline"></ion-icon>
+          <ion-icon name="paper-plane-outline"></ion-icon>
           <ion-label>Mis propuestas</ion-label>
         </ion-tab-button>
         <ion-tab-button tab="contratos">
@@ -31,9 +36,13 @@ import { NoLeidosService } from '../../../core/services/no-leidos.service';
             <ion-badge class="no-leidos">{{ noLeidos.total() }}</ion-badge>
           }
         </ion-tab-button>
+        <ion-tab-button tab="pagos">
+          <ion-icon name="card-outline"></ion-icon>
+          <ion-label>Mis pagos</ion-label>
+        </ion-tab-button>
         <ion-tab-button tab="perfil">
           <ion-icon name="person-circle-outline"></ion-icon>
-          <ion-label>Perfil</ion-label>
+          <ion-label>Mi perfil</ion-label>
         </ion-tab-button>
       </ion-tab-bar>
     </ion-tabs>
@@ -41,9 +50,19 @@ import { NoLeidosService } from '../../../core/services/no-leidos.service';
   imports: [IonTabs, IonTabBar, IonTabButton, IonIcon, IonLabel, IonBadge],
 })
 export class FreelancerTabsPage {
+  private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
   readonly noLeidos = inject(NoLeidosService);
 
   constructor() {
-    addIcons({ briefcaseOutline, documentTextOutline, clipboardOutline, chatbubblesOutline, personCircleOutline });
+    addIcons({
+      gridOutline, searchOutline, paperPlaneOutline, clipboardOutline, chatbubblesOutline, cardOutline,
+      personCircleOutline,
+    });
+  }
+
+  // Si la sección elegida quedó fuera de la pantalla, la barra se desliza hasta ella
+  centrar(evento: { tab: string }): void {
+    const boton = this.host.nativeElement.querySelector(`ion-tab-button[tab="${evento.tab}"]`);
+    boton?.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
   }
 }

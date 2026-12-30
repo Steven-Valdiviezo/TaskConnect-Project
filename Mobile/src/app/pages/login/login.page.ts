@@ -111,4 +111,8 @@ export class LoginPage {
       .map((p) => p[0])
       .join('');
   }
+
+  registrarse(): void {
+    void this.router.navigateByUrl('/registro');
+  }
 }

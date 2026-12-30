@@ -1,0 +1,51 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-title>Dashboard</ion-title>
+    <ion-buttons slot="end">
+      <app-campana></app-campana>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <ion-refresher slot="fixed" (ionRefresh)="refrescar($event)">
+    <ion-refresher-content></ion-refresher-content>
+  </ion-refresher>
+
+  @if (error()) {
+    <p class="error-texto">{{ error() }}</p>
+  }
+
+  <div class="cifras">
+    <div class="cifra">
+      <small>Propuestas enviadas</small>
+      <strong>{{ propuestas().length }}</strong>
+      <span class="nota">{{ aceptadas() }} aceptadas</span>
+    </div>
+    <div class="cifra">
+      <small>Contratos activos</small>
+      <strong>{{ contratosActivos() }}</strong>
+      <span class="nota">en progreso</span>
+    </div>
+    <div class="cifra ancha">
+      <small>Ingresos este mes</small>
+      <strong>${{ ingresosMes() | number: '1.2-2' }}</strong>
+      <span class="nota">netos, comisión ya descontada</span>
+    </div>
+  </div>
+
+  <p class="seccion">Proyectos recomendados</p>
+  @for (p of recomendados(); track p.id_proyecto) {
+    <ion-card button (click)="abrir(p)">
+      <ion-card-content>
+        <div class="acciones" style="justify-content: space-between; margin-top: 0">
+          <strong>{{ p.titulo }}</strong>
+          <ion-badge [color]="colorEstado(p.estado)">{{ p.estado }}</ion-badge>
+        </div>
+        <p class="tenue">{{ p.nombre_categoria }} · Presupuesto: ${{ p.presupuesto | number: '1.2-2' }}</p>
+      </ion-card-content>
+    </ion-card>
+  } @empty {
+    <p class="tenue">No hay proyectos nuevos por ahora.</p>
+  }
+</ion-content>
