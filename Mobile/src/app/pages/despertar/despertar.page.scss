@@ -1,0 +1,13 @@
+.centro {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  gap: 12px;
+  text-align: center;
+}
+.marca { color: #0d6e56; font-weight: 700; }
+.ayuda { color: var(--ion-color-medium); font-size: 14px; max-width: 280px; }
+.error { color: var(--ion-color-danger); max-width: 280px; }
+.ambiente { position: absolute; bottom: 16px; color: var(--ion-color-medium); }

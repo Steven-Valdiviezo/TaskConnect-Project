@@ -127,7 +127,11 @@ export const crearContenedor = ({ dataSource, config }) => {
     }),
     loginUsuario: new LoginUsuario({
       usuarioRepository, token2faRepository, passwordHasher, mailSender,
-      config: { frontendUrl: config.frontendUrl, minutosExpiracion: config.magicLink.minutosExpiracion }
+      config: {
+        frontendUrl: config.frontendUrl,
+        apiPublicUrl: config.apiPublicUrl,
+        minutosExpiracion: config.magicLink.minutosExpiracion
+      }
     }),
     confirmarLogin2FA: new ConfirmarLogin2FA({ usuarioRepository, token2faRepository, tokenService }),
     loginPrueba: new LoginPrueba({

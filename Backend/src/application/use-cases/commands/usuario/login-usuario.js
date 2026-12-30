@@ -11,7 +11,7 @@ export class LoginUsuario {
     this.config = config; // { frontendUrl, minutosExpiracion }
   }
 
-  async execute({ correo, contrasena }) {
+  async execute({ correo, contrasena, origen }) {
     const usuario = await this.usuarios.buscarPorCorreo(correo);
     if (!usuario) throw new NoAutorizado('Credenciales inválidas');
     if (usuario.estado !== 'activo') throw new Prohibido('El usuario está inactivo');
@@ -24,7 +24,12 @@ export class LoginUsuario {
     const minutos = this.config.minutosExpiracion ?? 10;
     await this.tokens.crear({ id_usuario: usuario.id_usuario, token_hash: hashearToken(token), minutos });
 
-    const enlace = `${this.config.frontendUrl}/login/verificar-correo?token=${token}`;
+    // La app móvil recibe un enlace a la página puente de la API (Gmail no permite enlaces taskconnect://);
+    // la web sigue recibiendo el mismo enlace de siempre
+    const esMovil = origen === 'movil';
+    const enlace = esMovil
+      ? `${this.config.apiPublicUrl}/api/usuarios/abrir-app?token=${token}`
+      : `${this.config.frontendUrl}/login/verificar-correo?token=${token}`;
 
     await this.mail.enviar({
       para: usuario.correo,
@@ -34,6 +39,7 @@ export class LoginUsuario {
             <p>Hola ${usuario.nombre},</p>
             <p>Haz clic en el botón para completar tu inicio de sesión. El enlace expira en ${minutos} minutos y solo puede usarse una vez.</p>
             <p><a href="${enlace}" style="background:#0d6efd;color:#fff;padding:10px 18px;border-radius:6px;text-decoration:none;">Verificar inicio de sesión</a></p>
+            ${esMovil ? '<p>Abre este correo desde el celular donde tienes instalada la app TaskConnect.</p>' : ''}
             <p>Si no fuiste tú, ignora este mensaje.</p>`
     });
 

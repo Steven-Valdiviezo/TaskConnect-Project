@@ -1,0 +1,172 @@
+<ion-content class="ion-padding invitado">
+  <div class="contenedor">
+    <div class="encabezado">
+      <ion-icon name="briefcase" class="logo"></ion-icon>
+      <h1>Crea tu cuenta</h1>
+      <p class="subtitulo">Únete a TaskConnect en segundos</p>
+    </div>
+
+    <div class="tarjeta">
+      <form [formGroup]="form" (ngSubmit)="crear()">
+        <p class="etiqueta">¿Cómo vas a usar la plataforma?</p>
+        <ion-segment formControlName="rol">
+          <ion-segment-button value="cliente"><ion-label>Soy cliente</ion-label></ion-segment-button>
+          <ion-segment-button value="freelancer"><ion-label>Soy freelancer</ion-label></ion-segment-button>
+        </ion-segment>
+
+        <ion-input
+          formControlName="nombre"
+          label="Nombre completo"
+          labelPlacement="stacked"
+          fill="outline"
+          class="separado"
+          autocomplete="name"
+          placeholder="Ej. Juan Carlos Pérez Mora"
+          helperText="2 nombres y 2 apellidos"
+          [errorText]="msg(form.controls.nombre)"
+        ></ion-input>
+        <ion-input
+          formControlName="correo"
+          type="email"
+          inputmode="email"
+          label="Correo electrónico"
+          labelPlacement="stacked"
+          fill="outline"
+          class="separado"
+          autocomplete="email"
+          placeholder="usuario@correo.com"
+          [errorText]="msg(form.controls.correo)"
+        ></ion-input>
+        <ion-input
+          formControlName="telefono"
+          type="tel"
+          inputmode="tel"
+          label="Teléfono (opcional)"
+          labelPlacement="stacked"
+          fill="outline"
+          class="separado"
+          placeholder="0991234567 o +593991234567"
+          [errorText]="msg(form.controls.telefono)"
+        ></ion-input>
+
+        @if (esFreelancer()) {
+        <ion-select
+          formControlName="id_profesion"
+          label="Profesión"
+          labelPlacement="stacked"
+          fill="outline"
+          class="separado"
+          interface="action-sheet"
+          placeholder="Selecciona tu profesión"
+        >
+          @for (p of profesiones(); track p.id_profesion) {
+          <ion-select-option [value]="p.id_profesion">{{ p.nombre }}</ion-select-option>
+          }
+        </ion-select>
+        @if (form.controls.id_profesion.touched && form.controls.id_profesion.invalid) {
+        <p class="error-texto">Elige tu profesión.</p>
+        }
+        <ion-textarea
+          formControlName="descripcion"
+          label="Descripción"
+          labelPlacement="stacked"
+          fill="outline"
+          class="separado"
+          [autoGrow]="true"
+          [counter]="true"
+          maxlength="500"
+          placeholder="Cuéntale a los clientes qué sabes hacer"
+          [errorText]="msg(form.controls.descripcion)"
+        >
+        </ion-textarea>
+        <ion-input
+          formControlName="experiencia"
+          type="number"
+          inputmode="numeric"
+          label="Años de experiencia"
+          labelPlacement="stacked"
+          fill="outline"
+          class="separado"
+          [errorText]="msg(form.controls.experiencia)"
+        ></ion-input>
+        } @else {
+        <ion-input
+          formControlName="empresa"
+          label="Empresa (opcional)"
+          labelPlacement="stacked"
+          fill="outline"
+          class="separado"
+          placeholder="Nombre de tu empresa"
+          maxlength="30"
+        ></ion-input>
+        <ion-input
+          formControlName="direccion"
+          label="Dirección (opcional)"
+          labelPlacement="stacked"
+          fill="outline"
+          class="separado"
+          placeholder="Ciudad, dirección"
+          maxlength="100"
+        ></ion-input>
+        }
+
+        <ion-input
+          formControlName="contrasena"
+          type="password"
+          label="Contraseña"
+          labelPlacement="stacked"
+          fill="outline"
+          class="separado"
+          autocomplete="new-password"
+          maxlength="64"
+        >
+          <ion-input-password-toggle slot="end"></ion-input-password-toggle>
+        </ion-input>
+        <ion-input
+          formControlName="confirmar"
+          type="password"
+          label="Confirmar contraseña"
+          labelPlacement="stacked"
+          fill="outline"
+          class="separado"
+          autocomplete="new-password"
+          maxlength="64"
+        >
+          <ion-input-password-toggle slot="end"></ion-input-password-toggle>
+        </ion-input>
+        @if (form.controls.confirmar.touched && form.hasError('noCoinciden')) {
+        <p class="error-texto">Las contraseñas no coinciden.</p>
+        }
+
+        <!-- Barra de fortaleza y requisitos (como la web) -->
+        @if (form.controls.contrasena.value) {
+        <div class="barra"><div [class]="'relleno ' + fuerza().clase" [style.width.%]="fuerza().nivel * 25"></div></div>
+        <small class="fortaleza">Fortaleza: <strong>{{ fuerza().etiqueta }}</strong></small>
+        }
+        <div class="chips">
+          @for (r of reglas(); track r.texto) {
+          <span class="chip" [class.ok]="r.ok">
+            <ion-icon [name]="r.ok ? 'checkmark' : 'ellipse-outline'"></ion-icon>{{ r.texto }}
+          </span>
+          }
+        </div>
+
+        @if (error()) {
+        <p class="error-texto">{{ error() }}</p>
+        } @if (exito()) {
+        <p class="exito">Cuenta creada. Te llevamos al inicio de sesión...</p>
+        }
+
+        <ion-button type="submit" expand="block" class="separado" [disabled]="enviando() || exito()">
+          @if (enviando()) {
+          <ion-spinner name="dots"></ion-spinner>
+          } @else { Crear cuenta }
+        </ion-button>
+      </form>
+
+      <p class="pie">
+        ¿Ya tienes cuenta? <button type="button" class="enlace" (click)="irAlLogin()">Inicia sesión</button>
+      </p>
+    </div>
+  </div>
+</ion-content>

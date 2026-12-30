@@ -7,3 +7,5 @@
 Thumbs.db
 
 node_modules/
+# Volcados de Repomix para consultas (no se versionan)
+proyecto*.xml

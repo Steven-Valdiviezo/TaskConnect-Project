@@ -1,0 +1,27 @@
+<ion-content class="ion-padding invitado">
+  <div class="contenedor">
+    <h1 class="marca">TaskConnect</h1>
+
+    @switch (estado()) { @case ('esperando') {
+    <ion-icon name="mail-outline" class="icono"></ion-icon>
+    <h2>Revisa tu correo</h2>
+    <p>
+      Enviamos un enlace de verificación @if (correo()) { a <strong>{{ correo() }}</strong>
+      }
+    </p>
+    <ol class="pasos">
+      <li>Abre el correo <strong>en este celular</strong>.</li>
+      <li>Toca "Verificar inicio de sesión".</li>
+      <li>En la página que se abre, toca "Abrir TaskConnect".</li>
+    </ol>
+    <p class="aviso">El enlace sirve una sola vez y vence en pocos minutos.</p>
+    } @case ('verificando') {
+    <ion-spinner name="crescent"></ion-spinner>
+    <p>Verificando tu identidad...</p>
+    } @case ('error') {
+    <p class="error">{{ error() }}</p>
+    } } @if (estado() !== 'verificando') {
+    <ion-button fill="outline" class="separado" (click)="volver()">Volver</ion-button>
+    }
+  </div>
+</ion-content>

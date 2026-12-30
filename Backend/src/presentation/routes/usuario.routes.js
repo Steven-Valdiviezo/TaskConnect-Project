@@ -7,6 +7,7 @@ export const crearUsuarioRoutes = (controller, autenticar) => {
   router.post('/registro', controller.registrar);
   router.post('/login', controller.login);
   router.post('/login/verificar-2fa', controller.confirmarLogin2FA);
+  router.get('/abrir-app', controller.abrirApp); // página puente del login móvil (no consume el token)
   router.post('/login-prueba', controller.loginPrueba);
   router.get('/perfil', autenticar, controller.perfilActual);
   router.put('/perfil', autenticar, controller.actualizarPerfil);

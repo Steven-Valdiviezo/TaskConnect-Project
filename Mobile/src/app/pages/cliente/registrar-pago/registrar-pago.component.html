@@ -1,0 +1,72 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-title>Registrar pago</ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="cancelar()">Cerrar</ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <p class="seccion">{{ contrato.titulo_proyecto }}</p>
+  <p class="tenue">Freelancer: {{ contrato.nombre_contraparte }}</p>
+
+  <form [formGroup]="form" (ngSubmit)="confirmar()">
+    <ion-select
+      formControlName="id_metodo_pago"
+      label="Método de pago"
+      labelPlacement="stacked"
+      fill="outline"
+      interface="action-sheet"
+      placeholder="Selecciona"
+    >
+      @for (m of metodos; track m.id_metodo_pago) {
+        <ion-select-option [value]="m.id_metodo_pago">{{ m.nombre }}</ion-select-option>
+      }
+    </ion-select>
+    @if (form.controls.id_metodo_pago.touched && form.controls.id_metodo_pago.invalid) {
+      <p class="error-texto">Elige un método de pago.</p>
+    }
+
+    <ion-input
+      formControlName="adicional"
+      type="number"
+      inputmode="decimal"
+      style="margin-top: 16px"
+      label="Pago adicional (opcional)"
+      labelPlacement="stacked"
+      fill="outline"
+      [helperText]="'Ya acordado: $' + (base() | number: '1.2-2') + ' · Margen extra: $' + (margen() | number: '1.2-2')"
+    >
+    </ion-input>
+    @if (superaMargen()) {
+      <p class="error-texto">El adicional supera el margen del presupuesto.</p>
+    }
+    @if (form.controls.adicional.invalid) {
+      <p class="error-texto">Sin negativos y con máximo 2 decimales.</p>
+    }
+
+    <div class="desglose">
+      <div class="linea">
+        <span>Monto del servicio</span><span>${{ monto() | number: '1.2-2' }}</span>
+      </div>
+      <div class="linea">
+        <span>IVA ({{ pct() }}%)</span><span>+${{ iva() | number: '1.2-2' }}</span>
+      </div>
+      <div class="linea comision">
+        <span>Tu comisión (5%)</span><span>+${{ comision() / 2 | number: '1.2-2' }}</span>
+      </div>
+      <div class="linea total">
+        <span>Pagarás en total</span><span>${{ totalCliente() | number: '1.2-2' }}</span>
+      </div>
+      <div class="linea acento">
+        <span>El freelancer recibirá</span><span>${{ recibeFreelancer() | number: '1.2-2' }}</span>
+      </div>
+    </div>
+
+    <p class="tenue" style="font-size: 12px">
+      Pago simulado: se registra como pendiente y luego lo confirmas con "Marcar pagado".
+    </p>
+    <ion-button type="submit" expand="block">Confirmar pago</ion-button>
+  </form>
+</ion-content>

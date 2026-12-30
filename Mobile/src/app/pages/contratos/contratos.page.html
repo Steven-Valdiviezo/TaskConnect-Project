@@ -1,0 +1,110 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-title>Contratos</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <ion-refresher slot="fixed" (ionRefresh)="refrescar($event)">
+    <ion-refresher-content></ion-refresher-content>
+  </ion-refresher>
+
+  @if (cargando() && filas().length === 0) {
+  <div class="centro"><ion-spinner name="crescent"></ion-spinner></div>
+  } @if (error()) {
+  <p class="error">{{ error() }}</p>
+  <ion-button fill="outline" size="small" (click)="cargar()">Reintentar</ion-button>
+  } @for (f of filas(); track f.contrato.id_contrato) { @let c = f.contrato;
+  <ion-card>
+    <ion-card-header>
+      <!-- fecha_inicio y fecha_fin son solo día: se muestran en UTC para que no se corran un día -->
+      <ion-card-subtitle>
+        Inicio: {{ c.fecha_inicio | date: 'dd/MM/yyyy' : 'UTC' }} @if (c.fecha_fin) { · Fin: {{ c.fecha_fin | date:
+        'dd/MM/yyyy' : 'UTC' }} }
+      </ion-card-subtitle>
+      <ion-card-title>{{ c.titulo_proyecto }}</ion-card-title>
+    </ion-card-header>
+
+    <ion-card-content>
+      <p>
+        {{ esCliente() ? 'Con freelancer' : 'Cliente' }}: @if (esCliente()) {
+        <button type="button" class="enlace" (click)="verPerfil(c)">{{ c.nombre_contraparte }}</button>
+        } @else {
+        <strong>{{ c.nombre_contraparte }}</strong>
+        } @if (c.estado_contraparte === 'inactivo') {
+        <ion-badge color="danger">inactivo</ion-badge>
+        }
+      </p>
+      <p class="tenue">
+        Presupuesto: ${{ c.presupuesto | number: '1.2-2' }} · Monto acordado:
+        <strong>${{ c.monto_propuesto | number: '1.2-2' }}</strong>
+      </p>
+
+      @if (f.pago; as p) {
+      <div class="desglose">
+        <div class="linea"><span>Monto del servicio</span><span>${{ p.monto | number: '1.2-2' }}</span></div>
+        <div class="linea"><span>IVA ({{ pct(p.tarifa_iva) }}%)</span><span>+${{ p.iva | number: '1.2-2' }}</span></div>
+        @if (esCliente()) {
+        <div class="linea comision">
+          <span>Tu comisión (5%)</span><span>+${{ p.comision / 2 | number: '1.2-2' }}</span>
+        </div>
+        <div class="linea total">
+          <span>Total pagado por ti</span><span>${{ totalCliente(p) | number: '1.2-2' }}</span>
+        </div>
+        <div class="linea acento">
+          <span>Freelancer recibe</span><span>${{ netoFreelancer(p) | number: '1.2-2' }}</span>
+        </div>
+        } @else {
+        <div class="linea comision">
+          <span>Tu comisión (5%)</span><span>-${{ p.comision / 2 | number: '1.2-2' }}</span>
+        </div>
+        <div class="linea total acento">
+          <span>{{ p.estado === 'pagado' ? 'Recibiste' : 'Recibirás' }}</span>
+          <span>${{ netoFreelancer(p) | number: '1.2-2' }}</span>
+        </div>
+        }
+        <div class="linea">
+          <span>Pago</span>
+          <ion-badge [color]="p.estado === 'pagado' ? 'success' : 'warning'">{{ p.estado }}</ion-badge>
+        </div>
+      </div>
+      @if (esCliente() && p.estado === 'pendiente') {
+      <div class="acciones">
+        <ion-button size="small" color="warning" [disabled]="procesando() !== null" (click)="marcarPagado(c, p)">
+          Marcar pagado
+        </ion-button>
+      </div>
+      } }
+
+      <div class="pie">
+        <ion-badge [color]="colorEstado(c.estado)">{{ c.estado }}</ion-badge>
+      </div>
+
+      @if (esCliente()) {
+      <div class="acciones">
+        @if (c.estado === 'activo') {
+        <ion-button
+          size="small"
+          fill="outline"
+          [disabled]="procesando() !== null || c.estado_contraparte === 'inactivo'"
+          (click)="completar(c)"
+          >Marcar completado</ion-button
+        >
+        <ion-button size="small" fill="outline" color="danger" [disabled]="procesando() !== null" (click)="cancelar(c)"
+          >Cancelar contrato</ion-button
+        >
+        }
+        <!-- igual que la web: el pago se registra cuando el contrato ya está completado -->
+        @if (!f.pago && c.estado === 'completado' && c.monto_propuesto) {
+        <ion-button size="small" [disabled]="procesando() !== null" (click)="registrarPago(c)"
+          >Registrar pago</ion-button
+        >
+        }
+      </div>
+      }
+    </ion-card-content>
+  </ion-card>
+  } @empty { @if (!cargando() && !error()) {
+  <p class="vacio">Todavía no tienes contratos.</p>
+  } }
+</ion-content>

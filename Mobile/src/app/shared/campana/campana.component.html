@@ -1,0 +1,25 @@
+<!-- Campana: el punto va en la esquina superior derecha del ícono, ya no encima -->
+<ion-button class="campana" aria-label="Notificaciones" (click)="abrir($event)">
+  <span class="icono">
+    <ion-icon name="notifications-outline"></ion-icon>
+    @if (avisos().length) {
+      <span class="punto"></span>
+    }
+  </span>
+</ion-button>
+
+<ion-popover [isOpen]="abierta()" [event]="evento" (didDismiss)="abierta.set(false)">
+  <ng-template>
+    <ion-content>
+      <p class="titulo">Notificaciones</p>
+      @for (a of avisos(); track a.texto) {
+        <ion-item button lines="none" [detail]="false" (click)="irA(a.ruta)">
+          <ion-icon slot="start" [name]="a.icono" [style.color]="a.color"></ion-icon>
+          <ion-label class="ion-text-wrap">{{ a.texto }}</ion-label>
+        </ion-item>
+      } @empty {
+        <p class="vacio">No tienes notificaciones nuevas.</p>
+      }
+    </ion-content>
+  </ng-template>
+</ion-popover>

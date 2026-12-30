@@ -1,0 +1,63 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-back-button [defaultHref]="rutaMensajes()"></ion-back-button>
+    </ion-buttons>
+    <div class="cabecera">
+      <div class="avatar">{{ iniciales(nombreOtro()) }}</div>
+      <div class="datos">
+        <p class="nombre">{{ nombreOtro() }}</p>
+        @if (proyectos().length) {
+        <small>{{ proyectos().length > 1 ? 'Proyectos: ' : 'Proyecto: ' }}{{ proyectos().join(' · ') }}</small>
+        }
+      </div>
+    </div>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  @if (cargando()) {
+  <p class="tenue">Cargando mensajes...</p>
+  } @for (m of mensajes(); track m.id_mensaje) { @if (esMio(m)) {
+  <div class="fila mia">
+    <div class="burbuja mia">{{ m.contenido }}</div>
+    <div class="meta">
+      {{ horaDe(m.fecha_envio) }}
+      <!-- un check = enviado; doble check del color del rol = leído (igual que la web) -->
+      <ion-icon [name]="m.leido ? 'checkmark-done-outline' : 'checkmark-outline'" [class.leido]="m.leido"></ion-icon>
+    </div>
+  </div>
+  } @else {
+  <div class="fila">
+    <div class="burbuja">{{ m.contenido }}</div>
+    <div class="meta">{{ horaDe(m.fecha_envio) }}</div>
+  </div>
+  } } @empty { @if (!cargando()) {
+  <p class="tenue">Todavía no hay mensajes.</p>
+  } }
+</ion-content>
+
+<ion-footer>
+  <ion-toolbar class="pie">
+    @if (error()) {
+    <p class="error">{{ error() }}</p>
+    } @if (hayContratoActivo()) {
+    <form class="escribir" [formGroup]="form" (ngSubmit)="enviar()">
+      <ion-textarea
+        class="campo"
+        formControlName="texto"
+        placeholder="Escribe un mensaje..."
+        aria-label="Mensaje"
+        [autoGrow]="true"
+        [rows]="1"
+        maxlength="1000"
+      ></ion-textarea>
+      <ion-button type="submit" class="enviar" aria-label="Enviar" [disabled]="enviando() || form.invalid">
+        <ion-icon slot="icon-only" name="send"></ion-icon>
+      </ion-button>
+    </form>
+    } @else if (!cargando()) {
+    <p class="tenue">Solo puedes escribir mientras tengas un contrato activo con esta persona.</p>
+    }
+  </ion-toolbar>
+</ion-footer>

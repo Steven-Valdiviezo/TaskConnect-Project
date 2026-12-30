@@ -1,0 +1,81 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-title>Publicar proyecto</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <form [formGroup]="form" (ngSubmit)="publicar()">
+    <ion-input
+      formControlName="titulo"
+      label="Título del proyecto *"
+      labelPlacement="stacked"
+      fill="outline"
+      [counter]="true"
+      maxlength="150"
+      [errorText]="msg(form.controls.titulo)"
+    ></ion-input>
+
+    <ion-select
+      formControlName="id_categoria"
+      label="Categoría *"
+      labelPlacement="stacked"
+      fill="outline"
+      interface="action-sheet"
+      placeholder="Seleccionar..."
+      style="margin-top: 16px"
+    >
+      @for (c of categorias(); track c.id_categoria) {
+      <ion-select-option [value]="c.id_categoria">{{ c.nombre_categoria }}</ion-select-option>
+      }
+    </ion-select>
+    @if (form.controls.id_categoria.touched && form.controls.id_categoria.invalid) {
+    <p class="error-texto">Elige una categoría.</p>
+    }
+
+    <ion-input
+      formControlName="presupuesto"
+      type="number"
+      inputmode="decimal"
+      label="Presupuesto (USD) *"
+      labelPlacement="stacked"
+      fill="outline"
+      style="margin-top: 16px"
+      [errorText]="msg(form.controls.presupuesto)"
+    ></ion-input>
+
+    <ion-input
+      formControlName="fecha_entrega"
+      type="date"
+      [min]="hoy"
+      label="Fecha de entrega (opcional)"
+      labelPlacement="stacked"
+      fill="outline"
+      style="margin-top: 16px"
+      [errorText]="msg(form.controls.fecha_entrega)"
+    ></ion-input>
+
+    <ion-textarea
+      formControlName="descripcion"
+      label="Descripción *"
+      labelPlacement="stacked"
+      fill="outline"
+      [autoGrow]="true"
+      [rows]="4"
+      [counter]="true"
+      maxlength="2000"
+      style="margin-top: 16px"
+      [errorText]="msg(form.controls.descripcion)"
+    ></ion-textarea>
+
+    @if (error()) {
+    <p class="error-texto">{{ error() }}</p>
+    }
+
+    <ion-button type="submit" expand="block" style="margin-top: 20px" [disabled]="enviando()">
+      @if (enviando()) {
+      <ion-spinner name="dots"></ion-spinner>
+      } @else { Publicar proyecto }
+    </ion-button>
+  </form>
+</ion-content>

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Mobile/android/app/src/main/res/xml/network_security_config.xml -->
+<network-security-config>
+    <!-- Regla general: solo conexiones cifradas (HTTPS), como exige producción -->
+    <base-config cleartextTrafficPermitted="false" />
+
+    <!-- Única excepción: el backend local de desarrollo, que llega al celular por "adb reverse".
+         localhost solo apunta al propio celular, así que no expone tráfico a la red. -->
+    <domain-config cleartextTrafficPermitted="true">
+        <domain includeSubdomains="false">localhost</domain>
+        <domain includeSubdomains="false">127.0.0.1</domain>
+    </domain-config>
+</network-security-config>

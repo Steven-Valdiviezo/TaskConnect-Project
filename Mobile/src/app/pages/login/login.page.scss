@@ -1,0 +1,21 @@
+/* Mismo aspecto que el login de la web: fondo verde muy claro y tarjeta blanca */
+.contenedor { max-width: 460px; margin: 0 auto; padding-top: 40px; }
+.encabezado { text-align: center; margin-bottom: 20px; }
+.logo { font-size: 36px; color: #0f6e56; }
+.encabezado h1 { font-size: 22px; font-weight: 500; margin: 6px 0 4px; color: #1f2a26; }
+.subtitulo { color: #6c757d; font-size: 14px; margin: 0; }
+.tarjeta { background: #fff; border-radius: 10px; padding: 20px; box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08); }
+.titulo-tarjeta { font-size: 14px; font-weight: 500; margin: 0 0 12px; color: #1f2a26; }
+.cuenta { --background: #f4faf8; --border-radius: 10px; margin-bottom: 8px; }
+.cuenta h3 { font-size: 14px; font-weight: 500; }
+.rol { text-transform: capitalize; }
+.avatar {
+  width: 36px; height: 36px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
+  background: #0f6e56; color: #e1f5ee; font-weight: 600; font-size: 13px;
+}
+.separado { margin-top: 16px; }
+.error { color: var(--ion-color-danger); margin: 12px 0 0; }
+.aviso { font-size: 13px; color: #6c757d; text-align: center; }
+.ambiente { display: block; text-align: center; margin-top: 32px; color: #6c757d; }
+.registro { text-align: center; font-size: 13px; margin-top: 16px; color: #1f2a26; }
+.enlace { background: none; border: 0; padding: 0; color: #0f6e56; text-decoration: underline; font: inherit; }
