@@ -1,6 +1,9 @@
-.campana { position: relative; }
-// punto naranja como en la web
-.punto { position: absolute; top: 10px; right: 10px; width: 8px; height: 8px; border-radius: 50%; background: #ef9f27; }
+.icono { position: relative; display: inline-flex; font-size: 24px; }
+// punto naranja en la esquina superior derecha; el borde del color de la cabecera lo separa del ícono
+.punto {
+  position: absolute; top: -3px; right: -5px; width: 10px; height: 10px; border-radius: 50%;
+  background: #ef9f27; border: 2px solid #04342c;
+}
 .titulo { font-size: 14px; font-weight: 600; margin: 0; padding: 12px 16px 4px; color: var(--tc-texto); }
 .vacio { font-size: 13px; padding: 0 16px 12px; color: var(--tc-tenue); }
 ion-item { --background: transparent; font-size: 14px; }

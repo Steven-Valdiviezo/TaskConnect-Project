@@ -1,5 +1,5 @@
 import type { OnInit } from '@angular/core';
-import { Component, inject, signal } from '@angular/core';
+import { Component, inject, signal, viewChild  } from '@angular/core';
 import { Router } from '@angular/router';
 import { IonButton, IonContent, IonIcon, IonItem, IonLabel, IonPopover } from '@ionic/angular';
 import { addIcons } from 'ionicons';
@@ -41,6 +41,8 @@ export class CampanaComponent implements OnInit {
   readonly abierta = signal(false);
   evento: Event | null = null; // para que el globo salga junto a la campana
 
+  private readonly popover = viewChild(IonPopover);
+  
   constructor() {
     addIcons({
       notificationsOutline, peopleOutline, cardOutline, receiptOutline, starOutline, checkmarkCircleOutline,
@@ -58,9 +60,12 @@ export class CampanaComponent implements OnInit {
     await this.cargar(); // al abrirla siempre se recalculan
   }
 
-  irA(ruta: string): void {
+  // Al cambiar de pestaña, la página de la campana queda oculta y ya no se actualiza,
+  // por eso el globo se cierra a mano ANTES de navegar (no basta con abierta.set(false))
+  async irA(ruta: string): Promise<void> {
+    await this.popover()?.dismiss();
     this.abierta.set(false);
-    void this.router.navigateByUrl(ruta);
+    await this.router.navigateByUrl(ruta);
   }
 
   private async cargar(): Promise<void> {

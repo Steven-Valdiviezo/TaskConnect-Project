@@ -1,8 +1,11 @@
+<!-- Campana: el punto va en la esquina superior derecha del ícono, ya no encima -->
 <ion-button class="campana" aria-label="Notificaciones" (click)="abrir($event)">
-  <ion-icon slot="icon-only" name="notifications-outline"></ion-icon>
-  @if (avisos().length) {
-    <span class="punto"></span>
-  }
+  <span class="icono">
+    <ion-icon name="notifications-outline"></ion-icon>
+    @if (avisos().length) {
+      <span class="punto"></span>
+    }
+  </span>
 </ion-button>
 
 <ion-popover [isOpen]="abierta()" [event]="evento" (didDismiss)="abierta.set(false)">
