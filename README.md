@@ -1,13 +1,14 @@
 # TaskConnect
 
-Plataforma web que conecta **Clientes** y **Freelancers** para la publicación de proyectos, el envío de propuestas, la generación de contratos digitales, la mensajería interna, los pagos simulados y un sistema de calificaciones y reputación. Incluye un panel de **Administrador** para la gestión y auditoría de la plataforma.
+Plataforma web y móvil que conecta **Clientes** y **Freelancers** para la publicación de proyectos, el envío de propuestas, la generación de contratos digitales, la mensajería interna, los pagos simulados y un sistema de calificaciones y reputación. Incluye un panel de **Administrador** para la gestión y auditoría de la plataforma.
 
 Proyecto académico desarrollado para las asignaturas de Ingeniería de Software I e Ingeniería de Software II, en la Universidad Técnica de Machala, Carrera de Tecnologías de la Información.
 
-El repositorio es un monorepo con dos módulos: un cliente web en Angular y una API REST en Node.js y Express, con arquitectura hexagonal y PostgreSQL como base de datos.
+El repositorio es un monorepo con tres módulos: un cliente web en Angular, una aplicación móvil para Android en Ionic y Capacitor, y una API REST en Node.js y Express, con arquitectura hexagonal y PostgreSQL como base de datos.
 
 - **Demo (frontend):** https://task-connect-project.vercel.app
-- **Versión actual:** 1.1 (backend con arquitectura hexagonal)
+- **Versión actual:** 1.2.0 (incorpora la aplicación móvil)
+- **App para Android:** https://github.com/Steven-Valdiviezo/TaskConnect-Project/releases/tag/v1.2.0
 
 ## Índice
 
@@ -15,6 +16,7 @@ El repositorio es un monorepo con dos módulos: un cliente web en Angular y una 
 - [Versiones](#versiones)
 - [Tecnologías utilizadas](#tecnologías-utilizadas)
 - [Roles y funcionalidades](#roles-y-funcionalidades)
+- [Aplicación móvil](#aplicación-móvil)
 - [Reglas de negocio](#reglas-de-negocio)
 - [Arquitectura del backend](#arquitectura-del-backend)
 - [Base de datos](#base-de-datos)
@@ -33,8 +35,10 @@ El repositorio es un monorepo con dos módulos: un cliente web en Angular y una 
 
 ## Estructura del repositorio
 
-- `/Frontend`: aplicación cliente (Angular).
+- `/Frontend`: aplicación cliente web (Angular).
+- `/Mobile`: aplicación móvil para Android (Ionic, Angular, Capacitor).
 - `/Backend`: API REST y lógica de servidor (Node.js, Express, TypeORM).
+- `/docs`: scripts de la base de datos de pruebas (`docs/bd-pruebas`) y evidencias de pruebas de la app móvil (`docs/evidencias/movil`).
 
 ## Versiones
 
@@ -43,7 +47,8 @@ El repositorio es un monorepo con dos módulos: un cliente web en Angular y una 
 | 1.0 | Primera versión funcional: módulos de usuarios, proyectos, propuestas, contratos, pagos, mensajería, calificaciones y administración. Backend en capas (routes, controllers, services, repositories) con `pg`. |
 | 1.0.9 | Versión estable sobre la que se realizó la auditoría de calidad (Ingeniería de Software II). Incluye las mejoras de validaciones, IVA, contraseñas y verificación de correos (ISO/IEC 25010) y el 2FA con Brevo. |
 | 1.1 | El backend se reescribió con arquitectura hexagonal y TypeORM. La API REST y el frontend no cambiaron. Su auditoría de calidad está pendiente. |
-| 1.1.1 | Limpieza del repositorio (dependencias y package.json de la raíz) y actualización de versiones sobre la arquitectura hexagonal. Versión vigente del código. |
+| 1.1.1 | Limpieza del repositorio (dependencias y package.json de la raíz) y actualización de versiones sobre la arquitectura hexagonal. |
+| 1.2.0 | Aplicación móvil para Android con las funciones de cliente y freelancer. La API agrega el enlace del 2FA para la app. La web no cambia. Versión vigente del código. |
 
 ## Tecnologías utilizadas
 
@@ -54,6 +59,12 @@ El repositorio es un monorepo con dos módulos: un cliente web en Angular y una 
 - Bootstrap 5.3
 - Font Awesome
 - Animate.css
+
+**Aplicación móvil**
+
+- Ionic 9 y Angular 22
+- Capacitor 8 (Android 7.0 o superior)
+- Almacenamiento seguro para la sesión y notificaciones locales
 
 **Backend**
 
@@ -70,9 +81,11 @@ El repositorio es un monorepo con dos módulos: un cliente web en Angular y una 
 
 **Despliegue**
 
-- Frontend en Vercel, backend en Render y base de datos en Supabase.
+- Frontend en Vercel, backend en Render y base de datos en Supabase. El APK de Android se publica en los Releases de GitHub.
 
 ## Roles y funcionalidades
+
+Los roles Cliente y Freelancer están disponibles en la web y en la app de Android. El Administrador solo trabaja desde la web.
 
 **Cliente**
 
@@ -106,6 +119,19 @@ El repositorio es un monorepo con dos módulos: un cliente web en Angular y una 
 **Visitante**
 
 - Landing pública con estadísticas generales (conteos agregados, sin datos sensibles).
+
+## Aplicación móvil
+
+La app de Android ofrece las funciones de cliente y freelancer de la web, con la misma apariencia y los colores de cada rol. Consume únicamente la API REST de Render; nunca se conecta directamente a la base de datos.
+
+- **Cuenta:** registro, login con 2FA, cuentas guardadas en el celular para cambiar de una a otra sin volver a verificar el correo, y perfil editable.
+- **Cliente:** dashboard, publicar y cancelar proyectos, propuestas recibidas, contratos, pagos simulados y calificaciones.
+- **Freelancer:** dashboard con proyectos recomendados, búsqueda con filtros, propuestas, contratos y pagos recibidos.
+- **Mensajería:** chat por contrato, contador de mensajes no leídos y notificación local (sin el contenido del mensaje), además de una campana con avisos según el rol.
+- **Seguridad:** el JWT se guarda en el almacenamiento seguro del sistema y no en texto plano. En producción solo se usa HTTPS. La autorización la verifica siempre el backend; la app solo oculta lo que no corresponde al rol.
+- **Render dormido:** al abrir, la app espera a que el backend despierte y muestra un aviso con la opción de reintentar.
+
+**Instalación:** descargar `TaskConnect-1.2.0.apk` desde el [Release v1.2.0](https://github.com/Steven-Valdiviezo/TaskConnect-Project/releases/tag/v1.2.0), permitir la instalación desde esa fuente y, si Play Protect lo advierte, elegir "Instalar de todos modos" (la app no se distribuye por Google Play). El Release incluye el hash SHA-256 del archivo.
 
 ## Reglas de negocio
 
@@ -171,6 +197,8 @@ El modelo tiene 15 tablas: `usuario`, `profesion`, `freelancer`, `cliente`, `cat
 
 El archivo `taskconnect_schema_v1_1.sql` contiene el esquema completo (tablas, restricciones, funciones y triggers) exportado de la base de datos real, sin datos. Para recrearla basta con ejecutarlo sobre una base vacía. Después hay que cargar los catálogos (categorías, profesiones, métodos de pago) y la fila `tarifa_iva` en `configuracion`.
 
+Para las pruebas de la app móvil se usa una base local, `taskconnect_test`, que se arma con los scripts de `docs/bd-pruebas` (esquema, catálogos y secuencias). Tiene el mismo esquema que producción, pero solo con catálogos y sin usuarios reales. El procedimiento está en `docs/bd-pruebas/README.md`.
+
 Triggers principales:
 
 - Comisión del 10 % y cálculo del IVA (tarifa leída de `configuracion`) antes de insertar un pago.
@@ -191,7 +219,7 @@ Las rutas protegidas requieren el encabezado `Authorization: Bearer <JWT>`. El p
 
 | Módulo | Rutas |
 | --- | --- |
-| `/api/usuarios` | `POST /registro`, `POST /login`, `POST /login/verificar-2fa`, `POST /login-prueba` (solo desarrollo), `GET /perfil`, `PUT /perfil`, `GET /freelancer/:id` (público), `GET /freelancer/:id/contacto` (cliente con contrato previo) |
+| `/api/usuarios` | `POST /registro`, `POST /login` (acepta `origen: 'movil'`), `POST /login/verificar-2fa`, `GET /abrir-app` (página puente del 2FA de la app), `POST /login-prueba` (solo desarrollo), `GET /perfil`, `PUT /perfil`, `GET /freelancer/:id` (público), `GET /freelancer/:id/contacto` (cliente con contrato previo) |
 | `/api/proyectos` | `GET /` (filtros `id_categoria`, `presupuesto_min`, `presupuesto_max`), `GET /mios`, `GET /:id`, `POST /`, `PUT /:id`, `PATCH /:id/cancelar`, `DELETE /:id` (administrador) |
 | `/api/propuestas` | `GET /mias/recibidas` (cliente), `GET /mias/enviadas` (freelancer), `GET /proyecto/:idProyecto`, `POST /`, `PATCH /:id/rechazar`, `DELETE /:id` |
 | `/api/contratos` | `POST /aceptar/:idPropuesta`, `GET /mios`, `PATCH /:id/completar`, `PATCH /:id/cancelar` |
@@ -204,7 +232,9 @@ Las rutas protegidas requieren el encabezado `Authorization: Bearer <JWT>`. El p
 
 ## Autenticación y 2FA
 
-La sesión se maneja con un JWT. Como segundo factor se usa un enlace de verificación (magic link) que el backend envía por correo con la API de Brevo:
+La sesión se maneja con un JWT. Como segundo factor se usa un enlace de verificación (magic link) que el backend envía por correo con la API de Brevo.
+
+**En la web:**
 
 1. `POST /api/usuarios/login` valida correo y contraseña, genera un token aleatorio, guarda solo su hash SHA-256 en `token_2fa` (de un solo uso, con vencimiento) y envía el enlace por correo.
 2. El usuario abre `FRONTEND_URL/login/verificar-correo?token=...`.
@@ -212,18 +242,26 @@ La sesión se maneja con un JWT. Como segundo factor se usa un enlace de verific
 
 El JWT se guarda en `localStorage` en el frontend web.
 
+**En la app de Android:**
+
+1. La app llama a `POST /api/usuarios/login` con `origen: 'movil'`. El backend genera el token igual que en la web, pero el enlace del correo apunta a `API_PUBLIC_URL/api/usuarios/abrir-app?token=...`.
+2. Esa página puente, servida por el backend sin guardarse en caché, abre la app con el esquema propio `taskconnect://login?token=...`. Se usa una página intermedia porque los clientes de correo eliminan los enlaces que no son `https`.
+3. La app recibe el token y llama a `POST /api/usuarios/login/verificar-2fa`. El JWT se guarda en el almacenamiento seguro del celular.
+
+El token es de un solo uso, vence a los pocos minutos y en la base solo queda su hash, de modo que interceptar el enlace después de usarlo no sirve. El administrador no puede iniciar sesión en la app.
+
 En la versión 1.0 el segundo factor se hacía con Firebase Authentication. Se reemplazó por Brevo para evitar los límites del plan gratuito y mantener toda la lógica en el backend.
 
-Para desarrollo existe `POST /api/usuarios/login-prueba`, que omite el 2FA. Solo funciona si `PERMITIR_LOGIN_PRUEBA=true` y debe desactivarse en producción.
+Para desarrollo existe `POST /api/usuarios/login-prueba`, que omite el 2FA. Solo funciona si `PERMITIR_LOGIN_PRUEBA=true` y debe desactivarse en producción. La compilación de producción de la app no muestra esta opción.
 
 ## Validaciones
 
-Las mismas reglas se aplican en el frontend y en el backend, para que no se puedan evitar llamando a la API directamente.
+Las mismas reglas se aplican en el frontend web, en la app móvil y en el backend, para que no se puedan evitar llamando a la API directamente.
 
 - **Nombre:** exactamente 2 nombres y 2 apellidos para clientes y freelancers, solo letras. El administrador tiene nombre libre.
 - **Correo:** formato válido, rechazo de dominios de prueba, desechables y errores de tipeo frecuentes, y consulta DNS (registro MX) para comprobar que el dominio recibe correo.
 - **Teléfono:** opcional, con formato de Ecuador.
-- **Contraseña:** de 8 a 64 caracteres, con mayúscula, minúscula, número y carácter especial. Sin espacios, sin secuencias (`123`, `abc`), sin repeticiones (`aaa`), sin palabras comunes y sin contener el nombre ni el correo. El frontend muestra cada requisito como un indicador y una barra de fortaleza.
+- **Contraseña:** de 8 a 64 caracteres, con mayúscula, minúscula, número y carácter especial. Sin espacios, sin secuencias (`123`, `abc`), sin repeticiones (`aaa`), sin palabras comunes y sin contener el nombre ni el correo. La web y la app muestran cada requisito como un indicador y una barra de fortaleza.
 - **Proyecto:** título de 5 a 150 caracteres, descripción de 20 a 2000, presupuesto positivo con máximo 2 decimales y tope de 1.000.000.
 - **Propuesta:** mensaje de 20 a 1000 caracteres y monto positivo que no supere el presupuesto.
 - **Mensaje:** de 1 a 1000 caracteres.
@@ -237,6 +275,7 @@ La política de contraseñas se documentó tomando como referencia NIST, OWASP e
 - Angular CLI global: `npm install -g @angular/cli`.
 - Una instancia de PostgreSQL (local o Supabase).
 - Una cuenta de [Brevo](https://www.brevo.com/) con una API key y un remitente verificado.
+- Para la app móvil: JDK 21, Android SDK con `adb`, y un celular Android con la depuración USB activada.
 
 ## Instalación y configuración local
 
@@ -267,6 +306,15 @@ npm install
 
 Configura la URL de la API (`apiUrl`) en `src/environments/environment.ts` y `environment.prod.ts`.
 
+### 4. Preparar la app móvil
+
+```bash
+cd Mobile
+npm install
+```
+
+La URL de la API está en `src/environments/environment.ts` (desarrollo, `http://localhost:3000/api`) y `environment.prod.ts` (Render). Las claves de firma de producción (`*.jks` y `android/keystore.properties`) están ignoradas por Git: **nunca las subas al repositorio.**
+
 ## Variables de entorno
 
 Ejemplo de `Backend/.env`:
@@ -292,6 +340,7 @@ BREVO_API_KEY=xkeysib-...
 BREVO_SENDER_EMAIL=tu_correo_verificado@ejemplo.com
 BREVO_SENDER_NAME=TaskConnect
 FRONTEND_URL=http://localhost:4200   # en producción: URL de Vercel
+API_PUBLIC_URL=http://localhost:3000   # en producción: URL de Render (enlace del 2FA en la app)
 MAGIC_LINK_EXPIRES_MIN=10
 
 # Opcionales
@@ -303,7 +352,7 @@ En producción, los datos de conexión corresponden a los que entrega Supabase, 
 
 ## Ejecución en desarrollo
 
-Mantén ambos servicios corriendo en terminales separadas.
+Mantén los servicios corriendo en terminales separadas.
 
 **Backend:**
 
@@ -323,6 +372,20 @@ ng serve
 
 La aplicación queda disponible en `http://localhost:4200/`.
 
+**Aplicación móvil** (celular conectado por USB, con la depuración activada y el backend local encendido):
+
+```bash
+cd Mobile
+npm run build:dev
+npx cap sync android
+cd android
+./gradlew assembleDebug        # en Windows: .\gradlew.bat assembleDebug
+adb reverse tcp:3000 tcp:3000  # el celular llega al backend local por el cable
+adb install -r app/build/outputs/apk/debug/app-debug.apk
+```
+
+En desarrollo la app solo permite tráfico sin cifrar hacia `localhost`.
+
 ## Pruebas y verificación
 
 Durante la migración a la arquitectura hexagonal se escribieron scripts de comprobación en `Backend/scripts` que validan cada capa por separado:
@@ -338,6 +401,8 @@ Las respuestas de la API nueva se compararon con las de la versión 1.0.9 y no h
 
 El script `flujo-completo.js` deja proyectos de prueba. Como no se pueden borrar físicamente, se cancelan por la API.
 
+**Aplicación móvil:** se probó por fases en un celular físico (Redmi Note 9 Pro, Android 10) contra el backend local y la base `taskconnect_test`. Cada fase tiene su ficha con capturas, resultado obtenido y commit evaluado en `docs/evidencias/movil/fase-0` a `fase-7`. Las reglas de autorización también se verificaron llamando a la API directamente, sin pasar por la app. Contra producción solo se hicieron pruebas de humo de solo lectura (login con 2FA y navegación).
+
 ## Despliegue
 
 | Componente | Servicio |
@@ -345,6 +410,7 @@ El script `flujo-completo.js` deja proyectos de prueba. Como no se pueden borrar
 | Base de datos (PostgreSQL) | [Supabase](https://supabase.com/) |
 | Backend (Node/Express) | [Render](https://render.com/) |
 | Frontend (Angular) | [Vercel](https://vercel.com/) |
+| App de Android (APK) | [Releases de GitHub](https://github.com/Steven-Valdiviezo/TaskConnect-Project/releases) |
 
 **Limitaciones del plan gratuito:**
 
@@ -356,8 +422,11 @@ El script `flujo-completo.js` deja proyectos de prueba. Como no se pueden borrar
 Al desplegar:
 
 - Configura en Render las variables de entorno de producción, con los datos reales de Supabase y de Brevo.
-- Define `FRONTEND_URL` con el dominio de Vercel, porque el enlace del 2FA se arma con ese valor.
-- El CORS del backend permite `http://localhost:4200` y `FRONTEND_URL`.
+- Define `FRONTEND_URL` con el dominio de Vercel, porque el enlace del 2FA de la web se arma con ese valor.
+- Define `API_PUBLIC_URL` con la URL de Render, porque el enlace del 2FA de la app se arma con ese valor.
+- El CORS del backend permite `http://localhost:4200` y `FRONTEND_URL`. La app no necesita entrada de CORS, porque sus peticiones salen por la red nativa de Android.
+
+**APK de producción:** se compila con `npm run build` (usa `environment.prod.ts`), `npx cap sync android` y `gradlew assembleRelease`, y se firma con un keystore que se guarda fuera del repositorio. Las versiones siguientes deben firmarse con el mismo keystore para que se puedan instalar encima de la anterior. El APK no se versiona: se adjunta al Release del tag correspondiente junto con su hash SHA-256.
 
 ## Flujo de trabajo y colaboración
 
@@ -366,11 +435,13 @@ Al desplegar:
 3. Haz tus cambios y commits: `git add .` y `git commit -m "feat: ..."`.
 4. Sube la rama: `git push origin feature/nombre-de-la-tarea`.
 5. Abre un **Pull Request** para revisión. Una vez aceptado, vuelve a `main` y actualiza: `git checkout main` y `git pull origin main`.
+6. Al cerrar una versión, actualiza `"version"` en los `package.json` de Backend, Frontend y Mobile (y `versionName` y `versionCode` en `Mobile/android/app/build.gradle`), y crea el tag sobre `main`.
 
 ## Hoja de ruta
 
 - **Auditoría de calidad de la versión 1.1** (arquitectura hexagonal), pendiente.
-- **Aplicación móvil** que consuma la API de Render y la base de datos de Supabase, sin cambios en el backend. Está por definir la tecnología, el alcance por rol y cómo se resuelve el enlace del 2FA en el dispositivo.
+- **Versión 1.3.0:** permitir volver a contratar en un proyecto cuyo contrato fue cancelado.
+- **Versión 1.3.1:** correcciones de seguridad y de reglas de negocio del backend.
 - Pasarela de pago real, que sustituiría la simulación actual.
 - Notificaciones push en tiempo real.
 
