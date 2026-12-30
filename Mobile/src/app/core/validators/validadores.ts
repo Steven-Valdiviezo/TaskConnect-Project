@@ -11,26 +11,67 @@ const REGEX_CORREO = /^[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(\.[A-Za-z0-9-]+)*\.[A-Za-
 
 // Palabras que no deben aparecer dentro de una contraseña
 const COMUNES = [
-  'password', 'contrasena', 'qwerty', 'asdfgh', 'zxcvbn', 'admin',
-  'welcome', 'letmein', 'iloveyou', 'taskconnect', 'freelancer', 'ecuador'
+  'password',
+  'contrasena',
+  'qwerty',
+  'asdfgh',
+  'zxcvbn',
+  'admin',
+  'welcome',
+  'letmein',
+  'iloveyou',
+  'taskconnect',
+  'freelancer',
+  'ecuador',
 ];
 // Dominios de prueba, reservados (RFC 2606) y correos desechables que no se aceptan al registrarse
 const DOMINIOS_FALSOS = new Set([
-  'example.com', 'example.org', 'example.net', 'test.com', 'ejemplo.com', 'prueba.com',
-  'correo.com', 'micorreo.com', 'tucorreo.com', 'dominio.com', 'domain.com'
+  'example.com',
+  'example.org',
+  'example.net',
+  'test.com',
+  'ejemplo.com',
+  'prueba.com',
+  'correo.com',
+  'micorreo.com',
+  'tucorreo.com',
+  'dominio.com',
+  'domain.com',
 ]);
 const TLD_RESERVADOS = ['test', 'example', 'invalid', 'localhost', 'local'];
 const DOMINIOS_DESECHABLES = new Set([
-  'mailinator.com', 'guerrillamail.com', '10minutemail.com', 'tempmail.com', 'temp-mail.org',
-  'yopmail.com', 'trashmail.com', 'sharklasers.com', 'getnada.com', 'dispostable.com',
-  'maildrop.cc', 'throwawaymail.com', 'fakeinbox.com', 'mailnesia.com'
+  'mailinator.com',
+  'guerrillamail.com',
+  '10minutemail.com',
+  'tempmail.com',
+  'temp-mail.org',
+  'yopmail.com',
+  'trashmail.com',
+  'sharklasers.com',
+  'getnada.com',
+  'dispostable.com',
+  'maildrop.cc',
+  'throwawaymail.com',
+  'fakeinbox.com',
+  'mailnesia.com',
 ]);
 // Errores de tipeo frecuentes -> dominio correcto
 const ERRORES_TIPEO: Record<string, string> = {
-  'gmial.com': 'gmail.com', 'gmai.com': 'gmail.com', 'gamil.com': 'gmail.com', 'gnail.com': 'gmail.com',
-  'gmail.co': 'gmail.com', 'gmail.con': 'gmail.com', 'hotmial.com': 'hotmail.com', 'hotmal.com': 'hotmail.com',
-  'hotmail.con': 'hotmail.com', 'outlok.com': 'outlook.com', 'outlook.con': 'outlook.com',
-  'yahooo.com': 'yahoo.com', 'yaho.com': 'yahoo.com', 'yahoo.con': 'yahoo.com', 'icloud.con': 'icloud.com'
+  'gmial.com': 'gmail.com',
+  'gmai.com': 'gmail.com',
+  'gamil.com': 'gmail.com',
+  'gnail.com': 'gmail.com',
+  'gmail.co': 'gmail.com',
+  'gmail.con': 'gmail.com',
+  'hotmial.com': 'hotmail.com',
+  'hotmal.com': 'hotmail.com',
+  'hotmail.con': 'hotmail.com',
+  'outlok.com': 'outlook.com',
+  'outlook.con': 'outlook.com',
+  'yahooo.com': 'yahoo.com',
+  'yaho.com': 'yahoo.com',
+  'yahoo.con': 'yahoo.com',
+  'icloud.con': 'icloud.com',
 };
 
 // Revisa el dominio de un correo; devuelve el mensaje de error o null si está bien
@@ -41,10 +82,10 @@ export function revisarDominioCorreo(correo: string): string | null {
   // también cuenta si es un subdominio (ej. algo.example.com)
   const partes = dominio.split('.');
   const padres = partes.map((_, i) => partes.slice(i).join('.'));
-  if (padres.some(d => DOMINIOS_FALSOS.has(d)) || TLD_RESERVADOS.includes(partes[partes.length - 1])) {
+  if (padres.some((d) => DOMINIOS_FALSOS.has(d)) || TLD_RESERVADOS.includes(partes[partes.length - 1])) {
     return 'Usa un correo real: los dominios de prueba (example.com, correo.com...) no se aceptan.';
   }
-  if (padres.some(d => DOMINIOS_DESECHABLES.has(d))) return 'No se aceptan correos temporales o desechables.';
+  if (padres.some((d) => DOMINIOS_DESECHABLES.has(d))) return 'No se aceptan correos temporales o desechables.';
   return null;
 }
 // ===== Utilidades =====
@@ -52,7 +93,11 @@ export function normalizar(texto: string | null | undefined): string {
   return (texto ?? '').trim().replace(/\s+/g, ' ');
 }
 
-const sinTildes = (t: string) => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+const sinTildes = (t: string) =>
+  t
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase();
 
 // ===== Validadores simples =====
 
@@ -70,7 +115,7 @@ export const nombreCompleto: ValidatorFn = (c: AbstractControl): ValidationError
   if (palabras.length !== 4) {
     return { nombreCompleto: 'Escribe exactamente 2 nombres y 2 apellidos (4 palabras).' };
   }
-  if (!palabras.every(p => REGEX_PALABRA.test(p))) {
+  if (!palabras.every((p) => REGEX_PALABRA.test(p))) {
     return { nombreCompleto: 'Solo letras, mínimo 2 por palabra (sin números ni símbolos).' };
   }
   return null;
@@ -81,8 +126,13 @@ export const correoValido: ValidatorFn = (c: AbstractControl): ValidationErrors 
   const v = String(c.value ?? '').trim();
   if (!v) return null;
   const local = v.split('@')[0];
-  const mal = v.length > 100 || local.length > 64 || v.includes('..') ||
-              local.startsWith('.') || local.endsWith('.') || !REGEX_CORREO.test(v);
+  const mal =
+    v.length > 100 ||
+    local.length > 64 ||
+    v.includes('..') ||
+    local.startsWith('.') ||
+    local.endsWith('.') ||
+    !REGEX_CORREO.test(v);
   return mal ? { correoInvalido: true } : null;
 };
 /** Solo para el REGISTRO: formato + dominio real. En el login NO se usa (cuentas viejas con dominios de prueba deben poder entrar). */
@@ -120,11 +170,16 @@ export const fechaNoPasada: ValidatorFn = (c: AbstractControl): ValidationErrors
 };
 
 // ===== Contraseña =====
-export interface ReglaContrasena { ok: boolean; texto: string; detalle: string; }
+export interface ReglaContrasena {
+  ok: boolean;
+  texto: string;
+  detalle: string;
+}
 
 function tieneSecuencia(texto: string): boolean {
   const t = texto.toLowerCase();
-  let asc = 1, desc = 1;
+  let asc = 1,
+    desc = 1;
   for (let i = 1; i < t.length; i++) {
     const alnum = /[a-z0-9]/.test(t[i]) && /[a-z0-9]/.test(t[i - 1]);
     const dif = t.charCodeAt(i) - t.charCodeAt(i - 1);
@@ -138,10 +193,12 @@ function tieneSecuencia(texto: string): boolean {
 function contieneDatosPersonales(clave: string, correo: string, nombre: string): boolean {
   const c = sinTildes(clave);
   const local = sinTildes((correo ?? '').split('@')[0]);
-  const partesCorreo = local.split(/[._+-]/).filter(p => p.length >= 4);
-  const partesNombre = sinTildes(normalizar(nombre)).split(' ').filter(p => p.length >= 4);
+  const partesCorreo = local.split(/[._+-]/).filter((p) => p.length >= 4);
+  const partesNombre = sinTildes(normalizar(nombre))
+    .split(' ')
+    .filter((p) => p.length >= 4);
   if (local.length >= 3 && c.includes(local)) return true;
-  return [...partesCorreo, ...partesNombre].some(p => c.includes(p));
+  return [...partesCorreo, ...partesNombre].some((p) => c.includes(p));
 }
 
 /** Devuelve cada regla con ok/no ok; sirve para el validador y para los chips en pantalla.
@@ -150,23 +207,35 @@ export function evaluarContrasena(clave: string, correo = '', nombre = ''): Regl
   const c = clave ?? '';
   const minus = sinTildes(c);
   return [
-    { ok: c.length >= CONTRASENA_MIN && c.length <= CONTRASENA_MAX, texto: `${CONTRASENA_MIN}-${CONTRASENA_MAX} caracteres`,
-      detalle: `Entre ${CONTRASENA_MIN} y ${CONTRASENA_MAX} caracteres` },
+    {
+      ok: c.length >= CONTRASENA_MIN && c.length <= CONTRASENA_MAX,
+      texto: `${CONTRASENA_MIN}-${CONTRASENA_MAX} caracteres`,
+      detalle: `Entre ${CONTRASENA_MIN} y ${CONTRASENA_MAX} caracteres`,
+    },
     { ok: /\p{Lu}/u.test(c), texto: 'Mayúscula', detalle: 'Una letra mayúscula' },
     { ok: /\p{Ll}/u.test(c), texto: 'Minúscula', detalle: 'Una letra minúscula' },
     { ok: /\d/.test(c), texto: 'Número', detalle: 'Un número' },
     { ok: /[^\p{L}\p{N}\s]/u.test(c), texto: 'Carácter especial', detalle: 'Un carácter especial (! @ # $ % & * ...)' },
     { ok: !/\s/.test(c), texto: 'Sin espacios', detalle: 'Sin espacios' },
-    { ok: !tieneSecuencia(c) && !/(.)\1{2,}/i.test(c), texto: 'Sin secuencias',
-      detalle: 'Sin secuencias (123, abc) ni caracteres repetidos (aaa)' },
-    { ok: !COMUNES.some(p => minus.includes(p)) && !contieneDatosPersonales(c, correo, nombre),
+    {
+      ok: !tieneSecuencia(c) && !/(.)\1{2,}/i.test(c),
+      texto: 'Sin secuencias',
+      detalle: 'Sin secuencias (123, abc) ni caracteres repetidos (aaa)',
+    },
+    {
+      ok: !COMUNES.some((p) => minus.includes(p)) && !contieneDatosPersonales(c, correo, nombre),
       texto: 'Sin palabras comunes ni tus datos',
-      detalle: 'No usar palabras comunes (password, qwerty...) ni contener tu nombre ni tu correo' }
+      detalle: 'No usar palabras comunes (password, qwerty...) ni contener tu nombre ni tu correo',
+    },
   ];
 }
 
 // ===== Barra de fortaleza =====
-export interface FuerzaContrasena { nivel: 0 | 1 | 2 | 3 | 4; etiqueta: string; clase: string; }
+export interface FuerzaContrasena {
+  nivel: 0 | 1 | 2 | 3 | 4;
+  etiqueta: string;
+  clase: string;
+}
 
 /** Nivel 0-4 para la barra. Si falta alguna regla nunca pasa de "Media";
  *  cuando cumple todas, la longitud marca la diferencia (NIST prioriza longitud sobre complejidad). */
@@ -174,7 +243,7 @@ export function fuerzaContrasena(clave: string, correo = '', nombre = ''): Fuerz
   const c = clave ?? '';
   if (!c) return { nivel: 0, etiqueta: '', clase: 'bg-secondary' };
   const reglas = evaluarContrasena(c, correo, nombre);
-  const cumplidas = reglas.filter(r => r.ok).length;
+  const cumplidas = reglas.filter((r) => r.ok).length;
   if (cumplidas < reglas.length) {
     return cumplidas <= reglas.length - 3
       ? { nivel: 1, etiqueta: 'Débil', clase: 'bg-danger' }
@@ -190,8 +259,8 @@ export const politicaContrasena: ValidatorFn = (c: AbstractControl): ValidationE
   const v = c.value ?? '';
   if (!v) return null;
   const g = c.parent;
-  const fallas = evaluarContrasena(v, g?.get('correo')?.value, g?.get('nombre')?.value).filter(r => !r.ok);
-  return fallas.length ? { contrasenaDebil: fallas.map(f => f.detalle) } : null;
+  const fallas = evaluarContrasena(v, g?.get('correo')?.value, g?.get('nombre')?.value).filter((r) => !r.ok);
+  return fallas.length ? { contrasenaDebil: fallas.map((f) => f.detalle) } : null;
 };
 
 /** Para el grupo del formulario: contraseña y confirmación deben ser iguales */

@@ -3,8 +3,21 @@ import type { OnInit } from '@angular/core';
 import { Component, computed, inject, signal } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import {
-  IonBadge, IonButton, IonButtons, IonCard, IonCardContent, IonContent, IonHeader, IonIcon, IonInput, IonSelect,
-  IonSelectOption, IonSpinner, IonTextarea, IonTitle, IonToolbar,
+  IonBadge,
+  IonButton,
+  IonButtons,
+  IonCard,
+  IonCardContent,
+  IonContent,
+  IonHeader,
+  IonIcon,
+  IonInput,
+  IonSelect,
+  IonSelectOption,
+  IonSpinner,
+  IonTextarea,
+  IonTitle,
+  IonToolbar,
 } from '@ionic/angular';
 import { addIcons } from 'ionicons';
 import { createOutline, star, starOutline } from 'ionicons/icons';
@@ -20,7 +33,11 @@ import { mensajeDeError } from '../../core/utils/errores';
 import { iniciales } from '../../core/utils/formato';
 import { netoFreelancer } from '../../core/utils/montos';
 import {
-  mensajeError, nombreCompleto, normalizar, sinSoloEspacios, telefonoEcuador,
+  mensajeError,
+  nombreCompleto,
+  normalizar,
+  sinSoloEspacios,
+  telefonoEcuador,
 } from '../../core/validators/validadores';
 import type { Calificacion } from '../../models/calificacion.model';
 import type { Profesion } from '../../models/catalogo.model';
@@ -34,8 +51,24 @@ type Resena = Calificacion & { nombre_calificador?: string };
   templateUrl: './perfil.page.html',
   styleUrls: ['./perfil.page.scss'],
   imports: [
-    ReactiveFormsModule, DatePipe, DecimalPipe, IonHeader, IonToolbar, IonTitle, IonButtons, IonButton, IonContent,
-    IonSpinner, IonBadge, IonIcon, IonInput, IonSelect, IonSelectOption, IonTextarea, IonCard, IonCardContent,
+    ReactiveFormsModule,
+    DatePipe,
+    DecimalPipe,
+    IonHeader,
+    IonToolbar,
+    IonTitle,
+    IonButtons,
+    IonButton,
+    IonContent,
+    IonSpinner,
+    IonBadge,
+    IonIcon,
+    IonInput,
+    IonSelect,
+    IonSelectOption,
+    IonTextarea,
+    IonCard,
+    IonCardContent,
     CampanaComponent,
   ],
 })
@@ -86,7 +119,10 @@ export class PerfilPage implements OnInit {
     if (this.esFreelancer()) {
       this.form.controls.id_profesion.setValidators([Validators.required]);
       this.form.controls.descripcion.setValidators([
-        Validators.required, sinSoloEspacios, Validators.minLength(20), Validators.maxLength(500),
+        Validators.required,
+        sinSoloEspacios,
+        Validators.minLength(20),
+        Validators.maxLength(500),
       ]);
     }
     await this.cargar();
@@ -142,7 +178,7 @@ export class PerfilPage implements OnInit {
               experiencia: Number(v.experiencia ?? 0),
               descripcion: String(v.descripcion ?? '').trim(),
             }
-          : { ...base, empresa: v.empresa || undefined, direccion: v.direccion || undefined }
+          : { ...base, empresa: v.empresa || undefined, direccion: v.direccion || undefined },
       );
       // el backend no devuelve el correo al actualizar: se conserva el que ya teníamos
       const anterior = this.datos();

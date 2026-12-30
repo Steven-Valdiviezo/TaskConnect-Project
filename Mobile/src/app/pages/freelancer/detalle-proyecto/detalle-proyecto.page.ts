@@ -1,11 +1,22 @@
 import { DatePipe, DecimalPipe } from '@angular/common';
-import type { OnInit} from '@angular/core';
+import type { OnInit } from '@angular/core';
 import { Component, inject, signal } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
 import {
-  IonBackButton, IonBadge, IonButton, IonButtons, IonCard, IonCardContent, IonContent,
-  IonHeader, IonInput, IonSpinner, IonTextarea, IonTitle, IonToolbar,
+  IonBackButton,
+  IonBadge,
+  IonButton,
+  IonButtons,
+  IonCard,
+  IonCardContent,
+  IonContent,
+  IonHeader,
+  IonInput,
+  IonSpinner,
+  IonTextarea,
+  IonTitle,
+  IonToolbar,
 } from '@ionic/angular';
 
 import { AvisoService } from '../../../core/services/aviso.service';
@@ -22,9 +33,22 @@ import type { Proyecto } from '../../../models/proyecto.model';
   templateUrl: './detalle-proyecto.page.html',
   styleUrls: ['./detalle-proyecto.page.scss'],
   imports: [
-    ReactiveFormsModule, DatePipe, DecimalPipe,
-    IonHeader, IonToolbar, IonButtons, IonBackButton, IonTitle, IonContent, IonSpinner,
-    IonBadge, IonCard, IonCardContent, IonInput, IonTextarea, IonButton,
+    ReactiveFormsModule,
+    DatePipe,
+    DecimalPipe,
+    IonHeader,
+    IonToolbar,
+    IonButtons,
+    IonBackButton,
+    IonTitle,
+    IonContent,
+    IonSpinner,
+    IonBadge,
+    IonCard,
+    IonCardContent,
+    IonInput,
+    IonTextarea,
+    IonButton,
   ],
 })
 export class DetalleProyectoPage implements OnInit {
@@ -58,10 +82,7 @@ export class DetalleProyectoPage implements OnInit {
     this.cargando.set(true);
     this.error.set(null);
     try {
-      const [proyecto, mias] = await Promise.all([
-        this.proyectosSrv.obtener(id),
-        this.propuestasSrv.misEnviadas(),
-      ]);
+      const [proyecto, mias] = await Promise.all([this.proyectosSrv.obtener(id), this.propuestasSrv.misEnviadas()]);
       this.proyecto.set(proyecto);
       // La BD no permite dos propuestas del mismo freelancer al mismo proyecto (UNIQUE + trigger)
       this.miPropuesta.set(mias.find((p) => p.id_proyecto === id) ?? null);

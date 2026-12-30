@@ -5,9 +5,15 @@
   <ion-toolbar>
     <ion-segment [value]="filtroEstado()" (ionChange)="cambiarEstado($event)" [scrollable]="true">
       <ion-segment-button value="todas"><ion-label>Todas ({{ contar('todas') }})</ion-label></ion-segment-button>
-      <ion-segment-button value="pendiente"><ion-label>Pendientes ({{ contar('pendiente') }})</ion-label></ion-segment-button>
-      <ion-segment-button value="aceptada"><ion-label>Aceptadas ({{ contar('aceptada') }})</ion-label></ion-segment-button>
-      <ion-segment-button value="rechazada"><ion-label>Rechazadas ({{ contar('rechazada') }})</ion-label></ion-segment-button>
+      <ion-segment-button value="pendiente"
+        ><ion-label>Pendientes ({{ contar('pendiente') }})</ion-label></ion-segment-button
+      >
+      <ion-segment-button value="aceptada"
+        ><ion-label>Aceptadas ({{ contar('aceptada') }})</ion-label></ion-segment-button
+      >
+      <ion-segment-button value="rechazada"
+        ><ion-label>Rechazadas ({{ contar('rechazada') }})</ion-label></ion-segment-button
+      >
     </ion-segment>
   </ion-toolbar>
 </ion-header>
@@ -17,52 +23,56 @@
     <ion-refresher-content></ion-refresher-content>
   </ion-refresher>
 
-  <ion-select [value]="filtroProyecto()" (ionChange)="cambiarProyecto($event)" label="Proyecto" labelPlacement="stacked"
-              fill="outline" interface="action-sheet" placeholder="Todos los proyectos">
+  <ion-select
+    [value]="filtroProyecto()"
+    (ionChange)="cambiarProyecto($event)"
+    label="Proyecto"
+    labelPlacement="stacked"
+    fill="outline"
+    interface="action-sheet"
+    placeholder="Todos los proyectos"
+  >
     <ion-select-option [value]="null">Todos los proyectos</ion-select-option>
     @for (py of proyectos(); track py.id_proyecto) {
-      <ion-select-option [value]="py.id_proyecto">{{ py.titulo }}</ion-select-option>
+    <ion-select-option [value]="py.id_proyecto">{{ py.titulo }}</ion-select-option>
     }
   </ion-select>
 
   @if (cargando() && propuestas().length === 0) {
-    <div class="centro"><ion-spinner name="crescent"></ion-spinner></div>
-  }
-  @if (error()) {
-    <p class="error-texto">{{ error() }}</p>
-  }
-
-  @for (pr of visibles(); track pr.id_propuesta) {
-    <ion-card>
-      <ion-card-content>
-        <div class="cabeza">
-          <div class="avatar">{{ iniciales(pr.nombre_freelancer) }}</div>
-          <div class="datos">
-            <p class="nombre">{{ pr.nombre_freelancer }}</p>
-            <p class="proyecto">Proyecto: {{ pr.titulo_proyecto }}</p>
-          </div>
-          <ion-badge [color]="colorEstado(pr.estado)">{{ pr.estado }}</ion-badge>
+  <div class="centro"><ion-spinner name="crescent"></ion-spinner></div>
+  } @if (error()) {
+  <p class="error-texto">{{ error() }}</p>
+  } @for (pr of visibles(); track pr.id_propuesta) {
+  <ion-card>
+    <ion-card-content>
+      <div class="cabeza">
+        <div class="avatar">{{ iniciales(pr.nombre_freelancer) }}</div>
+        <div class="datos">
+          <p class="nombre">{{ pr.nombre_freelancer }}</p>
+          <p class="proyecto">Proyecto: {{ pr.titulo_proyecto }}</p>
         </div>
-        <p class="oferta">
-          Propone <strong>${{ pr.monto_propuesto | number: '1.2-2' }}</strong> · {{ pr.fecha_propuesta | date: 'dd/MM/yyyy' }}
-        </p>
-        <p class="mensaje">{{ pr.mensaje }}</p>
-        @if (pr.estado_freelancer === 'inactivo') {
-          <p class="error-texto">Este freelancer está inactivo.</p>
+        <ion-badge [color]="colorEstado(pr.estado)">{{ pr.estado }}</ion-badge>
+      </div>
+      <p class="oferta">
+        Propone <strong>${{ pr.monto_propuesto | number: '1.2-2' }}</strong> · {{ pr.fecha_propuesta | date:
+        'dd/MM/yyyy' }}
+      </p>
+      <p class="mensaje">{{ pr.mensaje }}</p>
+      @if (pr.estado_freelancer === 'inactivo') {
+      <p class="error-texto">Este freelancer está inactivo.</p>
+      }
+      <div class="acciones">
+        <ion-button size="small" fill="outline" color="medium" (click)="verPerfil(pr)">Ver perfil</ion-button>
+        @if (puedeDecidir(pr)) {
+        <ion-button size="small" fill="outline" color="medium" [disabled]="procesando() !== null" (click)="rechazar(pr)"
+          >Rechazar</ion-button
+        >
+        <ion-button size="small" [disabled]="procesando() !== null" (click)="aceptar(pr)">Aceptar</ion-button>
         }
-        <div class="acciones">
-          <ion-button size="small" fill="outline" color="medium" (click)="verPerfil(pr)">Ver perfil</ion-button>
-          @if (puedeDecidir(pr)) {
-            <ion-button size="small" fill="outline" color="medium" [disabled]="procesando() !== null"
-                        (click)="rechazar(pr)">Rechazar</ion-button>
-            <ion-button size="small" [disabled]="procesando() !== null" (click)="aceptar(pr)">Aceptar</ion-button>
-          }
-        </div>
-      </ion-card-content>
-    </ion-card>
-  } @empty {
-    @if (!cargando() && !error()) {
-      <p class="tenue" style="text-align: center; margin-top: 24px">No hay propuestas con ese filtro.</p>
-    }
-  }
+      </div>
+    </ion-card-content>
+  </ion-card>
+  } @empty { @if (!cargando() && !error()) {
+  <p class="tenue" style="text-align: center; margin-top: 24px">No hay propuestas con ese filtro.</p>
+  } }
 </ion-content>

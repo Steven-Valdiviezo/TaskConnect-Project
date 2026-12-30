@@ -26,14 +26,18 @@ export class CalificacionService {
 
   // GET /api/calificaciones/reputacion/:idFreelancer (la calcula fn_calcular_reputacion en la BD)
   async reputacionDe(idFreelancer: number): Promise<number> {
-    const r = await firstValueFrom(this.http.get<{ reputacion?: number }>(`${this.baseUrl}/reputacion/${idFreelancer}`));
+    const r = await firstValueFrom(
+      this.http.get<{ reputacion?: number }>(`${this.baseUrl}/reputacion/${idFreelancer}`),
+    );
     return Number(r?.reputacion) || 0;
   }
 
   // GET /api/calificaciones/usuario/:idUsuario (reseñas que recibió un freelancer, con el nombre de quien califica)
   async recibidasPor(idUsuario: number): Promise<(Calificacion & { nombre_calificador?: string })[]> {
     const r = await firstValueFrom(
-      this.http.get<{ calificaciones?: (Calificacion & { nombre_calificador?: string })[] }>(`${this.baseUrl}/usuario/${idUsuario}`)
+      this.http.get<{ calificaciones?: (Calificacion & { nombre_calificador?: string })[] }>(
+        `${this.baseUrl}/usuario/${idUsuario}`,
+      ),
     );
     return exigirLista(r?.calificaciones, 'GET /calificaciones/usuario/:id');
   }

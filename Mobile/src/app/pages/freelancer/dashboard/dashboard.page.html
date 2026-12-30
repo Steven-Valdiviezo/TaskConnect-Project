@@ -13,7 +13,7 @@
   </ion-refresher>
 
   @if (error()) {
-    <p class="error-texto">{{ error() }}</p>
+  <p class="error-texto">{{ error() }}</p>
   }
 
   <div class="cifras">
@@ -36,16 +36,16 @@
 
   <p class="seccion">Proyectos recomendados</p>
   @for (p of recomendados(); track p.id_proyecto) {
-    <ion-card button (click)="abrir(p)">
-      <ion-card-content>
-        <div class="acciones" style="justify-content: space-between; margin-top: 0">
-          <strong>{{ p.titulo }}</strong>
-          <ion-badge [color]="colorEstado(p.estado)">{{ p.estado }}</ion-badge>
-        </div>
-        <p class="tenue">{{ p.nombre_categoria }} · Presupuesto: ${{ p.presupuesto | number: '1.2-2' }}</p>
-      </ion-card-content>
-    </ion-card>
+  <ion-card button (click)="abrir(p)">
+    <ion-card-content>
+      <div class="acciones" style="justify-content: space-between; margin-top: 0">
+        <strong>{{ p.titulo }}</strong>
+        <ion-badge [color]="colorEstado(p.estado)">{{ p.estado }}</ion-badge>
+      </div>
+      <p class="tenue">{{ p.nombre_categoria }} · Presupuesto: ${{ p.presupuesto | number: '1.2-2' }}</p>
+    </ion-card-content>
+  </ion-card>
   } @empty {
-    <p class="tenue">No hay proyectos nuevos por ahora.</p>
+  <p class="tenue">No hay proyectos nuevos por ahora.</p>
   }
 </ion-content>

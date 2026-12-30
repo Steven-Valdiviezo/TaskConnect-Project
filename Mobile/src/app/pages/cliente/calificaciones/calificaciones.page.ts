@@ -2,8 +2,17 @@ import { DatePipe } from '@angular/common';
 import { Component, computed, inject, signal } from '@angular/core';
 import type { RefresherCustomEvent, ViewWillEnter } from '@ionic/angular';
 import {
-  IonButton, IonCard, IonCardContent, IonContent, IonHeader, IonIcon, IonRefresher, IonRefresherContent,
-  IonTextarea, IonTitle, IonToolbar,
+  IonButton,
+  IonCard,
+  IonCardContent,
+  IonContent,
+  IonHeader,
+  IonIcon,
+  IonRefresher,
+  IonRefresherContent,
+  IonTextarea,
+  IonTitle,
+  IonToolbar,
 } from '@ionic/angular';
 import { addIcons } from 'ionicons';
 import { star, starOutline } from 'ionicons/icons';
@@ -24,8 +33,18 @@ interface Borrador {
   selector: 'app-calificaciones',
   templateUrl: './calificaciones.page.html',
   imports: [
-    DatePipe, IonHeader, IonToolbar, IonTitle, IonContent, IonRefresher, IonRefresherContent, IonCard,
-    IonCardContent, IonIcon, IonTextarea, IonButton,
+    DatePipe,
+    IonHeader,
+    IonToolbar,
+    IonTitle,
+    IonContent,
+    IonRefresher,
+    IonRefresherContent,
+    IonCard,
+    IonCardContent,
+    IonIcon,
+    IonTextarea,
+    IonButton,
   ],
 })
 export class CalificacionesPage implements ViewWillEnter {

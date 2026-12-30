@@ -3,7 +3,15 @@ import { Component, computed, inject, signal } from '@angular/core';
 import { Router } from '@angular/router';
 import type { RefresherCustomEvent, ViewWillEnter } from '@ionic/angular';
 import {
-  IonBadge, IonButtons, IonCard, IonCardContent, IonContent, IonHeader, IonRefresher, IonRefresherContent, IonTitle,
+  IonBadge,
+  IonButtons,
+  IonCard,
+  IonCardContent,
+  IonContent,
+  IonHeader,
+  IonRefresher,
+  IonRefresherContent,
+  IonTitle,
   IonToolbar,
 } from '@ionic/angular';
 
@@ -21,8 +29,18 @@ import { CampanaComponent } from '../../../shared/campana/campana.component';
   selector: 'app-dashboard-freelancer',
   templateUrl: './dashboard.page.html',
   imports: [
-    DecimalPipe, IonHeader, IonToolbar, IonTitle, IonButtons, IonContent, IonRefresher, IonRefresherContent, IonCard,
-    IonCardContent, IonBadge, CampanaComponent,
+    DecimalPipe,
+    IonHeader,
+    IonToolbar,
+    IonTitle,
+    IonButtons,
+    IonContent,
+    IonRefresher,
+    IonRefresherContent,
+    IonCard,
+    IonCardContent,
+    IonBadge,
+    CampanaComponent,
   ],
 })
 export class DashboardFreelancerPage implements ViewWillEnter {
@@ -56,7 +74,9 @@ export class DashboardFreelancerPage implements ViewWillEnter {
       this.propuestas.set(propuestas);
       // recomendados: abiertos a los que todavía no postulé
       const postulados = new Set(propuestas.map((p) => p.id_proyecto));
-      this.recomendados.set(proyectos.filter((p) => p.estado === 'abierto' && !postulados.has(p.id_proyecto)).slice(0, 3));
+      this.recomendados.set(
+        proyectos.filter((p) => p.estado === 'abierto' && !postulados.has(p.id_proyecto)).slice(0, 3),
+      );
       this.contratosActivos.set(filas.filter((f) => f.contrato.estado === 'activo').length);
       const hoy = new Date();
       this.ingresosMes.set(
@@ -64,7 +84,7 @@ export class DashboardFreelancerPage implements ViewWillEnter {
           const d = f.pago?.fecha_pago ? new Date(f.pago.fecha_pago) : null;
           const delMes = !!d && d.getMonth() === hoy.getMonth() && d.getFullYear() === hoy.getFullYear();
           return a + (f.pago?.estado === 'pagado' && delMes ? netoFreelancer(f.pago) : 0);
-        }, 0)
+        }, 0),
       );
     } catch (e) {
       this.error.set(mensajeDeError(e));

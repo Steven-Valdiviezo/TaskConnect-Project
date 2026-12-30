@@ -3,7 +3,15 @@ import { Component, computed, inject } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import {
-  IonButton, IonButtons, IonContent, IonHeader, IonInput, IonSelect, IonSelectOption, IonTitle, IonToolbar,
+  IonButton,
+  IonButtons,
+  IonContent,
+  IonHeader,
+  IonInput,
+  IonSelect,
+  IonSelectOption,
+  IonTitle,
+  IonToolbar,
   ModalController,
 } from '@ionic/angular';
 
@@ -17,8 +25,17 @@ import type { Contrato } from '../../../models/contrato.model';
   selector: 'app-registrar-pago',
   templateUrl: './registrar-pago.component.html',
   imports: [
-    ReactiveFormsModule, DecimalPipe, IonHeader, IonToolbar, IonTitle, IonButtons, IonButton, IonContent,
-    IonSelect, IonSelectOption, IonInput,
+    ReactiveFormsModule,
+    DecimalPipe,
+    IonHeader,
+    IonToolbar,
+    IonTitle,
+    IonButtons,
+    IonButton,
+    IonContent,
+    IonSelect,
+    IonSelectOption,
+    IonInput,
   ],
 })
 export class RegistrarPagoComponent {

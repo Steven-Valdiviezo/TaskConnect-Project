@@ -2,8 +2,22 @@ import { DatePipe, DecimalPipe } from '@angular/common';
 import { Component, computed, inject, signal } from '@angular/core';
 import type { RefresherCustomEvent, ViewWillEnter } from '@ionic/angular';
 import {
-  IonBadge, IonButton, IonCard, IonCardContent, IonContent, IonHeader, IonLabel, IonRefresher,
-  IonRefresherContent, IonSegment, IonSegmentButton, IonSelect, IonSelectOption, IonSpinner, IonTitle, IonToolbar,
+  IonBadge,
+  IonButton,
+  IonCard,
+  IonCardContent,
+  IonContent,
+  IonHeader,
+  IonLabel,
+  IonRefresher,
+  IonRefresherContent,
+  IonSegment,
+  IonSegmentButton,
+  IonSelect,
+  IonSelectOption,
+  IonSpinner,
+  IonTitle,
+  IonToolbar,
   ModalController,
 } from '@ionic/angular';
 
@@ -24,8 +38,23 @@ type Filtro = 'todas' | 'pendiente' | 'aceptada' | 'rechazada';
   templateUrl: './propuestas.page.html',
   styleUrls: ['./propuestas.page.scss'],
   imports: [
-    DatePipe, DecimalPipe, IonHeader, IonToolbar, IonTitle, IonSegment, IonSegmentButton, IonLabel, IonContent,
-    IonRefresher, IonRefresherContent, IonSelect, IonSelectOption, IonSpinner, IonCard, IonCardContent, IonBadge,
+    DatePipe,
+    DecimalPipe,
+    IonHeader,
+    IonToolbar,
+    IonTitle,
+    IonSegment,
+    IonSegmentButton,
+    IonLabel,
+    IonContent,
+    IonRefresher,
+    IonRefresherContent,
+    IonSelect,
+    IonSelectOption,
+    IonSpinner,
+    IonCard,
+    IonCardContent,
+    IonBadge,
     IonButton,
   ],
 })
@@ -52,7 +81,9 @@ export class PropuestasClientePage implements ViewWillEnter {
     return id ? this.propuestas().filter((p) => p.id_proyecto === id) : this.propuestas();
   });
   readonly visibles = computed(() =>
-    this.filtroEstado() === 'todas' ? this.delProyecto() : this.delProyecto().filter((p) => p.estado === this.filtroEstado())
+    this.filtroEstado() === 'todas'
+      ? this.delProyecto()
+      : this.delProyecto().filter((p) => p.estado === this.filtroEstado()),
   );
 
   ionViewWillEnter(): void {
@@ -79,7 +110,9 @@ export class PropuestasClientePage implements ViewWillEnter {
   }
 
   contar(estado: Filtro): number {
-    return estado === 'todas' ? this.delProyecto().length : this.delProyecto().filter((p) => p.estado === estado).length;
+    return estado === 'todas'
+      ? this.delProyecto().length
+      : this.delProyecto().filter((p) => p.estado === estado).length;
   }
 
   cambiarEstado(evento: Event): void {
@@ -116,7 +149,7 @@ export class PropuestasClientePage implements ViewWillEnter {
       'Aceptar propuesta',
       `¿Aceptar la propuesta de ${p.nombre_freelancer} por $${Number(p.monto_propuesto).toFixed(2)}? ` +
         'Se generará el contrato y las demás propuestas de ese proyecto se rechazarán.',
-      'Sí, aceptar'
+      'Sí, aceptar',
     );
     if (!ok) return;
 
@@ -134,7 +167,11 @@ export class PropuestasClientePage implements ViewWillEnter {
 
   async rechazar(p: Propuesta): Promise<void> {
     if (this.procesando() !== null) return;
-    const ok = await this.aviso.confirmar('Rechazar propuesta', `¿Rechazar la propuesta de ${p.nombre_freelancer}?`, 'Sí, rechazar');
+    const ok = await this.aviso.confirmar(
+      'Rechazar propuesta',
+      `¿Rechazar la propuesta de ${p.nombre_freelancer}?`,
+      'Sí, rechazar',
+    );
     if (!ok) return;
 
     this.procesando.set(p.id_propuesta);

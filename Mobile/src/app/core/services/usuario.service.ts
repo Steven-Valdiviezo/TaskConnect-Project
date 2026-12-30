@@ -36,8 +36,13 @@ export class UsuarioService {
 
   // PUT /api/usuarios/perfil — el backend valida según el rol del token (el correo no se puede cambiar)
   async actualizar(datos: {
-    nombre: string; telefono?: string; empresa?: string; direccion?: string;
-    id_profesion?: number; experiencia?: number; descripcion?: string;
+    nombre: string;
+    telefono?: string;
+    empresa?: string;
+    direccion?: string;
+    id_profesion?: number;
+    experiencia?: number;
+    descripcion?: string;
   }): Promise<PerfilRespuesta> {
     const r = await firstValueFrom(this.http.put<PerfilRespuesta>(`${this.baseUrl}/perfil`, datos));
     if (!r?.usuario?.id_usuario) throw new RespuestaInvalidaError('PUT /usuarios/perfil sin usuario');

@@ -28,7 +28,7 @@ export class AuthService {
   // origen 'movil' hace que el enlace pase por la página puente y abra la app (taskconnect://)
   async login(correo: string, contrasena: string): Promise<void> {
     const respuesta = await firstValueFrom(
-      this.http.post<LoginPaso1Respuesta>(`${this.baseUrl}/login`, { correo, contrasena, origen: 'movil' })
+      this.http.post<LoginPaso1Respuesta>(`${this.baseUrl}/login`, { correo, contrasena, origen: 'movil' }),
     );
     if (respuesta?.requiere2fa !== true) {
       throw new RespuestaInvalidaError('El login no pidió la verificación por correo');
@@ -39,7 +39,7 @@ export class AuthService {
   // Paso 2: canjea el token del enlace por el JWT (el backend lo acepta una sola vez)
   async confirmar2fa(token: string): Promise<void> {
     const respuesta = await firstValueFrom(
-      this.http.post<LoginConfirmadoRespuesta>(`${this.baseUrl}/login/verificar-2fa`, { token })
+      this.http.post<LoginConfirmadoRespuesta>(`${this.baseUrl}/login/verificar-2fa`, { token }),
     );
     await this.abrirSesion(respuesta);
   }
@@ -47,7 +47,7 @@ export class AuthService {
   // SOLO DESARROLLO: POST /usuarios/login-prueba (sin el correo de verificación)
   async loginPrueba(correo: string, contrasena: string): Promise<void> {
     const respuesta = await firstValueFrom(
-      this.http.post<LoginConfirmadoRespuesta>(`${this.baseUrl}/login-prueba`, { correo, contrasena })
+      this.http.post<LoginConfirmadoRespuesta>(`${this.baseUrl}/login-prueba`, { correo, contrasena }),
     );
     await this.abrirSesion(respuesta);
   }

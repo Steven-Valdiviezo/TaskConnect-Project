@@ -1,5 +1,5 @@
 // Copiado de Frontend/src/app/models/proyecto.model.ts — mantener sincronizado.
-// Actualizacion del modelo de proyecto 
+// Actualizacion del modelo de proyecto
 export type EstadoProyecto = 'abierto' | 'ejecucion' | 'finalizado' | 'cancelado';
 
 export interface Proyecto {

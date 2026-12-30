@@ -3,7 +3,15 @@ import { Component, inject, signal } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Router } from '@angular/router';
 import {
-  IonButton, IonContent, IonHeader, IonInput, IonSelect, IonSelectOption, IonSpinner, IonTextarea, IonTitle,
+  IonButton,
+  IonContent,
+  IonHeader,
+  IonInput,
+  IonSelect,
+  IonSelectOption,
+  IonSpinner,
+  IonTextarea,
+  IonTitle,
   IonToolbar,
 } from '@ionic/angular';
 
@@ -18,8 +26,17 @@ import type { Categoria } from '../../../models/catalogo.model';
   selector: 'app-publicar-proyecto',
   templateUrl: './publicar.page.html',
   imports: [
-    ReactiveFormsModule, IonHeader, IonToolbar, IonTitle, IonContent, IonInput, IonSelect, IonSelectOption,
-    IonTextarea, IonButton, IonSpinner,
+    ReactiveFormsModule,
+    IonHeader,
+    IonToolbar,
+    IonTitle,
+    IonContent,
+    IonInput,
+    IonSelect,
+    IonSelectOption,
+    IonTextarea,
+    IonButton,
+    IonSpinner,
   ],
 })
 export class PublicarProyectoPage implements OnInit {
@@ -40,7 +57,10 @@ export class PublicarProyectoPage implements OnInit {
   readonly form = this.fb.group({
     titulo: ['', [Validators.required, sinSoloEspacios, Validators.minLength(5), Validators.maxLength(150)]],
     id_categoria: [null as number | null, Validators.required],
-    presupuesto: [null as number | null, [Validators.required, Validators.min(1), Validators.max(1000000), maxDosDecimales]],
+    presupuesto: [
+      null as number | null,
+      [Validators.required, Validators.min(1), Validators.max(1000000), maxDosDecimales],
+    ],
     descripcion: ['', [Validators.required, sinSoloEspacios, Validators.minLength(20), Validators.maxLength(2000)]],
     fecha_entrega: ['', [fechaNoPasada]],
   });

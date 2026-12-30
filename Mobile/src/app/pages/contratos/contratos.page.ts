@@ -2,8 +2,21 @@ import { DatePipe, DecimalPipe } from '@angular/common';
 import { Component, computed, inject, signal } from '@angular/core';
 import type { RefresherCustomEvent, ViewWillEnter } from '@ionic/angular';
 import {
-  IonBadge, IonButton, IonCard, IonCardContent, IonCardHeader, IonCardSubtitle, IonCardTitle, IonContent,
-  IonHeader, IonRefresher, IonRefresherContent, IonSpinner, IonTitle, IonToolbar, ModalController,
+  IonBadge,
+  IonButton,
+  IonCard,
+  IonCardContent,
+  IonCardHeader,
+  IonCardSubtitle,
+  IonCardTitle,
+  IonContent,
+  IonHeader,
+  IonRefresher,
+  IonRefresherContent,
+  IonSpinner,
+  IonTitle,
+  IonToolbar,
+  ModalController,
 } from '@ionic/angular';
 
 import { AvisoService } from '../../core/services/aviso.service';
@@ -26,8 +39,22 @@ import { RegistrarPagoComponent } from '../cliente/registrar-pago/registrar-pago
   templateUrl: './contratos.page.html',
   styleUrls: ['./contratos.page.scss'],
   imports: [
-    DatePipe, DecimalPipe, IonHeader, IonToolbar, IonTitle, IonContent, IonRefresher, IonRefresherContent,
-    IonSpinner, IonButton, IonBadge, IonCard, IonCardHeader, IonCardTitle, IonCardSubtitle, IonCardContent,
+    DatePipe,
+    DecimalPipe,
+    IonHeader,
+    IonToolbar,
+    IonTitle,
+    IonContent,
+    IonRefresher,
+    IonRefresherContent,
+    IonSpinner,
+    IonButton,
+    IonBadge,
+    IonCard,
+    IonCardHeader,
+    IonCardTitle,
+    IonCardSubtitle,
+    IonCardContent,
   ],
 })
 export class ContratosPage implements ViewWillEnter {
@@ -95,7 +122,7 @@ export class ContratosPage implements ViewWillEnter {
     const ok = await this.aviso.confirmar(
       'Completar contrato',
       `¿Marcar como completado el contrato de "${c.titulo_proyecto}"? El proyecto pasará a finalizado.`,
-      'Sí, completar'
+      'Sí, completar',
     );
     if (!ok) return;
     await this.ejecutar(c.id_contrato, () => this.contratosSrv.completar(c.id_contrato), 'Contrato completado.');
@@ -106,7 +133,7 @@ export class ContratosPage implements ViewWillEnter {
     const ok = await this.aviso.confirmar(
       'Cancelar contrato',
       '¿Cancelar este contrato? Úsalo si el freelancer no está cumpliendo con el trabajo. Esta acción no se puede deshacer.',
-      'Sí, cancelar'
+      'Sí, cancelar',
     );
     if (!ok) return;
     await this.ejecutar(c.id_contrato, () => this.contratosSrv.cancelar(c.id_contrato), 'Contrato cancelado.');
@@ -133,7 +160,7 @@ export class ContratosPage implements ViewWillEnter {
     await this.ejecutar(
       c.id_contrato,
       () => this.pagosSrv.registrar({ id_contrato: c.id_contrato, ...data }),
-      'Pago registrado. Queda pendiente hasta que lo marques como pagado.'
+      'Pago registrado. Queda pendiente hasta que lo marques como pagado.',
     );
   }
 
@@ -142,7 +169,7 @@ export class ContratosPage implements ViewWillEnter {
     const ok = await this.aviso.confirmar(
       'Marcar pagado',
       `¿Confirmas el pago de $${this.totalCliente(p).toFixed(2)}? (pago simulado)`,
-      'Sí, marcar pagado'
+      'Sí, marcar pagado',
     );
     if (!ok) return;
     await this.ejecutar(c.id_contrato, () => this.pagosSrv.marcarPagado(p.id_pago), 'Pago confirmado.');

@@ -20,7 +20,9 @@ export class ContratoService {
   // POST /api/contratos/aceptar/:id — genera el contrato. Los triggers pasan el proyecto a
   // 'ejecucion' y rechazan las demás propuestas. No se reintenta automáticamente (es un POST).
   async aceptarPropuesta(idPropuesta: number): Promise<Contrato> {
-    const r = await firstValueFrom(this.http.post<{ contrato?: Contrato }>(`${this.baseUrl}/aceptar/${idPropuesta}`, {}));
+    const r = await firstValueFrom(
+      this.http.post<{ contrato?: Contrato }>(`${this.baseUrl}/aceptar/${idPropuesta}`, {}),
+    );
     if (!r?.contrato?.id_contrato) throw new RespuestaInvalidaError('POST /contratos/aceptar sin contrato');
     return r.contrato;
   }

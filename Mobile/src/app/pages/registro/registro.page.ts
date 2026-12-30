@@ -4,8 +4,18 @@ import { takeUntilDestroyed, toSignal } from '@angular/core/rxjs-interop';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Router } from '@angular/router';
 import {
-  IonButton, IonContent, IonIcon, IonInput, IonInputPasswordToggle, IonLabel, IonSegment, IonSegmentButton,
-  IonSelect, IonSelectOption, IonSpinner, IonTextarea,
+  IonButton,
+  IonContent,
+  IonIcon,
+  IonInput,
+  IonInputPasswordToggle,
+  IonLabel,
+  IonSegment,
+  IonSegmentButton,
+  IonSelect,
+  IonSelectOption,
+  IonSpinner,
+  IonTextarea,
 } from '@ionic/angular';
 import { addIcons } from 'ionicons';
 import { briefcase, checkmark, ellipseOutline } from 'ionicons/icons';
@@ -14,8 +24,16 @@ import { AuthService } from '../../core/services/auth.service';
 import { CatalogoService } from '../../core/services/catalogo.service';
 import { mensajeDeError } from '../../core/utils/errores';
 import {
-  contrasenasIguales, correoRegistro, evaluarContrasena, fuerzaContrasena, mensajeError, nombreCompleto, normalizar,
-  politicaContrasena, sinSoloEspacios, telefonoEcuador,
+  contrasenasIguales,
+  correoRegistro,
+  evaluarContrasena,
+  fuerzaContrasena,
+  mensajeError,
+  nombreCompleto,
+  normalizar,
+  politicaContrasena,
+  sinSoloEspacios,
+  telefonoEcuador,
 } from '../../core/validators/validadores';
 import type { Profesion } from '../../models/catalogo.model';
 import type { RegistroPayload } from '../../models/usuario.model';
@@ -25,8 +43,19 @@ import type { RegistroPayload } from '../../models/usuario.model';
   templateUrl: './registro.page.html',
   styleUrls: ['./registro.page.scss'],
   imports: [
-    ReactiveFormsModule, IonContent, IonIcon, IonSegment, IonSegmentButton, IonLabel, IonInput, IonInputPasswordToggle,
-    IonSelect, IonSelectOption, IonTextarea, IonButton, IonSpinner,
+    ReactiveFormsModule,
+    IonContent,
+    IonIcon,
+    IonSegment,
+    IonSegmentButton,
+    IonLabel,
+    IonInput,
+    IonInputPasswordToggle,
+    IonSelect,
+    IonSelectOption,
+    IonTextarea,
+    IonButton,
+    IonSpinner,
   ],
 })
 export class RegistroPage implements OnInit {
@@ -56,7 +85,7 @@ export class RegistroPage implements OnInit {
       descripcion: ['', [Validators.maxLength(500)]],
       experiencia: [0 as number | null, [Validators.min(0), Validators.max(60), Validators.pattern(/^\d+$/)]],
     },
-    { validators: contrasenasIguales }
+    { validators: contrasenasIguales },
   );
 
   private readonly valores = toSignal(this.form.valueChanges, { initialValue: this.form.getRawValue() });
@@ -100,14 +129,17 @@ export class RegistroPage implements OnInit {
     const v = this.form.getRawValue();
     const base = {
       nombre: normalizar(v.nombre),
-      correo: String(v.correo ?? '').trim().toLowerCase(),
+      correo: String(v.correo ?? '')
+        .trim()
+        .toLowerCase(),
       contrasena: String(v.contrasena),
       telefono: String(v.telefono ?? '').replace(/[\s-]/g, '') || undefined,
     };
     const datos: RegistroPayload =
       v.rol === 'freelancer'
         ? {
-            ...base, rol: 'freelancer',
+            ...base,
+            rol: 'freelancer',
             perfil: {
               id_profesion: Number(v.id_profesion),
               descripcion: String(v.descripcion ?? '').trim(),
@@ -138,7 +170,12 @@ export class RegistroPage implements OnInit {
     const { id_profesion, descripcion } = this.form.controls;
     if (this.form.controls.rol.value === 'freelancer') {
       id_profesion.setValidators([Validators.required]);
-      descripcion.setValidators([Validators.required, sinSoloEspacios, Validators.minLength(20), Validators.maxLength(500)]);
+      descripcion.setValidators([
+        Validators.required,
+        sinSoloEspacios,
+        Validators.minLength(20),
+        Validators.maxLength(500),
+      ]);
     } else {
       id_profesion.clearValidators();
       descripcion.setValidators([Validators.maxLength(500)]);

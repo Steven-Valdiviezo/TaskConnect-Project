@@ -13,7 +13,9 @@ export class MensajeService {
 
   // GET /api/mensajes/conversacion/:idUsuario (siempre entre el usuario del token y otra persona)
   async conversacion(idUsuario: number): Promise<Mensaje[]> {
-    const r = await firstValueFrom(this.http.get<{ conversacion?: Mensaje[] }>(`${this.baseUrl}/conversacion/${idUsuario}`));
+    const r = await firstValueFrom(
+      this.http.get<{ conversacion?: Mensaje[] }>(`${this.baseUrl}/conversacion/${idUsuario}`),
+    );
     return exigirLista(r?.conversacion, 'GET /mensajes/conversacion');
   }
 

@@ -7,7 +7,7 @@ export interface Pago {
   id_metodo_pago: number;
   monto: number;
   comision: number;
-  tarifa_iva: number;   // tarifa usada al momento del pago (ej. 0.15)
+  tarifa_iva: number; // tarifa usada al momento del pago (ej. 0.15)
   iva: number;
   fecha_solicitud: string;
   fecha_pago?: string;

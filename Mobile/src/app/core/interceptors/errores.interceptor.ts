@@ -30,8 +30,7 @@ export const erroresInterceptor: HttpInterceptorFn = (req, next) => {
     // solo los GET se reintentan; POST/PATCH/DELETE no, porque podrían duplicar datos
     retry({
       count: esGet ? req.context.get(REINTENTOS) : 0,
-      delay: (error, intento) =>
-        esFallaDeRed(error) ? timer(1500 * intento) : throwError(() => error)
+      delay: (error, intento) => (esFallaDeRed(error) ? timer(1500 * intento) : throwError(() => error)),
     }),
 
     catchError((error) => {
@@ -42,6 +41,6 @@ export const erroresInterceptor: HttpInterceptorFn = (req, next) => {
         router.navigateByUrl('/login', { replaceUrl: true }); // la ruta /login se crea en la fase 2
       }
       return throwError(() => error);
-    })
+    }),
   );
 };

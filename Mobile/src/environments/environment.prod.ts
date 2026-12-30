@@ -8,5 +8,5 @@ export const environment = {
   timeoutMs: 20000,
   reintentos: 2,
   // Hasta 90 s esperando que Render despierte antes de mostrar el error
-  maxEsperaServidorMs: 90000
+  maxEsperaServidorMs: 90000,
 };

@@ -10,39 +10,33 @@
   </ion-refresher>
 
   @if (remitentesNuevos().length) {
-    <p class="aviso-no-leidos">Mensajes nuevos de: {{ remitentesNuevos().join(', ') }}</p>
+  <p class="aviso-no-leidos">Mensajes nuevos de: {{ remitentesNuevos().join(', ') }}</p>
   }
 
   <div class="caja">
     <p class="titulo">Conversaciones</p>
 
     @if (cargando() && conversaciones().length === 0) {
-      <div class="centro"><ion-spinner name="crescent"></ion-spinner></div>
-    }
-
-    @if (error()) {
-      <p class="error">{{ error() }}</p>
-      <ion-button fill="outline" size="small" (click)="cargar()">Reintentar</ion-button>
-    }
-
-    @for (conv of conversaciones(); track conv.idUsuario) {
-      <ion-item button lines="none" [detail]="false" class="conv" [class.nueva]="conv.noLeidos > 0" (click)="abrir(conv)">
-        <div slot="start" class="avatar">{{ iniciales(conv.nombre) }}</div>
-        <ion-label>
-          <h3>{{ conv.nombre }}</h3>
-          <p class="proyectos">{{ conv.proyectos.join(' · ') }}</p>
-          @if (conv.ultimo) {
-            <p class="ultimo">{{ conv.ultimo }}</p>
-          }
-        </ion-label>
-        @if (conv.noLeidos > 0) {
-          <ion-badge slot="end" class="no-leidos">{{ conv.noLeidos }}</ion-badge>
+    <div class="centro"><ion-spinner name="crescent"></ion-spinner></div>
+    } @if (error()) {
+    <p class="error">{{ error() }}</p>
+    <ion-button fill="outline" size="small" (click)="cargar()">Reintentar</ion-button>
+    } @for (conv of conversaciones(); track conv.idUsuario) {
+    <ion-item button lines="none" [detail]="false" class="conv" [class.nueva]="conv.noLeidos > 0" (click)="abrir(conv)">
+      <div slot="start" class="avatar">{{ iniciales(conv.nombre) }}</div>
+      <ion-label>
+        <h3>{{ conv.nombre }}</h3>
+        <p class="proyectos">{{ conv.proyectos.join(' · ') }}</p>
+        @if (conv.ultimo) {
+        <p class="ultimo">{{ conv.ultimo }}</p>
         }
-      </ion-item>
-    } @empty {
-      @if (!cargando() && !error()) {
-        <p class="vacio">No tienes contratos activos.</p>
+      </ion-label>
+      @if (conv.noLeidos > 0) {
+      <ion-badge slot="end" class="no-leidos">{{ conv.noLeidos }}</ion-badge>
       }
-    }
+    </ion-item>
+    } @empty { @if (!cargando() && !error()) {
+    <p class="vacio">No tienes contratos activos.</p>
+    } }
   </div>
 </ion-content>

@@ -83,7 +83,8 @@ export const routes: Routes = [
     children: [
       {
         path: 'dashboard',
-        loadComponent: () => import('./pages/freelancer/dashboard/dashboard.page').then((m) => m.DashboardFreelancerPage),
+        loadComponent: () =>
+          import('./pages/freelancer/dashboard/dashboard.page').then((m) => m.DashboardFreelancerPage),
       },
       {
         path: 'proyectos',

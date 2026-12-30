@@ -17,7 +17,7 @@ export class ServidorService {
       .set(REINTENTOS, 0);
 
     const respuesta = await firstValueFrom(
-      this.http.get<{ categorias?: unknown }>(`${environment.apiUrl}/categorias`, { context: contexto })
+      this.http.get<{ categorias?: unknown }>(`${environment.apiUrl}/categorias`, { context: contexto }),
     );
 
     // Si no viene la lista esperada, no se da por buena la respuesta

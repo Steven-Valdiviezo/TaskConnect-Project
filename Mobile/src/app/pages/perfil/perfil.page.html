@@ -10,126 +10,168 @@
 
 <ion-content class="ion-padding">
   @if (cargando() && !datos()) {
-    <div class="centro"><ion-spinner name="crescent"></ion-spinner></div>
+  <div class="centro"><ion-spinner name="crescent"></ion-spinner></div>
+  } @if (datos(); as d) {
+  <div class="cabeza">
+    <div class="avatar">{{ iniciales(d.usuario.nombre) }}</div>
+    <div class="datos">
+      <p class="nombre">{{ d.usuario.nombre }}</p>
+      <ion-badge color="primary">{{ esFreelancer() ? 'Freelancer' : 'Cliente' }}</ion-badge>
+    </div>
+    @if (!editando()) {
+    <ion-button size="small" fill="outline" color="medium" (click)="editar()">
+      <ion-icon slot="start" name="create-outline"></ion-icon> Editar
+    </ion-button>
+    }
+  </div>
+
+  @if (esFreelancer()) {
+  <div class="cifras">
+    <div class="cifra">
+      <small>Calificación promedio</small>
+      <strong>
+        @if (reputacion() > 0) { {{ reputacion() | number: '1.2-2' }} <span class="estrella-oro">★</span>
+        } @else { Sin calificar }
+      </strong>
+    </div>
+    <div class="cifra">
+      <small>Contratos completados</small>
+      <strong>{{ contratosCompletados() }}</strong>
+    </div>
+    <div class="cifra ancha">
+      <small>Ingresos totales (netos)</small>
+      <strong>${{ ingresosTotales() | number: '1.2-2' }}</strong>
+    </div>
+  </div>
   }
 
-  @if (datos(); as d) {
-    <div class="cabeza">
-      <div class="avatar">{{ iniciales(d.usuario.nombre) }}</div>
-      <div class="datos">
-        <p class="nombre">{{ d.usuario.nombre }}</p>
-        <ion-badge color="primary">{{ esFreelancer() ? 'Freelancer' : 'Cliente' }}</ion-badge>
-      </div>
-      @if (!editando()) {
-        <ion-button size="small" fill="outline" color="medium" (click)="editar()">
-          <ion-icon slot="start" name="create-outline"></ion-icon> Editar
-        </ion-button>
-      }
-    </div>
+  <form [formGroup]="form" (ngSubmit)="guardar()">
+    <p class="seccion">Información personal</p>
+    <ion-input
+      formControlName="nombre"
+      label="Nombre completo"
+      labelPlacement="stacked"
+      fill="outline"
+      helperText="2 nombres y 2 apellidos"
+      [errorText]="msg(form.controls.nombre)"
+    ></ion-input>
+    <ion-input
+      [value]="d.usuario.correo"
+      label="Correo electrónico"
+      labelPlacement="stacked"
+      fill="outline"
+      [disabled]="true"
+      helperText="El correo no se puede cambiar"
+      class="separado"
+    ></ion-input>
+    <ion-input
+      formControlName="telefono"
+      type="tel"
+      inputmode="tel"
+      label="Teléfono"
+      labelPlacement="stacked"
+      fill="outline"
+      class="separado"
+      [errorText]="msg(form.controls.telefono)"
+    ></ion-input>
 
     @if (esFreelancer()) {
-      <div class="cifras">
-        <div class="cifra">
-          <small>Calificación promedio</small>
-          <strong>
-            @if (reputacion() > 0) {
-              {{ reputacion() | number: '1.2-2' }} <span class="estrella-oro">★</span>
-            } @else {
-              Sin calificar
-            }
-          </strong>
-        </div>
-        <div class="cifra">
-          <small>Contratos completados</small>
-          <strong>{{ contratosCompletados() }}</strong>
-        </div>
-        <div class="cifra ancha">
-          <small>Ingresos totales (netos)</small>
-          <strong>${{ ingresosTotales() | number: '1.2-2' }}</strong>
-        </div>
-      </div>
-    }
-
-    <form [formGroup]="form" (ngSubmit)="guardar()">
-      <p class="seccion">Información personal</p>
-      <ion-input formControlName="nombre" label="Nombre completo" labelPlacement="stacked" fill="outline"
-                 helperText="2 nombres y 2 apellidos" [errorText]="msg(form.controls.nombre)"></ion-input>
-      <ion-input [value]="d.usuario.correo" label="Correo electrónico" labelPlacement="stacked" fill="outline"
-                 [disabled]="true" helperText="El correo no se puede cambiar" class="separado"></ion-input>
-      <ion-input formControlName="telefono" type="tel" inputmode="tel" label="Teléfono" labelPlacement="stacked"
-                 fill="outline" class="separado" [errorText]="msg(form.controls.telefono)"></ion-input>
-
-      @if (esFreelancer()) {
-        <p class="seccion">Información profesional</p>
-        <ion-select formControlName="id_profesion" label="Profesión" labelPlacement="stacked" fill="outline"
-                    interface="action-sheet">
-          @for (p of profesiones(); track p.id_profesion) {
-            <ion-select-option [value]="p.id_profesion">{{ p.nombre }}</ion-select-option>
-          }
-        </ion-select>
-        <ion-input formControlName="experiencia" type="number" inputmode="numeric" label="Años de experiencia"
-                   labelPlacement="stacked" fill="outline" class="separado"
-                   [errorText]="msg(form.controls.experiencia)"></ion-input>
-        <ion-textarea formControlName="descripcion" label="Descripción" labelPlacement="stacked" fill="outline"
-                      class="separado" [autoGrow]="true" [counter]="true" maxlength="500"
-                      [errorText]="msg(form.controls.descripcion)"></ion-textarea>
-      } @else {
-        <p class="seccion">Información de empresa</p>
-        <ion-input formControlName="empresa" label="Empresa (opcional)" labelPlacement="stacked" fill="outline"
-                   [counter]="true" maxlength="30"></ion-input>
-        <ion-input formControlName="direccion" label="Dirección (opcional)" labelPlacement="stacked" fill="outline"
-                   class="separado" [counter]="true" maxlength="100"></ion-input>
+    <p class="seccion">Información profesional</p>
+    <ion-select
+      formControlName="id_profesion"
+      label="Profesión"
+      labelPlacement="stacked"
+      fill="outline"
+      interface="action-sheet"
+    >
+      @for (p of profesiones(); track p.id_profesion) {
+      <ion-select-option [value]="p.id_profesion">{{ p.nombre }}</ion-select-option>
       }
-
-      @if (error()) {
-        <p class="error-texto">{{ error() }}</p>
-      }
-
-      @if (editando()) {
-        <div class="acciones">
-          <ion-button fill="outline" color="medium" [disabled]="guardando()" (click)="cancelar()">Cancelar</ion-button>
-          <ion-button type="submit" [disabled]="guardando()">
-            @if (guardando()) {
-              <ion-spinner name="dots"></ion-spinner>
-            } @else {
-              Guardar cambios
-            }
-          </ion-button>
-        </div>
-      }
-    </form>
-
-    @if (esFreelancer()) {
-      <p class="seccion">Reseñas recibidas</p>
-      @for (r of resenas(); track r.id_calificacion) {
-        <ion-card>
-          <ion-card-content>
-            <div class="acciones" style="justify-content: space-between; margin-top: 0">
-              <div>
-                <p style="margin: 0; font-weight: 600">{{ r.nombre_calificador ?? 'Cliente' }}</p>
-                <p class="tenue" style="margin: 0">{{ r.fecha | date: 'dd/MM/yyyy' }}</p>
-              </div>
-              <div class="estrellas fijas">
-                @for (n of estrellas; track n) {
-                  <ion-icon [name]="n <= r.puntuacion ? 'star' : 'star-outline'"></ion-icon>
-                }
-              </div>
-            </div>
-            @if (r.comentario) {
-              <p style="margin-bottom: 0">"{{ r.comentario }}"</p>
-            }
-          </ion-card-content>
-        </ion-card>
-      } @empty {
-        <p class="tenue">Todavía no tienes reseñas.</p>
-      }
-    }
-
-    <p class="seccion">Cuenta</p>
-    <ion-button expand="block" fill="outline" (click)="cambiarCuenta()">Cambiar de cuenta</ion-button>
-    <p class="tenue nota">"Cambiar de cuenta" deja esta sesión guardada en el celular; "Salir" la cierra y la quita.</p>
-  } @else if (!cargando() && error()) {
+    </ion-select>
+    <ion-input
+      formControlName="experiencia"
+      type="number"
+      inputmode="numeric"
+      label="Años de experiencia"
+      labelPlacement="stacked"
+      fill="outline"
+      class="separado"
+      [errorText]="msg(form.controls.experiencia)"
+    ></ion-input>
+    <ion-textarea
+      formControlName="descripcion"
+      label="Descripción"
+      labelPlacement="stacked"
+      fill="outline"
+      class="separado"
+      [autoGrow]="true"
+      [counter]="true"
+      maxlength="500"
+      [errorText]="msg(form.controls.descripcion)"
+    ></ion-textarea>
+    } @else {
+    <p class="seccion">Información de empresa</p>
+    <ion-input
+      formControlName="empresa"
+      label="Empresa (opcional)"
+      labelPlacement="stacked"
+      fill="outline"
+      [counter]="true"
+      maxlength="30"
+    ></ion-input>
+    <ion-input
+      formControlName="direccion"
+      label="Dirección (opcional)"
+      labelPlacement="stacked"
+      fill="outline"
+      class="separado"
+      [counter]="true"
+      maxlength="100"
+    ></ion-input>
+    } @if (error()) {
     <p class="error-texto">{{ error() }}</p>
-    <ion-button fill="outline" size="small" (click)="cargar()">Reintentar</ion-button>
+    } @if (editando()) {
+    <div class="acciones">
+      <ion-button fill="outline" color="medium" [disabled]="guardando()" (click)="cancelar()">Cancelar</ion-button>
+      <ion-button type="submit" [disabled]="guardando()">
+        @if (guardando()) {
+        <ion-spinner name="dots"></ion-spinner>
+        } @else { Guardar cambios }
+      </ion-button>
+    </div>
+    }
+  </form>
+
+  @if (esFreelancer()) {
+  <p class="seccion">Reseñas recibidas</p>
+  @for (r of resenas(); track r.id_calificacion) {
+  <ion-card>
+    <ion-card-content>
+      <div class="acciones" style="justify-content: space-between; margin-top: 0">
+        <div>
+          <p style="margin: 0; font-weight: 600">{{ r.nombre_calificador ?? 'Cliente' }}</p>
+          <p class="tenue" style="margin: 0">{{ r.fecha | date: 'dd/MM/yyyy' }}</p>
+        </div>
+        <div class="estrellas fijas">
+          @for (n of estrellas; track n) {
+          <ion-icon [name]="n <= r.puntuacion ? 'star' : 'star-outline'"></ion-icon>
+          }
+        </div>
+      </div>
+      @if (r.comentario) {
+      <p style="margin-bottom: 0">"{{ r.comentario }}"</p>
+      }
+    </ion-card-content>
+  </ion-card>
+  } @empty {
+  <p class="tenue">Todavía no tienes reseñas.</p>
+  } }
+
+  <p class="seccion">Cuenta</p>
+  <ion-button expand="block" fill="outline" (click)="cambiarCuenta()">Cambiar de cuenta</ion-button>
+  <p class="tenue nota">"Cambiar de cuenta" deja esta sesión guardada en el celular; "Salir" la cierra y la quita.</p>
+  } @else if (!cargando() && error()) {
+  <p class="error-texto">{{ error() }}</p>
+  <ion-button fill="outline" size="small" (click)="cargar()">Reintentar</ion-button>
   }
 </ion-content>

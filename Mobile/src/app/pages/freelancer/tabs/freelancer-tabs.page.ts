@@ -2,7 +2,12 @@ import { Component, ElementRef, inject } from '@angular/core';
 import { IonBadge, IonIcon, IonLabel, IonTabBar, IonTabButton, IonTabs } from '@ionic/angular';
 import { addIcons } from 'ionicons';
 import {
-  cardOutline, chatbubblesOutline, clipboardOutline, gridOutline, paperPlaneOutline, personCircleOutline,
+  cardOutline,
+  chatbubblesOutline,
+  clipboardOutline,
+  gridOutline,
+  paperPlaneOutline,
+  personCircleOutline,
   searchOutline,
 } from 'ionicons/icons';
 
@@ -55,7 +60,12 @@ export class FreelancerTabsPage {
 
   constructor() {
     addIcons({
-      gridOutline, searchOutline, paperPlaneOutline, clipboardOutline, chatbubblesOutline, cardOutline,
+      gridOutline,
+      searchOutline,
+      paperPlaneOutline,
+      clipboardOutline,
+      chatbubblesOutline,
+      cardOutline,
       personCircleOutline,
     });
   }

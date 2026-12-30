@@ -13,37 +13,37 @@
   </ion-refresher>
 
   @if (cargando() && proyectos().length === 0) {
-    <div class="centro"><ion-spinner name="crescent"></ion-spinner></div>
-  }
-
-  @if (error()) {
-    <p class="error">{{ error() }}</p>
-    <ion-button fill="outline" size="small" (click)="cargar()">Reintentar</ion-button>
-  }
-
-  @for (p of proyectos(); track p.id_proyecto) {
-    <ion-card button (click)="abrir(p)">
-      <ion-card-header>
-        <ion-card-subtitle>{{ p.nombre_categoria }}</ion-card-subtitle>
-        <ion-card-title>{{ p.titulo }}</ion-card-title>
-      </ion-card-header>
-      <ion-card-content>
-        <p>Presupuesto: <strong>${{ p.presupuesto | number: '1.2-2' }}</strong></p>
-        <div class="pie">
-          <ion-badge [color]="colorEstado(p.estado)">{{ p.estado }}</ion-badge>
-          <span class="propuestas">{{ p.total_propuestas ?? 0 }} propuesta(s)</span>
-        </div>
-        @if (p.estado === 'abierto') {
-          <div class="acciones">
-            <ion-button size="small" fill="outline" color="danger" [disabled]="procesando() === p.id_proyecto"
-                        (click)="cancelar(p, $event)">Cancelar proyecto</ion-button>
-          </div>
-        }
-      </ion-card-content>
-    </ion-card>
-  } @empty {
-    @if (!cargando() && !error()) {
-      <p class="vacio">Aún no has publicado proyectos.</p>
-    }
-  }
+  <div class="centro"><ion-spinner name="crescent"></ion-spinner></div>
+  } @if (error()) {
+  <p class="error">{{ error() }}</p>
+  <ion-button fill="outline" size="small" (click)="cargar()">Reintentar</ion-button>
+  } @for (p of proyectos(); track p.id_proyecto) {
+  <ion-card button (click)="abrir(p)">
+    <ion-card-header>
+      <ion-card-subtitle>{{ p.nombre_categoria }}</ion-card-subtitle>
+      <ion-card-title>{{ p.titulo }}</ion-card-title>
+    </ion-card-header>
+    <ion-card-content>
+      <p>Presupuesto: <strong>${{ p.presupuesto | number: '1.2-2' }}</strong></p>
+      <div class="pie">
+        <ion-badge [color]="colorEstado(p.estado)">{{ p.estado }}</ion-badge>
+        <span class="propuestas">{{ p.total_propuestas ?? 0 }} propuesta(s)</span>
+      </div>
+      @if (p.estado === 'abierto') {
+      <div class="acciones">
+        <ion-button
+          size="small"
+          fill="outline"
+          color="danger"
+          [disabled]="procesando() === p.id_proyecto"
+          (click)="cancelar(p, $event)"
+          >Cancelar proyecto</ion-button
+        >
+      </div>
+      }
+    </ion-card-content>
+  </ion-card>
+  } @empty { @if (!cargando() && !error()) {
+  <p class="vacio">Aún no has publicado proyectos.</p>
+  } }
 </ion-content>

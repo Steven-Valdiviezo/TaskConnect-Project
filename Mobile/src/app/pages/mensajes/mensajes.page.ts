@@ -2,8 +2,17 @@ import { Component, computed, effect, inject, signal, untracked } from '@angular
 import { Router } from '@angular/router';
 import type { RefresherCustomEvent, ViewWillEnter } from '@ionic/angular';
 import {
-  IonBadge, IonButton, IonContent, IonHeader, IonItem, IonLabel, IonRefresher, IonRefresherContent, IonSpinner,
-  IonTitle, IonToolbar,
+  IonBadge,
+  IonButton,
+  IonContent,
+  IonHeader,
+  IonItem,
+  IonLabel,
+  IonRefresher,
+  IonRefresherContent,
+  IonSpinner,
+  IonTitle,
+  IonToolbar,
 } from '@ionic/angular';
 
 import { ContratoService } from '../../core/services/contrato.service';
@@ -28,8 +37,17 @@ interface Conversacion {
   templateUrl: './mensajes.page.html',
   styleUrls: ['./mensajes.page.scss'],
   imports: [
-    IonHeader, IonToolbar, IonTitle, IonContent, IonRefresher, IonRefresherContent, IonSpinner, IonButton,
-    IonItem, IonLabel, IonBadge,
+    IonHeader,
+    IonToolbar,
+    IonTitle,
+    IonContent,
+    IonRefresher,
+    IonRefresherContent,
+    IonSpinner,
+    IonButton,
+    IonItem,
+    IonLabel,
+    IonBadge,
   ],
 })
 export class MensajesPage implements ViewWillEnter {
@@ -48,7 +66,7 @@ export class MensajesPage implements ViewWillEnter {
   readonly remitentesNuevos = computed(() =>
     this.conversaciones()
       .filter((c) => c.noLeidos > 0)
-      .map((c) => c.nombre)
+      .map((c) => c.nombre),
   );
 
   constructor() {
@@ -106,7 +124,7 @@ export class MensajesPage implements ViewWillEnter {
           } catch {
             // si falla una conversación, igual se muestran las demás
           }
-        })
+        }),
       );
 
       // primero las que tienen mensajes nuevos; después, las de actividad más reciente

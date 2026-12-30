@@ -1,10 +1,22 @@
 import { DatePipe, DecimalPipe } from '@angular/common';
 import { Component, computed, inject, signal } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
-import type { ViewWillEnter} from '@ionic/angular';
+import type { ViewWillEnter } from '@ionic/angular';
 import {
-  IonBackButton, IonBadge, IonButton, IonButtons, IonCard, IonCardContent, IonCardHeader,
-  IonCardSubtitle, IonCardTitle, IonContent, IonHeader, IonSpinner, IonTitle, IonToolbar
+  IonBackButton,
+  IonBadge,
+  IonButton,
+  IonButtons,
+  IonCard,
+  IonCardContent,
+  IonCardHeader,
+  IonCardSubtitle,
+  IonCardTitle,
+  IonContent,
+  IonHeader,
+  IonSpinner,
+  IonTitle,
+  IonToolbar,
 } from '@ionic/angular';
 
 import { AvisoService } from '../../../core/services/aviso.service';
@@ -21,8 +33,22 @@ import type { Proyecto } from '../../../models/proyecto.model';
   templateUrl: './propuestas-proyecto.page.html',
   styleUrls: ['./propuestas-proyecto.page.scss'],
   imports: [
-    DatePipe, DecimalPipe, IonHeader, IonToolbar, IonButtons, IonBackButton, IonTitle, IonContent,
-    IonSpinner, IonButton, IonBadge, IonCard, IonCardHeader, IonCardTitle, IonCardSubtitle, IonCardContent,
+    DatePipe,
+    DecimalPipe,
+    IonHeader,
+    IonToolbar,
+    IonButtons,
+    IonBackButton,
+    IonTitle,
+    IonContent,
+    IonSpinner,
+    IonButton,
+    IonBadge,
+    IonCard,
+    IonCardHeader,
+    IonCardTitle,
+    IonCardSubtitle,
+    IonCardContent,
   ],
 })
 export class PropuestasProyectoPage implements ViewWillEnter {
@@ -52,10 +78,7 @@ export class PropuestasProyectoPage implements ViewWillEnter {
     this.error.set(null);
     try {
       // /mias/recibidas ya viene filtrado por el dueño en el servidor; aquí solo se separan las de este proyecto
-      const [proyecto, recibidas] = await Promise.all([
-        this.proyectosSrv.obtener(id),
-        this.propuestasSrv.recibidas(),
-      ]);
+      const [proyecto, recibidas] = await Promise.all([this.proyectosSrv.obtener(id), this.propuestasSrv.recibidas()]);
       this.proyecto.set(proyecto);
       this.propuestas.set(recibidas.filter((p) => p.id_proyecto === id));
     } catch (e) {
@@ -80,7 +103,7 @@ export class PropuestasProyectoPage implements ViewWillEnter {
       'Aceptar propuesta',
       `¿Aceptar la propuesta de ${p.nombre_freelancer} por $${Number(p.monto_propuesto).toFixed(2)}? ` +
         'Se generará el contrato y las demás propuestas de este proyecto se rechazarán.',
-      'Sí, aceptar'
+      'Sí, aceptar',
     );
     if (!ok) return;
 
@@ -98,7 +121,11 @@ export class PropuestasProyectoPage implements ViewWillEnter {
 
   async rechazar(p: Propuesta): Promise<void> {
     if (this.procesando() !== null) return;
-    const ok = await this.aviso.confirmar('Rechazar propuesta', `¿Rechazar la propuesta de ${p.nombre_freelancer}?`, 'Sí, rechazar');
+    const ok = await this.aviso.confirmar(
+      'Rechazar propuesta',
+      `¿Rechazar la propuesta de ${p.nombre_freelancer}?`,
+      'Sí, rechazar',
+    );
     if (!ok) return;
 
     this.procesando.set(p.id_propuesta);

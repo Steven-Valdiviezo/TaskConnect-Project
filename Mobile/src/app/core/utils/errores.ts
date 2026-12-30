@@ -21,7 +21,8 @@ export function mensajeDeError(error: unknown): string {
   if (error instanceof HttpErrorResponse) {
     if (error.status === 0) return 'No hay conexión con el servidor. Revisa tu internet e inténtalo de nuevo.';
     // 200 pero el cuerpo no era JSON (por ejemplo, una página HTML de error)
-    if (error.status >= 200 && error.status < 300) return 'El servidor respondió con datos inesperados. Inténtalo más tarde.';
+    if (error.status >= 200 && error.status < 300)
+      return 'El servidor respondió con datos inesperados. Inténtalo más tarde.';
     // En los 5xx NUNCA mostramos el texto del backend: podría traer detalles internos
     if (error.status >= 500) return 'El servidor tuvo un problema. Inténtalo en unos minutos.';
 

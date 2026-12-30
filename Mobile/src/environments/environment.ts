@@ -10,5 +10,5 @@ export const environment = {
   // Reintentos ante fallas de red o servidor caído (no se reintenta un 400/401/403)
   reintentos: 1,
   // Tiempo máximo que la pantalla "despertando" espera al servidor (ms)
-  maxEsperaServidorMs: 20000
+  maxEsperaServidorMs: 20000,
 };

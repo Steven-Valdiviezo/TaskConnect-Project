@@ -7,8 +7,8 @@ const config: CapacitorConfig = {
   plugins: {
     // Las peticiones HTTP salen por la red nativa de Android y no por el WebView:
     // no aplica el CORS del navegador ni el bloqueo de contenido mixto (https -> http en desarrollo)
-    CapacitorHttp: { enabled: true }
-  }
+    CapacitorHttp: { enabled: true },
+  },
 };
 
 export default config;

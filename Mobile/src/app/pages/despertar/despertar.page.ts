@@ -1,4 +1,4 @@
-import type { OnDestroy, OnInit} from '@angular/core';
+import type { OnDestroy, OnInit } from '@angular/core';
 import { Component, inject, signal } from '@angular/core';
 import { Router } from '@angular/router';
 import { IonButton, IonContent, IonSpinner } from '@ionic/angular';
@@ -42,14 +42,13 @@ export class DespertarPage implements OnInit, OnDestroy {
     this.reloj = setInterval(() => this.segundos.update((s) => s + 1), 1000);
 
     try {
-      await this.sesion.cargar();       // recupera la sesión guardada (si la hay)
-      await this.servidor.despertar();  // espera a que Render y la base de datos respondan
+      await this.sesion.cargar(); // recupera la sesión guardada (si la hay)
+      await this.servidor.despertar(); // espera a que Render y la base de datos respondan
       // con sesión vigente va a su inicio según el rol; sin sesión, al login
-      
+
       // si la app se abrió desde el enlace del correo, primero se termina ese inicio de sesión
       const destino = this.enlace.tokenPendiente() ? '/verificar-correo' : this.auth.rutaInicio();
       await this.router.navigateByUrl(destino, { replaceUrl: true });
-
     } catch (e) {
       console.warn('No se pudo contactar al servidor', e); // queda en el log del celular (sin datos sensibles)
       this.error.set(mensajeDeError(e));

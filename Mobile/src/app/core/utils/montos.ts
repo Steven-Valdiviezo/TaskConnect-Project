@@ -17,5 +17,4 @@ export const totalCliente = (p: Pago): number =>
   redondear2(Number(p.monto) + Number(p.iva ?? 0) + Number(p.comision) / 2);
 
 /** Ingreso neto del freelancer: servicio - su mitad (5%) de la comisión (el IVA no es ingreso, se declara al SRI) */
-export const netoFreelancer = (p: Pago): number =>
-  redondear2(Number(p.monto) - Number(p.comision) / 2);
+export const netoFreelancer = (p: Pago): number => redondear2(Number(p.monto) - Number(p.comision) / 2);

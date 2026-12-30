@@ -10,7 +10,7 @@ import { REINTENTOS } from '../interceptors/errores.interceptor';
 
 import { SesionService } from './sesion.service';
 
-const INTERVALO_MS = 30000;  // cada 30 s mientras haya sesión
+const INTERVALO_MS = 30000; // cada 30 s mientras haya sesión
 const ID_NOTIFICACION = 1001; // siempre el mismo id: la notificación nueva reemplaza a la anterior
 const CANAL = 'mensajes';
 
@@ -26,7 +26,7 @@ export class NoLeidosService {
 
   private readonly idUsuario = computed(() => this.sesion.usuario()?.id_usuario ?? null);
   private usuarioBase: number | null = null; // cuenta a la que pertenece el último total
-  private ultimoTotal = -1;                   // -1 = sin base todavía: la primera consulta no notifica
+  private ultimoTotal = -1; // -1 = sin base todavía: la primera consulta no notifica
   private reloj?: ReturnType<typeof setInterval>;
 
   constructor() {
@@ -40,7 +40,11 @@ export class NoLeidosService {
   async iniciar(): Promise<void> {
     try {
       await LocalNotifications.createChannel({
-        id: CANAL, name: 'Mensajes', description: 'Mensajes nuevos de tus contratos', importance: 4, visibility: 0,
+        id: CANAL,
+        name: 'Mensajes',
+        description: 'Mensajes nuevos de tus contratos',
+        importance: 4,
+        visibility: 0,
       });
       // al tocar la notificación se abre la pestaña Contratos
       await LocalNotifications.addListener('localNotificationActionPerformed', () => this.abrirMensajes());
@@ -59,7 +63,7 @@ export class NoLeidosService {
     try {
       const contexto = new HttpContext().set(REINTENTOS, 0); // si falla, se intenta en la siguiente vuelta
       const r = await firstValueFrom(
-        this.http.get<{ total?: number }>(`${environment.apiUrl}/mensajes/no-leidos`, { context: contexto })
+        this.http.get<{ total?: number }>(`${environment.apiUrl}/mensajes/no-leidos`, { context: contexto }),
       );
       if (id !== this.usuarioBase) return; // se cambió de cuenta mientras llegaba la respuesta
       const total = Number(r?.total);
@@ -98,9 +102,10 @@ export class NoLeidosService {
             channelId: CANAL,
             title: 'TaskConnect',
             // sin el contenido del mensaje: la notificación se ve aunque el celular esté bloqueado
-            body: nuevos === 1
-              ? `Tienes 1 mensaje nuevo (${total} sin leer).`
-              : `Tienes ${nuevos} mensajes nuevos (${total} sin leer).`,
+            body:
+              nuevos === 1
+                ? `Tienes 1 mensaje nuevo (${total} sin leer).`
+                : `Tienes ${nuevos} mensajes nuevos (${total} sin leer).`,
           },
         ],
       });

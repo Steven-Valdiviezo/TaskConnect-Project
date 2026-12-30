@@ -1,14 +1,29 @@
 import { DatePipe, DecimalPipe } from '@angular/common';
-import type { OnInit} from '@angular/core';
+import type { OnInit } from '@angular/core';
 import { Component, computed, inject, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Router } from '@angular/router';
-import type { RefresherCustomEvent, ViewWillEnter} from '@ionic/angular';
+import type { RefresherCustomEvent, ViewWillEnter } from '@ionic/angular';
 import {
-  IonBadge, IonButton, IonCard, IonCardContent, IonCardHeader, IonCardSubtitle, IonCardTitle,
-  IonContent, IonHeader, IonInput, IonRefresher, IonRefresherContent, IonSearchbar, IonSelect,
-  IonSelectOption, IonSpinner, IonTitle, IonToolbar
+  IonBadge,
+  IonButton,
+  IonCard,
+  IonCardContent,
+  IonCardHeader,
+  IonCardSubtitle,
+  IonCardTitle,
+  IonContent,
+  IonHeader,
+  IonInput,
+  IonRefresher,
+  IonRefresherContent,
+  IonSearchbar,
+  IonSelect,
+  IonSelectOption,
+  IonSpinner,
+  IonTitle,
+  IonToolbar,
 } from '@ionic/angular';
 import { debounceTime } from 'rxjs';
 
@@ -20,16 +35,32 @@ import { aNumero } from '../../../core/utils/formato';
 import type { Categoria } from '../../../models/catalogo.model';
 import type { Proyecto } from '../../../models/proyecto.model';
 
-
 @Component({
   selector: 'app-proyectos',
   templateUrl: './proyectos.page.html',
   styleUrls: ['./proyectos.page.scss'],
   imports: [
-    ReactiveFormsModule, DatePipe, DecimalPipe,
-    IonHeader, IonToolbar, IonTitle, IonContent, IonSearchbar, IonSelect, IonSelectOption, IonInput,
-    IonButton, IonSpinner, IonCard, IonCardHeader, IonCardTitle, IonCardSubtitle, IonCardContent,
-    IonBadge, IonRefresher, IonRefresherContent,
+    ReactiveFormsModule,
+    DatePipe,
+    DecimalPipe,
+    IonHeader,
+    IonToolbar,
+    IonTitle,
+    IonContent,
+    IonSearchbar,
+    IonSelect,
+    IonSelectOption,
+    IonInput,
+    IonButton,
+    IonSpinner,
+    IonCard,
+    IonCardHeader,
+    IonCardTitle,
+    IonCardSubtitle,
+    IonCardContent,
+    IonBadge,
+    IonRefresher,
+    IonRefresherContent,
   ],
 })
 export class ProyectosPage implements OnInit, ViewWillEnter {
@@ -54,22 +85,20 @@ export class ProyectosPage implements OnInit, ViewWillEnter {
     presupuesto_max: [null as number | null, [Validators.min(0)]],
   });
 
-    // Número de la última consulta: si llega una respuesta vieja, se descarta
+  // Número de la última consulta: si llega una respuesta vieja, se descarta
   private consulta = 0;
 
   constructor() {
     // Los filtros se aplican solos 500 ms después del último cambio (sin botón "Aplicar")
-    this.filtros.valueChanges
-      .pipe(debounceTime(500), takeUntilDestroyed())
-      .subscribe(() => void this.cargar());
+    this.filtros.valueChanges.pipe(debounceTime(500), takeUntilDestroyed()).subscribe(() => void this.cargar());
   }
 
   // Igual que la web: solo proyectos abiertos y búsqueda por texto en título o descripción
   readonly visibles = computed(() => {
     const t = this.texto().toLowerCase().trim();
-    return this.proyectos().filter((p) =>
-      p.estado === 'abierto' &&
-      (!t || p.titulo.toLowerCase().includes(t) || p.descripcion.toLowerCase().includes(t))
+    return this.proyectos().filter(
+      (p) =>
+        p.estado === 'abierto' && (!t || p.titulo.toLowerCase().includes(t) || p.descripcion.toLowerCase().includes(t)),
     );
   });
 

@@ -3,8 +3,17 @@ import { Component, computed, inject, signal } from '@angular/core';
 import { Router } from '@angular/router';
 import type { RefresherCustomEvent, ViewWillEnter } from '@ionic/angular';
 import {
-  IonBadge, IonButton, IonButtons, IonCard, IonCardContent, IonContent, IonHeader, IonRefresher,
-  IonRefresherContent, IonTitle, IonToolbar,
+  IonBadge,
+  IonButton,
+  IonButtons,
+  IonCard,
+  IonCardContent,
+  IonContent,
+  IonHeader,
+  IonRefresher,
+  IonRefresherContent,
+  IonTitle,
+  IonToolbar,
 } from '@ionic/angular';
 
 import { PagoService } from '../../../core/services/pago.service';
@@ -19,8 +28,19 @@ import { CampanaComponent } from '../../../shared/campana/campana.component';
   selector: 'app-dashboard-cliente',
   templateUrl: './dashboard.page.html',
   imports: [
-    DecimalPipe, IonHeader, IonToolbar, IonTitle, IonButtons, IonButton, IonContent, IonRefresher,
-    IonRefresherContent, IonCard, IonCardContent, IonBadge, CampanaComponent,
+    DecimalPipe,
+    IonHeader,
+    IonToolbar,
+    IonTitle,
+    IonButtons,
+    IonButton,
+    IonContent,
+    IonRefresher,
+    IonRefresherContent,
+    IonCard,
+    IonCardContent,
+    IonBadge,
+    CampanaComponent,
   ],
 })
 export class DashboardClientePage implements ViewWillEnter {
@@ -34,7 +54,9 @@ export class DashboardClientePage implements ViewWillEnter {
   readonly colorEstado = colorEstadoProyecto;
 
   // Mismos indicadores que el dashboard de la web
-  readonly activos = computed(() => this.proyectos().filter((p) => p.estado === 'abierto' || p.estado === 'ejecucion').length);
+  readonly activos = computed(
+    () => this.proyectos().filter((p) => p.estado === 'abierto' || p.estado === 'ejecucion').length,
+  );
   readonly propuestasRecibidas = computed(() => this.proyectos().reduce((a, p) => a + (p.total_propuestas ?? 0), 0));
   readonly recientes = computed(() => this.proyectos().slice(0, 3));
 

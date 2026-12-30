@@ -2,8 +2,15 @@ import { Component, ElementRef, inject } from '@angular/core';
 import { IonBadge, IonIcon, IonLabel, IonTabBar, IonTabButton, IonTabs } from '@ionic/angular';
 import { addIcons } from 'ionicons';
 import {
-  addCircleOutline, cardOutline, chatbubblesOutline, clipboardOutline, folderOpenOutline, gridOutline,
-  peopleOutline, personCircleOutline, starOutline,
+  addCircleOutline,
+  cardOutline,
+  chatbubblesOutline,
+  clipboardOutline,
+  folderOpenOutline,
+  gridOutline,
+  peopleOutline,
+  personCircleOutline,
+  starOutline,
 } from 'ionicons/icons';
 
 import { NoLeidosService } from '../../../core/services/no-leidos.service';
@@ -64,8 +71,15 @@ export class ClienteTabsPage {
 
   constructor() {
     addIcons({
-      gridOutline, folderOpenOutline, addCircleOutline, peopleOutline, clipboardOutline, chatbubblesOutline,
-      cardOutline, starOutline, personCircleOutline,
+      gridOutline,
+      folderOpenOutline,
+      addCircleOutline,
+      peopleOutline,
+      clipboardOutline,
+      chatbubblesOutline,
+      cardOutline,
+      starOutline,
+      personCircleOutline,
     });
   }
 

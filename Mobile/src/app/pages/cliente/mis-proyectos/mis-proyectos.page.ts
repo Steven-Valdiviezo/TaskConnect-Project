@@ -3,8 +3,21 @@ import { Component, inject, signal } from '@angular/core';
 import { Router } from '@angular/router';
 import type { RefresherCustomEvent, ViewWillEnter } from '@ionic/angular';
 import {
-  IonBadge, IonButton, IonButtons, IonCard, IonCardContent, IonCardHeader, IonCardSubtitle, IonCardTitle,
-  IonContent, IonHeader, IonRefresher, IonRefresherContent, IonSpinner, IonTitle, IonToolbar,
+  IonBadge,
+  IonButton,
+  IonButtons,
+  IonCard,
+  IonCardContent,
+  IonCardHeader,
+  IonCardSubtitle,
+  IonCardTitle,
+  IonContent,
+  IonHeader,
+  IonRefresher,
+  IonRefresherContent,
+  IonSpinner,
+  IonTitle,
+  IonToolbar,
 } from '@ionic/angular';
 
 import { AvisoService } from '../../../core/services/aviso.service';
@@ -18,8 +31,22 @@ import type { Proyecto } from '../../../models/proyecto.model';
   templateUrl: './mis-proyectos.page.html',
   styleUrls: ['./mis-proyectos.page.scss'],
   imports: [
-    DecimalPipe, IonHeader, IonToolbar, IonTitle, IonButtons, IonContent, IonRefresher, IonRefresherContent,
-    IonSpinner, IonButton, IonBadge, IonCard, IonCardHeader, IonCardTitle, IonCardSubtitle, IonCardContent,
+    DecimalPipe,
+    IonHeader,
+    IonToolbar,
+    IonTitle,
+    IonButtons,
+    IonContent,
+    IonRefresher,
+    IonRefresherContent,
+    IonSpinner,
+    IonButton,
+    IonBadge,
+    IonCard,
+    IonCardHeader,
+    IonCardTitle,
+    IonCardSubtitle,
+    IonCardContent,
   ],
 })
 export class MisProyectosPage implements ViewWillEnter {
@@ -68,7 +95,7 @@ export class MisProyectosPage implements ViewWillEnter {
     const ok = await this.aviso.confirmar(
       'Cancelar proyecto',
       `¿Cancelar el proyecto "${p.titulo}"? Esta acción no se puede deshacer.`,
-      'Sí, cancelar'
+      'Sí, cancelar',
     );
     if (!ok) return;
 

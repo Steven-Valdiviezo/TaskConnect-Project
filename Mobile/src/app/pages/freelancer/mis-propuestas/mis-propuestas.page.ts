@@ -1,10 +1,25 @@
 import { DatePipe, DecimalPipe } from '@angular/common';
 import { Component, computed, inject, signal } from '@angular/core';
-import type { RefresherCustomEvent, ViewWillEnter} from '@ionic/angular';
+import type { RefresherCustomEvent, ViewWillEnter } from '@ionic/angular';
 import {
-  AlertController, IonBadge, IonButton, IonCard, IonCardContent, IonCardHeader, IonCardSubtitle,
-  IonCardTitle, IonContent, IonHeader, IonLabel, IonRefresher, IonRefresherContent, IonSegment,
-  IonSegmentButton, IonSpinner, IonTitle, IonToolbar
+  AlertController,
+  IonBadge,
+  IonButton,
+  IonCard,
+  IonCardContent,
+  IonCardHeader,
+  IonCardSubtitle,
+  IonCardTitle,
+  IonContent,
+  IonHeader,
+  IonLabel,
+  IonRefresher,
+  IonRefresherContent,
+  IonSegment,
+  IonSegmentButton,
+  IonSpinner,
+  IonTitle,
+  IonToolbar,
 } from '@ionic/angular';
 
 import { AvisoService } from '../../../core/services/aviso.service';
@@ -20,10 +35,25 @@ type Filtro = 'todas' | 'pendiente' | 'aceptada' | 'rechazada';
   templateUrl: './mis-propuestas.page.html',
   styleUrls: ['./mis-propuestas.page.scss'],
   imports: [
-    DatePipe, DecimalPipe,
-    IonHeader, IonToolbar, IonTitle, IonSegment, IonSegmentButton, IonLabel, IonContent,
-    IonRefresher, IonRefresherContent, IonSpinner, IonButton, IonBadge,
-    IonCard, IonCardHeader, IonCardTitle, IonCardSubtitle, IonCardContent,
+    DatePipe,
+    DecimalPipe,
+    IonHeader,
+    IonToolbar,
+    IonTitle,
+    IonSegment,
+    IonSegmentButton,
+    IonLabel,
+    IonContent,
+    IonRefresher,
+    IonRefresherContent,
+    IonSpinner,
+    IonButton,
+    IonBadge,
+    IonCard,
+    IonCardHeader,
+    IonCardTitle,
+    IonCardSubtitle,
+    IonCardContent,
   ],
 })
 export class MisPropuestasPage implements ViewWillEnter {
@@ -39,7 +69,7 @@ export class MisPropuestasPage implements ViewWillEnter {
   readonly colorEstado = colorEstadoPropuesta;
 
   readonly visibles = computed(() =>
-    this.filtro() === 'todas' ? this.propuestas() : this.propuestas().filter((p) => p.estado === this.filtro())
+    this.filtro() === 'todas' ? this.propuestas() : this.propuestas().filter((p) => p.estado === this.filtro()),
   );
 
   ionViewWillEnter(): void {

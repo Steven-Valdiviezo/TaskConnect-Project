@@ -2,7 +2,14 @@ import { DatePipe, DecimalPipe } from '@angular/common';
 import type { OnInit } from '@angular/core';
 import { Component, inject, signal } from '@angular/core';
 import {
-  IonButton, IonButtons, IonContent, IonHeader, IonSpinner, IonTitle, IonToolbar, ModalController,
+  IonButton,
+  IonButtons,
+  IonContent,
+  IonHeader,
+  IonSpinner,
+  IonTitle,
+  IonToolbar,
+  ModalController,
 } from '@ionic/angular';
 
 import { CalificacionService } from '../../../core/services/calificacion.service';
@@ -36,7 +43,9 @@ export class PerfilFreelancerComponent implements OnInit {
   async ngOnInit(): Promise<void> {
     try {
       const [perfil, reputacion] = await Promise.all([
-        this.conContacto ? this.usuarios.perfilConContacto(this.idFreelancer) : this.usuarios.perfilPublico(this.idFreelancer),
+        this.conContacto
+          ? this.usuarios.perfilConContacto(this.idFreelancer)
+          : this.usuarios.perfilPublico(this.idFreelancer),
         this.calificaciones.reputacionDe(this.idFreelancer).catch(() => 0),
       ]);
       this.perfil.set(perfil);

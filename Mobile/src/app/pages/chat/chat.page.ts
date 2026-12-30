@@ -3,7 +3,15 @@ import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { ActivatedRoute } from '@angular/router';
 import type { ViewWillEnter } from '@ionic/angular';
 import {
-  IonBackButton, IonButton, IonButtons, IonContent, IonFooter, IonHeader, IonIcon, IonTextarea, IonToolbar,
+  IonBackButton,
+  IonButton,
+  IonButtons,
+  IonContent,
+  IonFooter,
+  IonHeader,
+  IonIcon,
+  IonTextarea,
+  IonToolbar,
 } from '@ionic/angular';
 import { addIcons } from 'ionicons';
 import { checkmarkDoneOutline, checkmarkOutline, send } from 'ionicons/icons';
@@ -22,8 +30,16 @@ import type { Mensaje } from '../../models/mensaje.model';
   templateUrl: './chat.page.html',
   styleUrls: ['./chat.page.scss'],
   imports: [
-    ReactiveFormsModule, IonHeader, IonToolbar, IonButtons, IonBackButton, IonContent, IonFooter, IonTextarea,
-    IonButton, IonIcon,
+    ReactiveFormsModule,
+    IonHeader,
+    IonToolbar,
+    IonButtons,
+    IonBackButton,
+    IonContent,
+    IonFooter,
+    IonTextarea,
+    IonButton,
+    IonIcon,
   ],
 })
 export class ChatPage implements ViewWillEnter {
@@ -37,7 +53,9 @@ export class ChatPage implements ViewWillEnter {
 
   readonly idOtro = Number(this.route.snapshot.paramMap.get('idUsuario'));
   readonly miId = computed(() => this.sesion.usuario()?.id_usuario ?? 0);
-  readonly rutaMensajes = computed(() => (this.sesion.rol() === 'cliente' ? '/cliente/mensajes' : '/freelancer/mensajes'));
+  readonly rutaMensajes = computed(() =>
+    this.sesion.rol() === 'cliente' ? '/cliente/mensajes' : '/freelancer/mensajes',
+  );
   readonly iniciales = iniciales;
 
   readonly nombreOtro = signal('');
@@ -96,7 +114,9 @@ export class ChatPage implements ViewWillEnter {
       const conEsaPersona = contratos.filter((c) => c.id_usuario_contraparte === this.idOtro);
       const activos = conEsaPersona.filter((c) => c.estado === 'activo');
       this.nombreOtro.set(conEsaPersona[0]?.nombre_contraparte ?? 'Conversación');
-      this.proyectos.set((activos.length ? activos : conEsaPersona).map((c) => c.titulo_proyecto ?? '').filter(Boolean));
+      this.proyectos.set(
+        (activos.length ? activos : conEsaPersona).map((c) => c.titulo_proyecto ?? '').filter(Boolean),
+      );
       // el trigger del backend solo deja escribir con un contrato activo; aquí solo se oculta el campo
       this.hayContratoActivo.set(activos.length > 0);
       this.mensajes.set(conversacion);

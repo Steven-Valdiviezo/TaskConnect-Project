@@ -36,7 +36,9 @@ export class PagoService {
   // Cada contrato PROPIO (de /contratos/mios) con su pago, como hace la web
   async filasDeMisContratos(): Promise<FilaPagoContrato[]> {
     const contratos = await this.contratosSrv.mios();
-    return Promise.all(contratos.map(async (contrato) => ({ contrato, pago: await this.deContrato(contrato.id_contrato) })));
+    return Promise.all(
+      contratos.map(async (contrato) => ({ contrato, pago: await this.deContrato(contrato.id_contrato) })),
+    );
   }
 
   // POST /api/pagos — no se reintenta automáticamente (es un POST)

@@ -2,8 +2,18 @@ import { DatePipe, DecimalPipe } from '@angular/common';
 import { Component, computed, inject, signal } from '@angular/core';
 import type { RefresherCustomEvent, ViewWillEnter } from '@ionic/angular';
 import {
-  IonBadge, IonCard, IonCardContent, IonCardHeader, IonCardSubtitle, IonCardTitle, IonContent, IonHeader,
-  IonRefresher, IonRefresherContent, IonTitle, IonToolbar,
+  IonBadge,
+  IonCard,
+  IonCardContent,
+  IonCardHeader,
+  IonCardSubtitle,
+  IonCardTitle,
+  IonContent,
+  IonHeader,
+  IonRefresher,
+  IonRefresherContent,
+  IonTitle,
+  IonToolbar,
 } from '@ionic/angular';
 
 import { CatalogoService } from '../../../core/services/catalogo.service';
@@ -17,8 +27,20 @@ import type { MetodoPago } from '../../../models/catalogo.model';
   selector: 'app-pagos-freelancer',
   templateUrl: './pagos.page.html',
   imports: [
-    DatePipe, DecimalPipe, IonHeader, IonToolbar, IonTitle, IonContent, IonRefresher, IonRefresherContent,
-    IonCard, IonCardHeader, IonCardSubtitle, IonCardTitle, IonCardContent, IonBadge,
+    DatePipe,
+    DecimalPipe,
+    IonHeader,
+    IonToolbar,
+    IonTitle,
+    IonContent,
+    IonRefresher,
+    IonRefresherContent,
+    IonCard,
+    IonCardHeader,
+    IonCardSubtitle,
+    IonCardTitle,
+    IonCardContent,
+    IonBadge,
   ],
 })
 export class PagosFreelancerPage implements ViewWillEnter {
@@ -47,7 +69,7 @@ export class PagosFreelancerPage implements ViewWillEnter {
   readonly porCobrar = computed(() =>
     this.registrados()
       .filter((f) => f.pago?.estado === 'pendiente')
-      .reduce((a, f) => a + netoFreelancer(f.pago!), 0)
+      .reduce((a, f) => a + netoFreelancer(f.pago!), 0),
   );
 
   ionViewWillEnter(): void {
