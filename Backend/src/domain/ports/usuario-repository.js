@@ -16,6 +16,6 @@ export class UsuarioRepository {
   async obtenerPerfilFreelancerConContacto(_id_freelancer) { noImplementado(P, 'obtenerPerfilFreelancerConContacto'); }
   // administración de cuentas
   async listar(_filtros) { noImplementado(P, 'listar'); }
-  async desactivar(_id_usuario) { noImplementado(P, 'desactivar'); }
-  async reactivar(_id_usuario) { noImplementado(P, 'reactivar'); }
+  async desactivar(_id_usuario, _id_admin) { noImplementado(P, 'desactivar'); }
+  async reactivar(_id_usuario, _id_admin) { noImplementado(P, 'reactivar'); }
 }

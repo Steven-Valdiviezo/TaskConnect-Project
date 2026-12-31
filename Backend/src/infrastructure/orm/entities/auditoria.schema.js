@@ -12,6 +12,7 @@ export const AuditoriaSchema = new EntitySchema({
     datos_anteriores: { type: 'jsonb', nullable: true },
     datos_nuevos: { type: 'jsonb', nullable: true },
     fecha: { type: 'timestamp', default: () => 'CURRENT_TIMESTAMP' },
-    usuario_db: { type: 'varchar', length: 100, nullable: true }
+    usuario_db: { type: 'varchar', length: 100, nullable: true },
+    id_usuario: { type: 'int', nullable: true } // usuario de la aplicación que hizo la operación
   }
 });

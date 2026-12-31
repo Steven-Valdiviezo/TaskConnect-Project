@@ -16,7 +16,7 @@ export class AdminController {
   };
 
   reactivarUsuario = async (req, res) => {
-    const usuario = await this.casos.reactivarUsuario.execute(Number(req.params.id));
+    const usuario = await this.casos.reactivarUsuario.execute(req.usuario, Number(req.params.id));
     res.json({ mensaje: 'Usuario reactivado correctamente', usuario });
   };
 

@@ -36,7 +36,11 @@ export const manejarErrores = (error, req, res, next) => {
   }
 
   // Violación de FOREIGN KEY
-  if (codigo === '23503') {
+    if (codigo === '23503') {
+    // al crear o editar: el dato elegido (método de pago, categoría...) no existe
+    if (req.method !== 'DELETE') {
+      return res.status(400).json({ mensaje: 'Uno de los datos seleccionados no existe' });
+    }
     return res.status(409).json({ mensaje: 'No se puede eliminar: el registro está referenciado por otros datos' });
   }
 

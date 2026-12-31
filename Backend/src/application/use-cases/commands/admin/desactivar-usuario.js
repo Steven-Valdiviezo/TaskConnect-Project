@@ -10,7 +10,7 @@ export class DesactivarUsuario {
       throw new ErrorValidacion('No puedes desactivar tu propia cuenta de administrador');
     }
 
-    const usuario = await this.usuarios.desactivar(id_usuario);
+    const usuario = await this.usuarios.desactivar(id_usuario, adminActual.id_usuario);
     if (!usuario) throw new NoEncontrado('Usuario no encontrado o ya estaba inactivo');
 
     return usuario;

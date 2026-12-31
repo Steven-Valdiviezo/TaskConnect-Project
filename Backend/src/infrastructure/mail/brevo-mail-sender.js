@@ -11,8 +11,25 @@ export class BrevoMailSender extends MailSender {
   }
 
   async enviar({ para, nombrePara, asunto, html }) {
-    const respuesta = await fetch('https://api.brevo.com/v3/smtp/email', {
+    let respuesta;
+    try {
+      respuesta = await this._llamarApi({ para, nombrePara, asunto, html });
+    } catch (error) {
+      // sin conexión con Brevo o sin respuesta en 10 segundos
+      console.error('Error Brevo:', error.message);
+      throw new ErrorServicioExterno('No se pudo enviar el correo de verificación. Intenta de nuevo en unos minutos.');
+    }
+
+    if (!respuesta.ok) {
+      console.error('Error Brevo:', respuesta.status, await respuesta.text());
+      throw new ErrorServicioExterno('No se pudo enviar el correo de verificación');
+    }
+  }
+
+  _llamarApi({ para, nombrePara, asunto, html }) {
+    return fetch('https://api.brevo.com/v3/smtp/email', {
       method: 'POST',
+      signal: AbortSignal.timeout(10000),
       headers: {
         'accept': 'application/json',
         'content-type': 'application/json',
@@ -25,10 +42,5 @@ export class BrevoMailSender extends MailSender {
         htmlContent: html
       })
     });
-
-    if (!respuesta.ok) {
-      console.error('Error Brevo:', respuesta.status, await respuesta.text());
-      throw new ErrorServicioExterno('No se pudo enviar el correo de verificación');
-    }
   }
 }

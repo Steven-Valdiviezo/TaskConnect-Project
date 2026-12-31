@@ -153,17 +153,21 @@ export class TypeOrmUsuarioRepository extends UsuarioRepository {
     return this.repo.find({ where, select: COLUMNAS_PUBLICAS, order: { fecha_registro: 'DESC' } });
   }
 
-  async desactivar(id_usuario) {
-    return this._cambiarEstado(id_usuario, 'activo', 'inactivo');
+    async desactivar(id_usuario, id_admin) {
+    return this._cambiarEstado(id_usuario, 'activo', 'inactivo', id_admin);
   }
 
-  async reactivar(id_usuario) {
-    return this._cambiarEstado(id_usuario, 'inactivo', 'activo');
+  async reactivar(id_usuario, id_admin) {
+    return this._cambiarEstado(id_usuario, 'inactivo', 'activo', id_admin);
   }
 
   // Solo cambia si el usuario está en el estado esperado; si no, devuelve undefined (el servicio responde 404)
-  async _cambiarEstado(id_usuario, desde, hacia) {
-    const r = await this.repo.update({ id_usuario, estado: desde }, { estado: hacia });
+  async _cambiarEstado(id_usuario, desde, hacia, id_admin) {
+    const r = await this.dataSource.transaction(async (manager) => {
+      // fn_auditoria lee este valor para registrar qué administrador hizo el cambio
+      await manager.query("SELECT set_config('app.id_usuario', $1, true)", [String(id_admin)]);
+      return manager.update('Usuario', { id_usuario, estado: desde }, { estado: hacia });
+    });
     if (!r.affected) return undefined;
 
     return this.repo.findOne({
