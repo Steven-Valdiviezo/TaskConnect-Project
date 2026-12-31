@@ -2,7 +2,6 @@ import { Component, OnInit, inject, signal } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { AuthService } from '../../../core/services/auth.service';
-//import { FirebaseAuthService } from '../../../core/services/firebase-auth.service';
 import { correoValido } from '../../../core/validators/validadores';
 
 @Component({
@@ -15,7 +14,6 @@ import { correoValido } from '../../../core/validators/validadores';
 export class Login implements OnInit {
   private fb = inject(FormBuilder);
   private auth = inject(AuthService);
-  // private firebaseAuth = inject(FirebaseAuthService);
   private router = inject(Router);
 
   form = this.fb.group({
