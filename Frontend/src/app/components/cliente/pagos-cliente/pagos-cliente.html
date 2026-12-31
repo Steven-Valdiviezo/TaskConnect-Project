@@ -71,7 +71,7 @@
             <td style="color:#cce8d8;">${{ f.pago!.monto }}</td>
             <td style="color:#cce8d8;" [title]="'Tarifa aplicada: ' + pct(f.pago!.tarifa_iva) + '%'">${{ f.pago!.iva.toFixed(2) }}</td>
             <td style="color:#EF9F27;">-${{ f.pago!.comision }}</td>
-            <td style="color:#cce8d8;">${{ (f.pago!.monto + f.pago!.comision / 2).toFixed(2) }}</td>
+            <td style="color:#cce8d8;">${{ totalCliente(f.pago!).toFixed(2) }}</td>
             <td style="color:#5DCAA5;">${{ (f.pago!.monto - f.pago!.comision / 2).toFixed(2) }}</td>
             
             <td>

@@ -170,4 +170,25 @@
       }
     </form>
   </div>
+
+  <div class="rounded-4 p-4 mt-4" style="background-color: #162234; border: 1px solid #1c2d3c">
+    <h6 class="mb-3">Calificaciones recibidas</h6>
+    @for (c of calificaciones(); track c.id_calificacion) {
+      <div class="rounded-3 p-3 mb-2" style="background-color: #0f1e30">
+        <div class="d-flex justify-content-between">
+          <small class="text-warning">
+            @for (n of [1, 2, 3, 4, 5]; track n) {
+              <i class="fa-solid fa-star" [style.opacity]="n <= c.puntuacion ? 1 : 0.25"></i>
+            }
+          </small>
+          <small style="color: #8ea8c2">{{ c.nombre_calificador }} · {{ c.fecha | date: 'dd MMM yyyy' }}</small>
+        </div>
+        @if (c.comentario) {
+          <p class="small mt-2 mb-0">{{ c.comentario }}</p>
+        }
+      </div>
+    } @empty {
+      <small style="color: #8ea8c2">Aún no tienes calificaciones.</small>
+    }
+  </div>
 </div>

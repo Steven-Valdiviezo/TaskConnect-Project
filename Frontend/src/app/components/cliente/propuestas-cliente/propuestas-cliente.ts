@@ -76,7 +76,6 @@ export class PropuestasCliente implements OnInit {
   }
 
   verTodasLasPropuestas(): void {
-    if (this.verTodas()) return;
   
     this.filtroEstado.set('todas');   // nuevo
     this.verTodas.set(true);

@@ -1,4 +1,5 @@
 import { Component, OnInit, inject, signal } from '@angular/core';
+import { DatePipe } from '@angular/common';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { UsuarioService } from '../../../core/services/usuario.service';
 import { AuthService } from '../../../core/services/auth.service';
@@ -8,13 +9,14 @@ import { PagoService } from '../../../core/services/pago.service';
 import { CalificacionService } from '../../../core/services/calificacion.service';
 import { PerfilFreelancer as PerfilFreelancerModel } from '../../../models/usuario.model';
 import { Profesion } from '../../../models/catalogo.model';
+import { Calificacion } from '../../../models/calificacion.model';
 import { sinSoloEspacios, nombreCompleto, telefonoEcuador, mensajeError, normalizar } from '../../../core/validators/validadores';
 
 
 @Component({
   selector: 'app-perfil-freelancer',
   standalone: true,
-  imports: [ReactiveFormsModule],
+  imports: [ReactiveFormsModule, DatePipe],
   templateUrl: './perfil-freelancer.html'
 })
 export class PerfilFreelancer implements OnInit {
@@ -34,6 +36,7 @@ export class PerfilFreelancer implements OnInit {
   profesiones = signal<Profesion[]>([]);
 
   rating = signal(0);
+  calificaciones = signal<Calificacion[]>([]);
   contratosCompletados = signal(0);
   ingresosTotales = signal(0);
 
@@ -67,6 +70,11 @@ export class PerfilFreelancer implements OnInit {
     const idFreelancer = this.usuario()?.id_freelancer;
     if (idFreelancer) {
       this.calificacionSrv.reputacionDe(idFreelancer).subscribe(r => this.rating.set(Number(r.reputacion)));
+    }
+
+    const idUsuario = this.usuario()?.id_usuario;
+    if (idUsuario) {
+      this.calificacionSrv.recibidasPor(idUsuario).subscribe(r => this.calificaciones.set(r.calificaciones));
     }
 
     this.contratoSrv.listarMios().subscribe(r => {
