@@ -20,6 +20,7 @@ const tokenService = {
     if (t === 'cliente') return { id_usuario: 10, rol: 'cliente', id_cliente: 7 };
     if (t === 'freelancer') return { id_usuario: 11, rol: 'freelancer', id_freelancer: 4 };
     if (t === 'admin') return { id_usuario: 1, rol: 'administrador' };
+    if (t === 'desactivado') return { id_usuario: 12, rol: 'cliente', id_cliente: 9 };
     throw new Error('token inválido');
   }
 };
@@ -37,7 +38,8 @@ const errorBD = (propiedades) => Object.assign(new Error('QueryFailedError'), pr
 const app = express();
 app.use(express.json());
 app.use(cuerpoPorDefecto);
-const autenticar = crearAutenticar(tokenService);
+const usuarioRepository = { buscarPorId: async (id) => ({ id_usuario: id, estado: id === 12 ? 'inactivo' : 'activo' }) };
+const autenticar = crearAutenticar(tokenService, usuarioRepository);
 
 app.use('/api/usuarios', crearUsuarioRoutes(new UsuarioController({
   loginUsuario: caso({ requiere2fa: true, correo: 'a@b.com' }),
@@ -94,6 +96,7 @@ await pedir('POST login con datos (200)', 'POST', '/api/usuarios/login', { cuerp
 console.log('--- autenticación y roles ---');
 await pedir('GET mis proyectos sin token (401)', 'GET', '/api/proyectos/mios');
 await pedir('GET mis proyectos con token falso (401)', 'GET', '/api/proyectos/mios', { token: 'basura' });
+await pedir('GET mis proyectos con cuenta desactivada (401)', 'GET', '/api/proyectos/mios', { token: 'desactivado' });
 await pedir('GET mis proyectos como freelancer (403)', 'GET', '/api/proyectos/mios', { token: 'freelancer' });
 await pedir('GET mis proyectos como cliente (200)', 'GET', '/api/proyectos/mios', { token: 'cliente', verLlamada: true });
 await pedir('GET perfil con token (200)', 'GET', '/api/usuarios/perfil', { token: 'cliente' });

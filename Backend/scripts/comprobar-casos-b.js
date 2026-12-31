@@ -115,5 +115,5 @@ const admin = { id_usuario: 5, rol: 'administrador' };
 await probar('desactivarse a sí mismo (400)', () => new DesactivarUsuario(usuarioRepository).execute(admin, 5));
 await probar('desactivar inexistente (404)', () => new DesactivarUsuario(usuarioRepository).execute(admin, 999));
 await probar('desactivar usuario activo (OK)', () => new DesactivarUsuario(usuarioRepository).execute(admin, 1));
-await probar('reactivar usuario ya activo (404)', () => new ReactivarUsuario(usuarioRepository).execute(1));
-await probar('reactivar usuario inactivo (OK)', () => new ReactivarUsuario(usuarioRepository).execute(2));
+await probar('reactivar usuario ya activo (404)', () => new ReactivarUsuario(usuarioRepository).execute(admin, 1));
+await probar('reactivar usuario inactivo (OK)', () => new ReactivarUsuario(usuarioRepository).execute(admin, 2));

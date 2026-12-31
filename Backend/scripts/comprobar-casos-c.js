@@ -109,4 +109,6 @@ await probar('retirar ajena (404)', () => new RetirarPropuesta(propuestaReposito
 await probar('retirar propia (OK)', () => new RetirarPropuesta(propuestaRepository).execute(4, 1));
 await probar('rechazar de otro cliente (404)', () => new RechazarPropuesta(propuestaRepository).execute(8, 1));
 await probar('rechazar propia (OK)', () => new RechazarPropuesta(propuestaRepository).execute(7, 1));
-await probar('listar propuestas del proyecto (OK)', () => new ListarPropuestasDeProyecto(propuestaRepository).execute(1));
+const listarPropuestas = new ListarPropuestasDeProyecto({ propuestaRepository, proyectoRepository });
+await probar('listar propuestas de otro cliente (403)', () => listarPropuestas.execute({ rol: 'cliente', id_cliente: 8 }, 1));
+await probar('listar propuestas del proyecto (OK)', () => listarPropuestas.execute({ rol: 'cliente', id_cliente: 7 }, 1));

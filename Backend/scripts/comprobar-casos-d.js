@@ -30,7 +30,7 @@ const contratoRepository = {
 
 const pagosBD = { 1: { id_pago: 1, id_contrato: 1, estado: 'pendiente' }, 2: { id_pago: 2, id_contrato: 1, estado: 'pagado' } };
 const pagoRepository = {
-  obtenerContratoConCliente: async (id) => (id === 1 ? { id_contrato: 1, estado_contrato: 'activo', id_cliente: 7, presupuesto: 500 } : id === 5 ? { id_contrato: 5, id_cliente: 8 } : undefined),
+  obtenerContratoConCliente: async (id) => (id === 1 ? { id_contrato: 1, estado_contrato: 'activo', id_cliente: 7, id_freelancer: 4, presupuesto: 500 } : id === 5 ? { id_contrato: 5, id_cliente: 8 } : undefined),
   crear: async (d) => ({ id_pago: 60, ...d, comision: Number(d.monto) * 0.1, estado: 'pendiente' }),
   buscarPorId: async (id) => pagosBD[id],
   buscarPorContrato: async (id) => (id === 1 ? pagosBD[1] : null),
@@ -108,8 +108,9 @@ await probar('marcar pago ya pagado (400)', () => marcarPagado.execute(7, 2));
 await probar('marcar pago pendiente (OK)', () => marcarPagado.execute(7, 1));
 
 const verPago = new ObtenerPagoDeContrato(pagoRepository);
-await probar('pago de contrato sin pago (404)', () => verPago.execute(99));
-await probar('pago de contrato con pago (OK)', () => verPago.execute(1));
+await probar('pago de contrato inexistente (404)', () => verPago.execute({ rol: 'cliente', id_cliente: 7 }, 99));
+await probar('pago de contrato ajeno (403)', () => verPago.execute({ rol: 'cliente', id_cliente: 8 }, 1));
+await probar('pago de contrato con pago (OK)', () => verPago.execute({ rol: 'cliente', id_cliente: 7 }, 1));
 
 // ---------- mensajes ----------
 console.log('--- mensajes ---');
