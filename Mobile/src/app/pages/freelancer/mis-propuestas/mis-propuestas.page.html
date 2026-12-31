@@ -38,7 +38,7 @@
       <div class="pie">
         <ion-badge [color]="colorEstado(pr.estado)">{{ pr.estado }}</ion-badge>
         <!-- Una aceptada ya generó contrato: no se puede retirar (el backend también lo impide) -->
-                <!-- Una aceptada o cancelada ya tuvo contrato: no se puede retirar (el backend también lo impide) -->
+        <!-- Una aceptada o cancelada ya tuvo contrato: no se puede retirar (el backend también lo impide) -->
         @if (pr.estado !== 'aceptada' && pr.estado !== 'cancelada') {
         <ion-button
           fill="clear"

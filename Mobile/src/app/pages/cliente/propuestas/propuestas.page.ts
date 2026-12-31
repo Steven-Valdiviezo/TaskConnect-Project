@@ -31,7 +31,7 @@ import type { Propuesta } from '../../../models/propuesta.model';
 import type { Proyecto } from '../../../models/proyecto.model';
 import { PerfilFreelancerComponent } from '../perfil-freelancer/perfil-freelancer.component';
 
-type Filtro = 'todas' | 'pendiente' | 'aceptada' | 'rechazada' | 'cancelada';  
+type Filtro = 'todas' | 'pendiente' | 'aceptada' | 'rechazada' | 'cancelada';
 
 @Component({
   selector: 'app-propuestas-cliente',

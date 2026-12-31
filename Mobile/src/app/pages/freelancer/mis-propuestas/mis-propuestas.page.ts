@@ -30,7 +30,6 @@ import type { Propuesta } from '../../../models/propuesta.model';
 
 type Filtro = 'todas' | 'pendiente' | 'aceptada' | 'rechazada' | 'cancelada';
 
-
 @Component({
   selector: 'app-mis-propuestas',
   templateUrl: './mis-propuestas.page.html',
