@@ -30,6 +30,13 @@
             (click)="filtrarPorEstado('rechazada')">
       Rechazadas ({{ conteoRechazadas() }})
     </button>
+    <button type="button" class="btn btn-sm"
+            [style.background-color]="filtroEstado() === 'cancelada' ? '#7A3B3B' : '#162234'"
+            [style.color]="filtroEstado() === 'cancelada' ? '#FCEBEB' : '#cde0f0'"
+            style="border:1px solid #1c2d3c;"
+            (click)="filtrarPorEstado('cancelada')">
+      Canceladas ({{ conteoCanceladas() }})
+    </button>
   </div>
 
   @if (cargando()) {
@@ -51,7 +58,7 @@
         </div>
         <div class="text-end">
           <span class="badge rounded-pill d-block mb-2" [style.background-color]="claseBadge(p.estado).bg" [style.color]="claseBadge(p.estado).color">{{ p.estado }}</span>
-          @if (p.estado === 'pendiente') {
+                    @if (p.estado === 'pendiente' || p.estado === 'rechazada') {
             <button class="btn btn-sm btn-outline-danger" [disabled]="procesando() === p.id_propuesta" (click)="retirar(p)">Retirar</button>
           }
         </div>

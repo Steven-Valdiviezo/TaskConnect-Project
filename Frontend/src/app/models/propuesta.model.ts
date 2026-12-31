@@ -1,4 +1,4 @@
-export type EstadoPropuesta = 'pendiente' | 'aceptada' | 'rechazada';
+export type EstadoPropuesta = 'pendiente' | 'aceptada' | 'rechazada' | 'cancelada';
 
 export interface Propuesta {
   id_propuesta: number;
