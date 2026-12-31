@@ -15,7 +15,7 @@ export class PagoController {
   };
 
   obtenerDeContrato = async (req, res) => {
-    const pago = await this.casos.obtenerPagoDeContrato.execute(Number(req.params.idContrato));
+    const pago = await this.casos.obtenerPagoDeContrato.execute(req.usuario, Number(req.params.idContrato));
     res.json({ mensaje: 'Pago del contrato', pago });
   };
 }

@@ -6,7 +6,7 @@ export class PropuestaController {
   }
 
   listarDeProyecto = async (req, res) => {
-    const propuestas = await this.casos.listarPropuestasDeProyecto.execute(Number(req.params.idProyecto));
+    const propuestas = await this.casos.listarPropuestasDeProyecto.execute(req.usuario, Number(req.params.idProyecto));
     res.json({ mensaje: 'Propuestas del proyecto', total: propuestas.length, propuestas });
   };
 

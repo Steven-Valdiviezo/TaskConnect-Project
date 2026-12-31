@@ -13,7 +13,7 @@ export class TypeOrmPagoRepository extends PagoRepository {
       .createQueryBuilder('c')
       .innerJoin('c.proyecto', 'p')
       .select([
-        'c.id_contrato AS id_contrato', 'c.estado AS estado_contrato',
+        'c.id_contrato AS id_contrato', 'c.id_freelancer AS id_freelancer', 'c.estado AS estado_contrato',
         'p.id_cliente AS id_cliente', 'p.presupuesto AS presupuesto'
       ])
       .where('c.id_contrato = :id_contrato', { id_contrato })

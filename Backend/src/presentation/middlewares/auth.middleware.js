@@ -1,5 +1,5 @@
-// Recibe el puerto TokenService, así el middleware no depende de jsonwebtoken
-export const crearAutenticar = (tokenService) => (req, res, next) => {
+// Recibe los puertos TokenService y UsuarioRepository, así no depende de jsonwebtoken ni de TypeORM
+export const crearAutenticar = (tokenService, usuarioRepository) => async (req, res, next) => {
   const header = req.headers.authorization;
 
   if (!header || !header.startsWith('Bearer ')) {
@@ -10,10 +10,16 @@ export const crearAutenticar = (tokenService) => (req, res, next) => {
 
   try {
     req.usuario = tokenService.verificar(token); // { id_usuario, rol, id_cliente?, id_freelancer? }
-    next();
   } catch (error) {
     return res.status(401).json({ mensaje: 'Token inválido o expirado' });
   }
+
+  // El token sigue siendo válido aunque desactiven la cuenta, por eso se consulta su estado
+  const usuario = await usuarioRepository.buscarPorId(req.usuario.id_usuario);
+  if (usuario?.estado !== 'activo') {
+    return res.status(401).json({ mensaje: 'Tu cuenta está desactivada' });
+  }
+  next();
 };
 
 export const permitirRoles = (...rolesPermitidos) => (req, res, next) => {

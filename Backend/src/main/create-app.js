@@ -17,7 +17,7 @@ import { crearCatalogoRoutes } from '../presentation/routes/catalogo.routes.js';
 import { crearAdminRoutes } from '../presentation/routes/admin.routes.js';
 import { crearEstadisticasRoutes } from '../presentation/routes/estadisticas.routes.js';
 
-export const crearApp = ({ controllers, tokenService, config }) => {
+export const crearApp = ({ controllers, tokenService, usuarioRepository, config }) => {
   const app = express();
 
   // Seguridad: quita X-Powered-By y agrega cabeceras de seguridad (nosniff, X-Frame-Options, etc.)
@@ -37,7 +37,7 @@ export const crearApp = ({ controllers, tokenService, config }) => {
     res.json({ mensaje: 'API de TaskConnect funcionando correctamente' });
   });
 
-  const autenticar = crearAutenticar(tokenService);
+  const autenticar = crearAutenticar(tokenService, usuarioRepository);
 
   app.use('/api/usuarios', crearUsuarioRoutes(controllers.usuario, autenticar));
   app.use('/api/proyectos', crearProyectoRoutes(controllers.proyecto, autenticar));

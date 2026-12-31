@@ -154,7 +154,7 @@ export const crearContenedor = ({ dataSource, config }) => {
   });
 
   const propuesta = new PropuestaController({
-    listarPropuestasDeProyecto: new ListarPropuestasDeProyecto(propuestaRepository),
+    listarPropuestasDeProyecto: new ListarPropuestasDeProyecto({ propuestaRepository, proyectoRepository }),
     listarPropuestasDelCliente: new ListarPropuestasDelCliente(propuestaRepository),
     listarPropuestasDelFreelancer: new ListarPropuestasDelFreelancer(propuestaRepository),
     enviarPropuesta: new EnviarPropuesta({ propuestaRepository, proyectoRepository }),
@@ -219,6 +219,7 @@ export const crearContenedor = ({ dataSource, config }) => {
 
   return {
     tokenService,
+    usuarioRepository,
     controllers: { usuario, proyecto, propuesta, contrato, pago, mensaje, calificacion, catalogo, admin, estadisticas }
   };
 };
