@@ -31,7 +31,7 @@ import type { Propuesta } from '../../../models/propuesta.model';
 import type { Proyecto } from '../../../models/proyecto.model';
 import { PerfilFreelancerComponent } from '../perfil-freelancer/perfil-freelancer.component';
 
-type Filtro = 'todas' | 'pendiente' | 'aceptada' | 'rechazada';
+type Filtro = 'todas' | 'pendiente' | 'aceptada' | 'rechazada' | 'cancelada';
 
 @Component({
   selector: 'app-propuestas-cliente',
@@ -117,7 +117,7 @@ export class PropuestasClientePage implements ViewWillEnter {
 
   cambiarEstado(evento: Event): void {
     const valor = (evento as CustomEvent).detail?.value as Filtro;
-    if (['todas', 'pendiente', 'aceptada', 'rechazada'].includes(valor)) this.filtroEstado.set(valor);
+    if (['todas', 'pendiente', 'aceptada', 'rechazada', 'cancelada'].includes(valor)) this.filtroEstado.set(valor);
   }
 
   cambiarProyecto(evento: Event): void {

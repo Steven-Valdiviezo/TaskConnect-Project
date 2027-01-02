@@ -9,6 +9,7 @@ export function aNumero(valor: unknown): number | null {
 export function colorEstadoPropuesta(estado: string): string {
   if (estado === 'aceptada') return 'success';
   if (estado === 'rechazada') return 'medium';
+  if (estado === 'cancelada') return 'danger';
   return 'warning'; // pendiente
 }
 

@@ -19,7 +19,8 @@ export class MisPropuestas implements OnInit {
   cargando = signal(true);
   procesando = signal<number | null>(null);
 
-  filtroEstado = signal<'todas' | 'pendiente' | 'aceptada' | 'rechazada'>('todas');
+  filtroEstado = signal<'todas' | 'pendiente' | 'aceptada' | 'rechazada' | 'cancelada'>('todas');
+
 
   propuestasFiltradas = computed(() =>
     this.filtroEstado() === 'todas'
@@ -30,6 +31,8 @@ export class MisPropuestas implements OnInit {
   conteoPendientes = computed(() => this.propuestas().filter(p => p.estado === 'pendiente').length);
   conteoAceptadas = computed(() => this.propuestas().filter(p => p.estado === 'aceptada').length);
   conteoRechazadas = computed(() => this.propuestas().filter(p => p.estado === 'rechazada').length);
+  conteoCanceladas = computed(() => this.propuestas().filter(p => p.estado === 'cancelada').length);
+
 
   ngOnInit(): void {
     this.cargar();
@@ -57,7 +60,8 @@ export class MisPropuestas implements OnInit {
     });
   }
 
-  filtrarPorEstado(estado: 'todas' | 'pendiente' | 'aceptada' | 'rechazada'): void {
+  filtrarPorEstado(estado: 'todas' | 'pendiente' | 'aceptada' | 'rechazada' | 'cancelada'): void {
+
     this.filtroEstado.set(estado);
   }
 
@@ -65,6 +69,7 @@ export class MisPropuestas implements OnInit {
     switch (estado) {
       case 'pendiente': return { bg: '#E6F1FB', color: '#0C447C' };
       case 'aceptada': return { bg: '#EAF3DE', color: '#27500A' };
+      case 'cancelada': return { bg: '#FCEBEB', color: '#791F1F' };
       default: return { bg: '#2a3040', color: '#6e8fa8' };
     }
   }

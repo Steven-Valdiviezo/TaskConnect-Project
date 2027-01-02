@@ -28,7 +28,7 @@ import { mensajeDeError } from '../../../core/utils/errores';
 import { colorEstadoPropuesta } from '../../../core/utils/formato';
 import type { Propuesta } from '../../../models/propuesta.model';
 
-type Filtro = 'todas' | 'pendiente' | 'aceptada' | 'rechazada';
+type Filtro = 'todas' | 'pendiente' | 'aceptada' | 'rechazada' | 'cancelada';
 
 @Component({
   selector: 'app-mis-propuestas',
@@ -90,7 +90,7 @@ export class MisPropuestasPage implements ViewWillEnter {
 
   cambiarFiltro(evento: Event): void {
     const valor = (evento as CustomEvent).detail?.value as Filtro;
-    if (['todas', 'pendiente', 'aceptada', 'rechazada'].includes(valor)) this.filtro.set(valor);
+    if (['todas', 'pendiente', 'aceptada', 'rechazada', 'cancelada'].includes(valor)) this.filtro.set(valor);
   }
 
   async refrescar(evento: RefresherCustomEvent): Promise<void> {

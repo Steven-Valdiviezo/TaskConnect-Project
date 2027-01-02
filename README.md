@@ -7,8 +7,8 @@ Proyecto académico desarrollado para las asignaturas de Ingeniería de Software
 El repositorio es un monorepo con tres módulos: un cliente web en Angular, una aplicación móvil para Android en Ionic y Capacitor, y una API REST en Node.js y Express, con arquitectura hexagonal y PostgreSQL como base de datos.
 
 - **Demo (frontend):** https://task-connect-project.vercel.app
-- **Versión actual:** 1.2.0 (incorpora la aplicación móvil)
-- **App para Android:** https://github.com/Steven-Valdiviezo/TaskConnect-Project/releases/tag/v1.2.0
+- **Versión actual:** 1.3.0 (permite volver a contratar después de cancelar un contrato)
+- **App para Android:** https://github.com/Steven-Valdiviezo/TaskConnect-Project/releases/tag/v1.3.0
 
 ## Índice
 
@@ -48,7 +48,8 @@ El repositorio es un monorepo con tres módulos: un cliente web en Angular, una 
 | 1.0.9 | Versión estable sobre la que se realizó la auditoría de calidad (Ingeniería de Software II). Incluye las mejoras de validaciones, IVA, contraseñas y verificación de correos (ISO/IEC 25010) y el 2FA con Brevo. |
 | 1.1 | El backend se reescribió con arquitectura hexagonal y TypeORM. La API REST y el frontend no cambiaron. Su auditoría de calidad está pendiente. |
 | 1.1.1 | Limpieza del repositorio (dependencias y package.json de la raíz) y actualización de versiones sobre la arquitectura hexagonal. |
-| 1.2.0 | Aplicación móvil para Android con las funciones de cliente y freelancer. La API agrega el enlace del 2FA para la app. La web no cambia. Versión vigente del código. |
+| 1.2.0 | Aplicación móvil para Android con las funciones de cliente y freelancer. La API agrega el enlace del 2FA para la app. La web no cambia. |
+| 1.3.0 | El cliente puede contratar a otro freelancer después de cancelar un contrato (RF-021). Cambia la base de datos, la API, la web y la app. Versión vigente del código. |
 
 ## Tecnologías utilizadas
 
@@ -93,7 +94,7 @@ Los roles Cliente y Freelancer están disponibles en la web y en la app de Andro
 - Publicación, edición y cancelación de proyectos.
 - Revisión de propuestas recibidas, con filtros por estado y perfil público del freelancer.
 - Aceptación o rechazo de propuestas. Al aceptar se genera el contrato automáticamente.
-- Gestión de contratos: marcar como completado o cancelar.
+- Gestión de contratos: marcar como completado o cancelar. Si lo cancela, puede contratar a otro freelancer para el mismo proyecto.
 - Registro de pagos simulados, con comisión de plataforma e IVA.
 - Mensajería interna con los freelancers con los que tiene contrato activo.
 - Calificación del freelancer al finalizar el contrato.
@@ -131,14 +132,14 @@ La app de Android ofrece las funciones de cliente y freelancer de la web, con la
 - **Seguridad:** el JWT se guarda en el almacenamiento seguro del sistema y no en texto plano. En producción solo se usa HTTPS. La autorización la verifica siempre el backend; la app solo oculta lo que no corresponde al rol.
 - **Render dormido:** al abrir, la app espera a que el backend despierte y muestra un aviso con la opción de reintentar.
 
-**Instalación:** descargar `TaskConnect-1.2.0.apk` desde el [Release v1.2.0](https://github.com/Steven-Valdiviezo/TaskConnect-Project/releases/tag/v1.2.0), permitir la instalación desde esa fuente y, si Play Protect lo advierte, elegir "Instalar de todos modos" (la app no se distribuye por Google Play). El Release incluye el hash SHA-256 del archivo.
+**Instalación:** descargar `TaskConnect-1.3.0.apk` desde el [Release v1.3.0](https://github.com/Steven-Valdiviezo/TaskConnect-Project/releases/tag/v1.3.0), permitir la instalación desde esa fuente y, si Play Protect lo advierte, elegir "Instalar de todos modos" (la app no se distribuye por Google Play). El Release incluye el hash SHA-256 del archivo.
 
 ## Reglas de negocio
 
 - **Registro público:** solo permite los roles `cliente` y `freelancer`. El administrador se crea directamente en la base de datos.
 - **Proyecto:** estados `abierto`, `ejecucion`, `finalizado` y `cancelado`. Tiene una fecha de entrega opcional que no puede ser pasada. Solo se edita mientras está abierto. No se permite el borrado físico (lo impide un trigger), por eso se cancela.
-- **Propuesta:** estados `pendiente`, `aceptada` y `rechazada`. Un freelancer solo puede tener una propuesta activa por proyecto. El monto propuesto no puede superar el presupuesto, y no se puede postular al propio proyecto. Retirar una propuesta la elimina, salvo que ya haya sido aceptada.
-- **Contrato:** lo genera el cliente dueño del proyecto al aceptar una propuesta pendiente. Estados `activo`, `completado` y `cancelado`. Al crearlo, el proyecto pasa a `ejecucion`, la propuesta queda `aceptada` y las demás se rechazan. Al completarlo, el proyecto pasa a `finalizado`. Un contrato completado no se puede cancelar.
+- **Propuesta:** estados `pendiente`, `aceptada`, `rechazada` y `cancelada`. Un freelancer solo puede tener una propuesta por proyecto. El monto propuesto no puede superar el presupuesto, y no se puede postular al propio proyecto. Retirar una propuesta la elimina, y solo se permite si está pendiente o rechazada. Después de retirarla se puede volver a postular mientras el proyecto siga abierto.- **Contrato:** lo genera el cliente dueño del proyecto al aceptar una propuesta pendiente. Estados `activo`, `completado` y `cancelado`. Al crearlo, el proyecto pasa a `ejecucion`, la propuesta queda `aceptada` y las demás se rechazan. Al completarlo, el proyecto pasa a `finalizado`. Un contrato completado no se puede cancelar.
+- **Contrato:** lo genera el cliente dueño del proyecto al aceptar una propuesta pendiente. Estados `activo`, `completado` y `cancelado`. Al crearlo, el proyecto pasa a `ejecucion`, la propuesta queda `aceptada` y las demás pendientes se rechazan. Al completarlo, el proyecto pasa a `finalizado`. Un contrato completado no se puede cancelar. Al cancelarlo, el proyecto vuelve a `abierto`, la propuesta queda `cancelada` y el cliente puede contratar a otro freelancer; el del contrato cancelado no puede volver a postular. Un proyecto tiene como máximo un contrato vigente, sin contar los cancelados. 
 - **Pago:** lo registra el cliente. La comisión de la plataforma es del 10 %, calculada por un trigger y mostrada como 5 % a cargo de cada parte. El IVA de Ecuador (15 %) se lee de la tabla `configuracion` y se aplica sobre el monto total del servicio. El monto no puede superar el presupuesto del proyecto, y no se admiten pagos en contratos cancelados. Estados `pendiente` y `pagado`.
 - **Mensajería:** solo entre usuarios que tienen un contrato activo entre sí, con indicador de mensaje leído.
 - **Calificaciones:** a nivel de API son unidireccionales (cliente hacia freelancer); el esquema de BD admite ambos sentidos. Solo sobre contratos completados y una por contrato. Puntuación de 1 a 5 y comentario opcional de hasta 500 caracteres. La reputación se obtiene con la función `fn_calcular_reputacion`.
@@ -195,16 +196,16 @@ Backend/
 
 El modelo tiene 15 tablas: `usuario`, `profesion`, `freelancer`, `cliente`, `categoria`, `proyecto`, `propuesta`, `contrato`, `metodo_pago`, `pago`, `mensaje`, `calificacion`, `auditoria`, `token_2fa` y `configuracion`. El motor es PostgreSQL 17 (Supabase).
 
-El archivo `taskconnect_schema_v1_1.sql` contiene el esquema completo (tablas, restricciones, funciones y triggers) exportado de la base de datos real, sin datos. Para recrearla basta con ejecutarlo sobre una base vacía. Después hay que cargar los catálogos (categorías, profesiones, métodos de pago) y la fila `tarifa_iva` en `configuracion`.
+El archivo `taskconnect_schema_v1_1.sql` contiene el esquema de la versión 1.1 (tablas, restricciones, funciones y triggers) exportado de la base de datos real, sin datos. Para recrearla hay que ejecutarlo sobre una base vacía y luego aplicar `docs/bd-pruebas/04_recontratacion.sql`, con los cambios de la versión 1.3.0. Después hay que cargar los catálogos (categorías, profesiones, métodos de pago) y la fila `tarifa_iva` en `configuracion`.
 
-Para las pruebas de la app móvil se usa una base local, `taskconnect_test`, que se arma con los scripts de `docs/bd-pruebas` (esquema, catálogos y secuencias). Tiene el mismo esquema que producción, pero solo con catálogos y sin usuarios reales. El procedimiento está en `docs/bd-pruebas/README.md`.
+Para las pruebas de la app móvil se usa una base local, `taskconnect_test`, que se arma con los scripts de `docs/bd-pruebas` (esquema, catálogos, secuencias y cambios de la versión 1.3.0). Tiene el mismo esquema que producción, pero solo con catálogos y sin usuarios reales. El procedimiento está en `docs/bd-pruebas/README.md`.
 
 Triggers principales:
 
 - Comisión del 10 % y cálculo del IVA (tarifa leída de `configuracion`) antes de insertar un pago.
 - Validación de que el proyecto esté abierto antes de crear un contrato o una propuesta.
 - Al crear un contrato: proyecto a `ejecucion`, propuesta aceptada y las demás rechazadas.
-- Al completar un contrato: proyecto a `finalizado`. Al cancelarlo, el proyecto vuelve a `abierto`.
+- Al completar un contrato: proyecto a `finalizado`. Al cancelarlo, el proyecto vuelve a `abierto` y su propuesta pasa a `cancelada`.
 - Máquina de estados del contrato: solo se permiten `activo → completado`, `activo → cancelado` y `completado → activo`.
 - Inmutabilidad: las calificaciones no se editan ni se borran. Los mensajes no se editan ni se borran (solo cambian de no leído a leído). Los contratos, proyectos y usuarios no se eliminan físicamente. Una propuesta solo se elimina si está pendiente o rechazada.
 - Un usuario no puede cambiar de rol. Los perfiles cliente y freelancer solo se crean para usuarios activos con el rol correspondiente.
@@ -271,7 +272,7 @@ La política de contraseñas se documentó tomando como referencia NIST, OWASP e
 
 ## Requisitos previos
 
-- [Node.js](https://nodejs.org/) (versión LTS recomendada).
+- [Node.js](https://nodejs.org/) 24.15 o superior (la app móvil no compila con versiones anteriores).
 - Angular CLI global: `npm install -g @angular/cli`.
 - Una instancia de PostgreSQL (local o Supabase).
 - Una cuenta de [Brevo](https://www.brevo.com/) con una API key y un remitente verificado.
@@ -440,7 +441,6 @@ Al desplegar:
 ## Hoja de ruta
 
 - **Auditoría de calidad de la versión 1.1** (arquitectura hexagonal), pendiente.
-- **Versión 1.3.0:** permitir volver a contratar en un proyecto cuyo contrato fue cancelado.
 - **Versión 1.3.1:** correcciones de seguridad y de reglas de negocio del backend.
 - Pasarela de pago real, que sustituiría la simulación actual.
 - Notificaciones push en tiempo real.

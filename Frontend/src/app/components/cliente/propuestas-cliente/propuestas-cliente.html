@@ -39,6 +39,13 @@
               (click)="filtrarPorEstado('rechazada')">
         Rechazadas ({{ conteoRechazadas() }})
       </button>
+      <button type="button" class="btn btn-sm"
+              [style.background-color]="filtroEstado() === 'cancelada' ? '#7A3B3B' : '#142b21'"
+              [style.color]="filtroEstado() === 'cancelada' ? '#FCEBEB' : '#cce8d8'"
+              style="border:1px solid #1c3c2d;"
+              (click)="filtrarPorEstado('cancelada')">
+        Canceladas ({{ conteoCanceladas() }})
+      </button>
 
     @if (proyectos().length) {
       <select class="form-select form-select-sm" style="max-width:360px;background-color:#142b21;border-color:#1c3c2d;color:#cce8d8;" [formControl]="filtroProyecto">

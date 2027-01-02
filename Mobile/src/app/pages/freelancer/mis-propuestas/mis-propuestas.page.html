@@ -8,6 +8,7 @@
       <ion-segment-button value="pendiente"><ion-label>Pendientes</ion-label></ion-segment-button>
       <ion-segment-button value="aceptada"><ion-label>Aceptadas</ion-label></ion-segment-button>
       <ion-segment-button value="rechazada"><ion-label>Rechazadas</ion-label></ion-segment-button>
+      <ion-segment-button value="cancelada"><ion-label>Canceladas</ion-label></ion-segment-button>
     </ion-segment>
   </ion-toolbar>
 </ion-header>
@@ -37,7 +38,8 @@
       <div class="pie">
         <ion-badge [color]="colorEstado(pr.estado)">{{ pr.estado }}</ion-badge>
         <!-- Una aceptada ya generó contrato: no se puede retirar (el backend también lo impide) -->
-        @if (pr.estado !== 'aceptada') {
+        <!-- Una aceptada o cancelada ya tuvo contrato: no se puede retirar (el backend también lo impide) -->
+        @if (pr.estado !== 'aceptada' && pr.estado !== 'cancelada') {
         <ion-button
           fill="clear"
           color="danger"

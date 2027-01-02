@@ -44,7 +44,7 @@ export class PropuestasCliente implements OnInit {
   verTodas = signal(false);
   
   /** Filtro de estado, aplicado sobre lo que ya está cargado (todas o por proyecto) */
-  filtroEstado = signal<'todas' | 'pendiente' | 'aceptada' | 'rechazada'>('todas');
+  filtroEstado = signal<'todas' | 'pendiente' | 'aceptada' | 'rechazada' | 'cancelada'>('todas');
   
   propuestasFiltradas = computed(() =>
     this.filtroEstado() === 'todas'
@@ -55,6 +55,8 @@ export class PropuestasCliente implements OnInit {
   conteoPendientes = computed(() => this.propuestas().filter(p => p.estado === 'pendiente').length);
   conteoAceptadas = computed(() => this.propuestas().filter(p => p.estado === 'aceptada').length);
   conteoRechazadas = computed(() => this.propuestas().filter(p => p.estado === 'rechazada').length);
+  conteoCanceladas = computed(() => this.propuestas().filter(p => p.estado === 'cancelada').length);
+
 
   filtroProyecto = new FormControl<number | null>(null);
 
@@ -87,7 +89,8 @@ export class PropuestasCliente implements OnInit {
   }
 
   // Filtros agregados
-  filtrarPorEstado(estado: 'todas' | 'pendiente' | 'aceptada' | 'rechazada'): void {
+  filtrarPorEstado(estado: 'todas' | 'pendiente' | 'aceptada' | 'rechazada' | 'cancelada'): void {
+
   this.filtroEstado.set(estado);
   }
 
@@ -180,6 +183,7 @@ export class PropuestasCliente implements OnInit {
     switch (estado) {
       case 'pendiente': return { bg: '#E1F5EE', color: '#085041' };
       case 'aceptada': return { bg: '#EAF3DE', color: '#27500A' };
+      case 'cancelada': return { bg: '#FCEBEB', color: '#791F1F' };
       default: return { bg: '#2a3a30', color: '#6e9e85' };
     }
   }

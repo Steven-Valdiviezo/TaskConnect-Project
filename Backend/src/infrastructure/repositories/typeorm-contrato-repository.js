@@ -51,7 +51,8 @@ export class TypeOrmContratoRepository extends ContratoRepository {
       .innerJoin('c.proyecto', 'p')
       .innerJoin('p.cliente', 'cl')
       .innerJoin('c.freelancer', 'f')
-      .leftJoin('Propuesta', 'pr', "pr.id_proyecto = c.id_proyecto AND pr.id_freelancer = c.id_freelancer AND pr.estado = 'aceptada'")
+            // 'cancelada' es la propuesta de un contrato cancelado: así se conserva el monto acordado
+      .leftJoin('Propuesta', 'pr', "pr.id_proyecto = c.id_proyecto AND pr.id_freelancer = c.id_freelancer AND pr.estado IN ('aceptada', 'cancelada')")
       .select([
         ...COLUMNAS_CONTRATO,
         'p.titulo AS titulo_proyecto', 'p.presupuesto AS presupuesto',
